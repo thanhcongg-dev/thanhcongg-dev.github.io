@@ -1569,7 +1569,7 @@
 
   <div id="snow-layer" aria-hidden="true"></div>
 
-  <audio id="bg-music" src="https://files.catbox.moe/z6zos6.mp3" autoplay playsinline preload="none"></audio>
+  <audio id="bg-music" src="https://files.catbox.moe/yd8l4a.mp3" autoplay playsinline preload="none"></audio>
 
   <div id="splash-screen">
     <img src="https://cdn.phototourl.com/member/2026-11-08-92108ade-f95b-4f4f-bbad-8e0c99b70624.jpg" alt="Avatar" class="splash-avatar">
@@ -1602,7 +1602,7 @@
 
     <div class="music-status-bar hidden-bar" id="music-status-bar">
       <span class="eq-dot"></span>
-      <span id="music-status-text">♪ Christmas Vibe — Đang phát</span>
+      <span id="music-status-text">♪ Priority Track 1 — Đang phát</span>
     </div>
 
     <section class="hero">
@@ -2017,6 +2017,14 @@
   <script>
     const PLAYLIST = [
       {
+        title: "Priority Track 1",
+        url: "https://files.catbox.moe/yd8l4a.mp3"
+      },
+      {
+        title: "Priority Track 2",
+        url: "https://files.catbox.moe/zapdax.mp3"
+      },
+      {
         title: "Christmas Vibe",
         url: "https://files.catbox.moe/z6zos6.mp3"
       },
@@ -2036,7 +2044,7 @@
     const musicStatusText = document.getElementById('music-status-text');
     const splashEl = document.getElementById('splash-screen');
 
-    let currentTrackIndex = Math.floor(Math.random() * PLAYLIST.length);
+    let currentTrackIndex = 0;
     let userPaused = false;
     let greetingStarted = false;
 
@@ -2139,7 +2147,7 @@
       });
     }
 
-    loadTrack(currentTrackIndex, false);
+    loadTrack(0, false);
     playChristmasMusic();
 
     function unlockAudioOnInteraction() {
