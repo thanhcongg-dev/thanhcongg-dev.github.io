@@ -1894,6 +1894,135 @@
       font-weight: 800;
     }
 
+    .my-orders-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .my-orders-head label {
+      margin-bottom: 0;
+    }
+
+    .my-orders-refresh {
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #fff;
+      color: #334155;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .my-orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .my-orders-empty {
+      font-size: 12.5px;
+      color: #64748b;
+      background: #f8fafc;
+      border: 1px dashed rgba(15, 23, 42, 0.14);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .my-order-item {
+      background: #f8fafc;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+
+    .my-order-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .my-order-code {
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .my-order-status {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .my-order-status.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .my-order-status.pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .my-order-status.warn {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .my-order-meta {
+      color: #475569;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .my-order-key {
+      margin-top: 6px;
+      background: #fff;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #0f172a;
+      word-break: break-all;
+    }
+
+    .my-order-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .my-order-mini-btn {
+      flex: 1;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: #fff;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .my-order-mini-btn.primary {
+      background: #FFB000;
+      border-color: #FFB000;
+      color: #1A1A1A;
+    }
+
     .profile-logout-btn {
       width: 100%;
       margin-top: 14px;
@@ -3406,6 +3535,16 @@
           </button>
         </div>
 
+        <div class="profile-section">
+          <div class="my-orders-head">
+            <label>Đơn hàng của tôi</label>
+            <button type="button" class="my-orders-refresh" id="refreshMyOrdersBtn">↻ Tải lại</button>
+          </div>
+          <div class="my-orders-list" id="myOrdersList">
+            <div class="my-orders-empty">Chưa có đơn hàng nào gắn với tài khoản này.</div>
+          </div>
+        </div>
+
         <div class="modal-feedback" id="profileFeedback"></div>
 
         <button type="button" class="profile-logout-btn" id="profileLogoutBtn">Đăng xuất</button>
@@ -4004,10 +4143,11 @@
       modalFeedback.textContent = '';
 
       try {
+        const idToken = (typeof window.getWebIdToken === 'function') ? await window.getWebIdToken() : '';
         const res = await fetch(apiBase + '/api/web/create-order', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ locketLink: raw, username: username })
+          headers: Object.assign({ 'Content-Type': 'application/json' }, idToken ? { 'Authorization': 'Bearer ' + idToken } : {}),
+          body: JSON.stringify({ locketLink: raw, username: username, idToken: idToken || undefined })
         });
         const data = await res.json();
         if (!res.ok || !data.ok) {
@@ -4399,10 +4539,11 @@
       reissueFeedback.textContent = '';
 
       try {
+        const idToken = (typeof window.getWebIdToken === 'function') ? await window.getWebIdToken() : '';
         const res = await fetch(apiBase + '/api/web/reissue-request', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username: username })
+          headers: Object.assign({ 'Content-Type': 'application/json' }, idToken ? { 'Authorization': 'Bearer ' + idToken } : {}),
+          body: JSON.stringify({ username: username, idToken: idToken || undefined })
         });
         const data = await res.json();
         if (!res.ok || !data.ok) {
@@ -4626,6 +4767,7 @@
         document.getElementById("profileSyncLocketBtn").style.display = "none";
         pendingLocketLookup = null;
         profileModal.classList.add("is-open");
+        loadMyOrders();
       } else {
         authFeedback.textContent = "";
         authFeedback.className = "modal-feedback";
@@ -4877,6 +5019,107 @@
       profileFeedback.className = "modal-feedback ok";
       profileFeedback.textContent = "✅ Đã đồng bộ tên & avatar từ Locket!";
     });
+
+    window.getWebIdToken = async function () {
+      if (!currentUser) return "";
+      try {
+        return await currentUser.getIdToken();
+      } catch (e) {
+        return "";
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getOrderStatusMeta(status) {
+      if (status === "approved") return { label: "Đã duyệt", cls: "ok" };
+      if (status === "pending_reissue") return { label: "Chờ cấp lại Key", cls: "warn" };
+      if (status === "pending_review") return { label: "Chờ duyệt bill", cls: "warn" };
+      return { label: "Chờ thanh toán", cls: "pending" };
+    }
+
+    async function loadMyOrders() {
+      const box = document.getElementById("myOrdersList");
+      if (!box) return;
+      if (!currentUser) {
+        box.innerHTML = '<div class="my-orders-empty">Hãy đăng nhập để xem đơn hàng của bạn.</div>';
+        return;
+      }
+
+      box.innerHTML = '<div class="my-orders-empty">Đang tải đơn hàng...</div>';
+      try {
+        const token = await window.getWebIdToken();
+        if (!token) throw new Error("Chưa lấy được phiên đăng nhập.");
+        const apiBase = (window.ORDER_API_URL || "https://bot-locket-gold-1.onrender.com").replace(/\/$/, "");
+        const res = await fetch(apiBase + "/api/web/my-orders", {
+          headers: { Authorization: "Bearer " + token }
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "Không tải được danh sách đơn.");
+        }
+
+        const orders = Array.isArray(data.orders) ? data.orders : [];
+        if (!orders.length) {
+          box.innerHTML = '<div class="my-orders-empty">Chưa có đơn hàng nào gắn với tài khoản này. Các đơn tạo khi đang đăng nhập sẽ hiện tại đây.</div>';
+          return;
+        }
+
+        box.innerHTML = orders.map(o => {
+          const st = getOrderStatusMeta(o.status);
+          const dateStr = o.createdAt ? new Date(o.createdAt).toLocaleString("vi-VN") : "";
+          const amountStr = Number(o.amount || 0) > 0 ? Number(o.amount).toLocaleString("vi-VN") + "đ" : "Cấp lại Key";
+          let keyHtml = "";
+          if (o.status === "approved" && o.key) {
+            const safeKey = escapeHtml(o.key);
+            const safePortal = o.portalUrl ? escapeHtml(o.portalUrl) : "";
+            keyHtml =
+              '<div class="my-order-key">Key: ' + safeKey + '</div>' +
+              '<div class="my-order-actions">' +
+                '<button type="button" class="my-order-mini-btn" data-copy-key="' + safeKey + '">Copy Key</button>' +
+                (safePortal ? '<a class="my-order-mini-btn primary" href="' + safePortal + '" target="_blank" rel="noopener">Cài DNS</a>' : '') +
+              '</div>';
+          }
+          return (
+            '<div class="my-order-item">' +
+              '<div class="my-order-top">' +
+                '<span class="my-order-code">' + escapeHtml(o.orderCode) + '</span>' +
+                '<span class="my-order-status ' + st.cls + '">' + st.label + '</span>' +
+              '</div>' +
+              '<div class="my-order-meta">' +
+                'Locket: <strong>@' + escapeHtml(o.username) + '</strong> · ' + escapeHtml(amountStr) +
+                (dateStr ? '<br>' + escapeHtml(dateStr) : '') +
+              '</div>' +
+              keyHtml +
+            '</div>'
+          );
+        }).join("");
+
+        box.querySelectorAll("[data-copy-key]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const val = btn.getAttribute("data-copy-key") || "";
+            try {
+              await navigator.clipboard.writeText(val);
+              btn.textContent = "Đã copy!";
+              setTimeout(() => { btn.textContent = "Copy Key"; }, 1400);
+            } catch (e) {
+              btn.textContent = "Copy thủ công";
+            }
+          });
+        });
+      } catch (err) {
+        box.innerHTML = '<div class="my-orders-empty">❌ ' + escapeHtml(err.message || "Lỗi tải đơn hàng.") + '</div>';
+      }
+    }
+
+    document.getElementById("refreshMyOrdersBtn").addEventListener("click", loadMyOrders);
 
     // Đăng xuất
     document.getElementById("profileLogoutBtn").addEventListener("click", async () => {
