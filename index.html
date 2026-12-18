@@ -5007,20 +5007,34 @@
     }
 
     // Đăng nhập bằng Google
+    let googleLoginBusy = false;
     document.getElementById("googleLoginBtn").addEventListener("click", async () => {
       if (!auth) {
         authFeedback.className = "modal-feedback err";
         authFeedback.textContent = "Chưa cấu hình Firebase (hãy dán firebaseConfig).";
         return;
       }
+      if (googleLoginBusy) return;
+      const btn = document.getElementById("googleLoginBtn");
+      googleLoginBusy = true;
+      btn.disabled = true;
       authFeedback.className = "modal-feedback";
       authFeedback.textContent = "Đang mở đăng nhập Google...";
       try {
         await signInWithPopup(auth, googleProvider);
         window.closeAuthModal();
       } catch (err) {
-        authFeedback.className = "modal-feedback err";
-        authFeedback.textContent = mapFirebaseError(err);
+        const code = err && err.code ? String(err.code) : "";
+        if (code === "auth/cancelled-popup-request" || code === "auth/popup-closed-by-user") {
+          authFeedback.className = "modal-feedback err";
+          authFeedback.textContent = "Cửa sổ đăng nhập Google đã đóng. Vui lòng bấm lại 1 lần (đóng tab đăng nhập cũ nếu có).";
+        } else {
+          authFeedback.className = "modal-feedback err";
+          authFeedback.textContent = mapFirebaseError(err);
+        }
+      } finally {
+        googleLoginBusy = false;
+        btn.disabled = false;
       }
     });
 
