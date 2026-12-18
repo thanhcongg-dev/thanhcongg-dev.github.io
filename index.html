@@ -572,7 +572,7 @@
     .phone-frame-anim {
       opacity: 0;
       transform: scale(0.55) rotate(-10deg);
-      animation: phonePop 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+      animation: phonePop 0.95s cubic-bezier(0.22, 1, 0.36, 1) 2.75s forwards;
     }
 
     @keyframes phonePop {
@@ -794,7 +794,7 @@
       text-align: center;
       opacity: 0;
       transform: translateY(18px);
-      animation: revealTop 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+      animation: revealTop 0.8s cubic-bezier(0.22, 1, 0.36, 1) 3.0s forwards;
     }
 
     .hero-wordmark {
@@ -2023,6 +2023,215 @@
       color: #1A1A1A;
     }
 
+    /* ================= INTRO SPLASH ANIMATION ================= */
+    #lkgIntroSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #FFE89A 0%, #FFF7D8 52%, #FFFDF7 100%);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: default;
+      pointer-events: auto;
+      touch-action: none;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    #lkgIntroSplash.is-leaving {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .lkg-intro-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 0.94;
+      gap: 6px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .lkg-intro-word {
+      display: inline-block;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 900;
+      font-size: clamp(48px, 15vw, 96px);
+      letter-spacing: -0.04em;
+      color: #1A1200;
+      opacity: 0;
+      transform: scale(0.55) translateY(30px) rotate(var(--tilt, 0deg));
+      will-change: transform, opacity;
+      transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1.32, 0.36, 1);
+    }
+
+    .lkg-intro-word.w1 { --tilt: -6deg; }
+    .lkg-intro-word.w2 { --tilt: 3.5deg; }
+    .lkg-intro-word.w3 { --tilt: -4.5deg; }
+
+    .lkg-intro-word.is-in {
+      opacity: 1 !important;
+      transform: scale(1) translateY(0) rotate(var(--tilt, 0deg)) !important;
+    }
+
+    /* ================= 2x2 LOCKET WIDGET INSIDE PHONE ================= */
+    .phone-widget-slot {
+      grid-column: span 2;
+      grid-row: span 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .lkg-live-widget {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 22%;
+      overflow: hidden;
+      background: #1A1200;
+      box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.34), inset 0 0 0 1.5px rgba(255, 255, 255, 0.25);
+    }
+
+    .lkg-widget-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.08);
+      transition: opacity 0.65s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lkg-widget-slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 1;
+    }
+
+    .lkg-widget-slide img.w-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lkg-widget-caption {
+      position: absolute;
+      left: 7px;
+      right: 7px;
+      bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      z-index: 3;
+    }
+
+    .lkg-widget-ava {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 1.5px solid #fff;
+      flex-shrink: 0;
+      background: #FFB000;
+    }
+
+    .lkg-widget-pill {
+      display: inline-block;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 10, 0, 0.68);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .lkg-widget-emoji {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      z-index: 4;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+      animation: lkgEmojiPop 0.5s cubic-bezier(0.22, 1.5, 0.36, 1);
+    }
+
+    @keyframes lkgEmojiPop {
+      0% { transform: scale(0.3) rotate(-18deg); opacity: 0; }
+      70% { transform: scale(1.18) rotate(8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .lkg-widget-heart-badge {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      z-index: 4;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: #FFB000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+    }
+
+    .phone-widget-label {
+      font-size: 9px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      line-height: 1;
+      letter-spacing: 0.01em;
+    }
+
+    /* Fix mobile header overlap between brand name and Đăng nhập pill */
+    @media (max-width: 480px) {
+      .brand-link span:not(.brand-heart-box) {
+        font-size: 15px !important;
+        max-width: 150px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .auth-nav-btn {
+        height: 34px;
+        padding: 0 11px;
+        font-size: 12.5px;
+      }
+      .hero-copy {
+        margin-top: -78px !important;
+      }
+    }
+
+    /* Elevate iPhone mockup prominently in front of main screen */
+    .phone-cluster {
+      z-index: 15;
+    }
+
+    .phone-screen {
+      box-shadow: 0 34px 72px -12px rgba(26, 18, 0, 0.34), inset 0 0 0 7px #1a1a1a, inset 0 0 0 8px rgba(255, 255, 255, 0.22) !important;
+    }
+
     .profile-logout-btn {
       width: 100%;
       margin-top: 14px;
@@ -3032,6 +3241,38 @@
   </style>
 </head>
 <body>
+  <!-- ================= INTRO SPLASH ================= -->
+  <div id="lkgIntroSplash" aria-hidden="true">
+    <div class="lkg-intro-stack">
+      <span class="lkg-intro-word w1">LOCKET</span>
+      <span class="lkg-intro-word w2">GOLD</span>
+      <span class="lkg-intro-word w3">VIP</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var splash = document.getElementById('lkgIntroSplash');
+      if (!splash) return;
+      var words = splash.querySelectorAll('.lkg-intro-word');
+      var delays = [140, 780, 1420];
+      words.forEach(function (el, idx) {
+        setTimeout(function () {
+          el.classList.add('is-in');
+        }, delays[idx] || (idx * 640 + 140));
+      });
+      var dismissed = false;
+      function dismissSplash() {
+        if (dismissed) return;
+        dismissed = true;
+        splash.classList.add('is-leaving');
+        setTimeout(function () {
+          if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+        }, 700);
+      }
+      // Không cho chạm bỏ qua - chạy hết intro giống video
+      setTimeout(dismissSplash, 2700);
+    })();
+  </script>
 
   <!-- ================= HEADER ================= -->
   <header class="site-header" id="siteHeader">
@@ -3896,16 +4137,81 @@
 
     /* ============== 5. PHONE APP ICONS GRID ============== */
     (function buildPhoneIcons() {
-      const order = [9, 1, 2, 8, 4, 5, 6, 7, 3, 10, 11, 12];
+      const slides = [
+        {
+          photo: 'https://uplocket.io.vn/assets/index/bubbles/float-3.webp',
+          ava: 'https://uplocket.io.vn/assets/index/bubbles/karima.webp',
+          caption: 'good morning',
+          emoji: '🥰'
+        },
+        {
+          photo: 'https://uplocket.io.vn/assets/index/bubbles/float-1.webp',
+          ava: 'https://uplocket.io.vn/assets/index/bubbles/laurel.webp',
+          caption: '62°F · chill',
+          emoji: '❤️'
+        },
+        {
+          photo: 'https://uplocket.io.vn/assets/index/bubbles/float-2.webp',
+          ava: 'https://uplocket.io.vn/assets/index/bubbles/preslee.webp',
+          caption: 'hiiiiii',
+          emoji: '✨'
+        },
+        {
+          photo: 'https://uplocket.io.vn/assets/index/bubbles/float-4.webp',
+          ava: 'https://uplocket.io.vn/assets/index/bubbles/kyle.webp',
+          caption: 'miss you',
+          emoji: '🔥'
+        }
+      ];
+      const order = [1, 2, 8, 4, 5, 6, 7, 3];
       const mount = document.getElementById('phoneIcons');
-      mount.innerHTML = order.map((num, idx) => `
+      const widgetHtml = `
+        <div class="phone-widget-slot">
+          <div class="lkg-live-widget" id="lkgLiveWidget">
+            <div class="lkg-widget-heart-badge" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="13" height="13" fill="none">
+                <path d="M16 24.3438C16.1817 24.3438 16.4414 24.2227 16.6318 24.1103C21.5042 20.9975 24.5938 17.3747 24.5938 13.6912C24.5938 10.6304 22.4907 8.46875 19.7733 8.46875C18.0857 8.46875 16.7875 9.40257 16 10.8292C15.2298 9.41122 13.9143 8.46875 12.2267 8.46875C9.50925 8.46875 7.40625 10.6304 7.40625 13.6912C7.40625 17.3747 10.4958 20.9975 15.3769 24.1103C15.5586 24.2227 15.8183 24.3438 16 24.3438Z" fill="#C67700" />
+              </svg>
+            </div>
+            <div class="lkg-widget-emoji" id="lkgWidgetEmoji">${slides[0].emoji}</div>
+            ${slides.map((s, i) => `
+              <div class="lkg-widget-slide ${i === 0 ? 'is-active' : ''}" data-slide="${i}">
+                <img class="w-photo" src="${s.photo}" alt="" onerror="this.style.opacity='0'" />
+                <div class="lkg-widget-caption">
+                  <img class="lkg-widget-ava" src="${s.ava}" alt="" onerror="this.style.display='none'" />
+                  <span class="lkg-widget-pill">${s.caption}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <span class="phone-widget-label">Locket</span>
+        </div>
+      `;
+      const iconsHtml = order.map(num => `
         <div class="phone-icon-slot">
-          <div class="phone-icon-box ${idx === 0 ? '' : 'dim'}">
+          <div class="phone-icon-box dim">
             <img src="https://uplocket.io.vn/assets/index/appicons/icon-${num}.webp" alt="" onerror="this.style.display='none'" />
           </div>
           <div class="phone-icon-bar"></div>
         </div>
       `).join('');
+      mount.innerHTML = widgetHtml + iconsHtml;
+
+      let activeIdx = 0;
+      const slideEls = mount.querySelectorAll('.lkg-widget-slide');
+      const emojiEl = document.getElementById('lkgWidgetEmoji');
+      setInterval(() => {
+        if (!slideEls.length) return;
+        slideEls[activeIdx].classList.remove('is-active');
+        activeIdx = (activeIdx + 1) % slideEls.length;
+        slideEls[activeIdx].classList.add('is-active');
+        if (emojiEl) {
+          emojiEl.textContent = slides[activeIdx].emoji;
+          emojiEl.style.animation = 'none';
+          void emojiEl.offsetWidth;
+          emojiEl.style.animation = 'lkgEmojiPop 0.5s cubic-bezier(0.22, 1.5, 0.36, 1)';
+        }
+      }, 2600);
     })();
 
     /* ============== 6. PRICING CARDS ============== */
