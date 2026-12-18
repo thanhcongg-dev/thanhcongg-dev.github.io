@@ -181,8 +181,6 @@
       gap: 10px;
     }
 
-    
-
     .free-tag {
       border-radius: 999px;
       background: #e50914;
@@ -219,6 +217,62 @@
       }
     }
 
+    /* Account / Login Pill in Header */
+    .auth-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 13px;
+      border: 1.5px solid rgba(26, 18, 0, 0.12);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      color: #1A1200;
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      max-width: 165px;
+    }
+
+    .auth-nav-btn:hover {
+      background: #fff6dc;
+      border-color: #FFB000;
+      transform: translateY(-1px);
+    }
+
+    .auth-nav-btn.is-logged {
+      padding: 3px 12px 3px 4px;
+    }
+
+    .auth-nav-ava {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffd166, #ffb000);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: #1A1200;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .auth-nav-ava img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .auth-nav-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     /* Mobile Menu Button */
     .menu-btn {
       display: inline-flex;
@@ -230,6 +284,7 @@
       border-radius: 50%;
       background: rgba(26, 18, 0, 0.06);
       color: rgb(var(--fg));
+      flex-shrink: 0;
     }
 
     @media (min-width: 1024px) {
@@ -1378,6 +1433,8 @@
       box-shadow: 0 32px 90px -20px rgba(0, 0, 0, 0.38);
       text-align: center;
       animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     @keyframes modalPop {
@@ -1461,7 +1518,7 @@
       font-weight: 600;
       color: #1A1200;
       outline: none;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       transition: box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
@@ -1525,6 +1582,11 @@
       filter: brightness(1.03);
     }
 
+    .modal-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
     .modal-feedback {
       margin-top: 12px;
       font-size: 13px;
@@ -1534,6 +1596,315 @@
 
     .modal-feedback.ok { color: #16794f; }
     .modal-feedback.err { color: #c02b2b; }
+
+    /* ================= AUTH & PROFILE MODALS ================= */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(26, 18, 0, 0.06);
+      padding: 4px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .auth-tab {
+      border: 0;
+      background: transparent;
+      color: rgba(26, 18, 0, 0.62);
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 9px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .auth-tab.is-active {
+      background: #1A1200;
+      color: #FFB000;
+      box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.45);
+    }
+
+    .google-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(26, 18, 0, 0.14);
+      background: #fff;
+      color: #1A1200;
+      font-size: 14.5px;
+      font-weight: 800;
+      transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .google-btn:hover {
+      background: #fff9eb;
+      border-color: #FFB000;
+      transform: translateY(-1px);
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(26, 18, 0, 0.42);
+      text-transform: uppercase;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(26, 18, 0, 0.1);
+    }
+
+    .auth-inapp-warn {
+      display: none;
+      background: #fff7ed;
+      border: 1.5px solid #fdba74;
+      color: #9a3412;
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .auth-forgot-link {
+      display: inline-block;
+      margin-top: 10px;
+      border: 0;
+      background: transparent;
+      color: #b46c00;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .profile-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .profile-ava-wrap {
+      position: relative;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffd166, #ffb000);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 900;
+      color: #1A1200;
+      overflow: hidden;
+      border: 3px solid #FFB000;
+      box-shadow: 0 12px 26px -12px rgba(255, 176, 0, 0.7);
+      cursor: pointer;
+    }
+
+    .profile-ava-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-ava-badge {
+      position: absolute;
+      right: 2px;
+      bottom: 2px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #1A1200;
+      color: #FFB000;
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .profile-email {
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(26, 18, 0, 0.56);
+    }
+
+    .profile-locket-pill {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 176, 0, 0.16);
+      color: #9a5c00;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .preset-avas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .preset-ava-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(26, 18, 0, 0.12);
+      background: #fff;
+      font-size: 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .preset-ava-btn:hover {
+      transform: scale(1.1);
+      border-color: #FFB000;
+    }
+
+    .profile-section {
+      text-align: left;
+      background: #fff;
+      border: 1px solid rgba(26, 18, 0, 0.08);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+
+    .profile-section label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: rgba(26, 18, 0, 0.5);
+      margin-bottom: 6px;
+    }
+
+    .profile-inline-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .profile-inline-row input {
+      flex: 1;
+      min-width: 0;
+      border-radius: 12px;
+      border: 1.5px solid rgba(26, 18, 0, 0.14);
+      background: #fffdf7;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1A1200;
+      outline: none;
+    }
+
+    .profile-inline-row input:focus {
+      border-color: #FFB000;
+    }
+
+    .profile-save-btn {
+      flex-shrink: 0;
+      border: 0;
+      border-radius: 12px;
+      background: #FFB000;
+      color: #1A1200;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 0 14px;
+      white-space: nowrap;
+    }
+
+    .profile-save-btn.dark {
+      background: #1A1200;
+      color: #FFB000;
+    }
+
+    .profile-locket-preview {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: #fff8e6;
+      border: 1px solid rgba(255, 176, 0, 0.45);
+    }
+
+    .profile-locket-preview.is-show {
+      display: flex;
+    }
+
+    .profile-locket-preview img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffd166;
+      flex-shrink: 0;
+    }
+
+    .profile-locket-preview-info {
+      flex: 1;
+      min-width: 0;
+      font-size: 12.5px;
+    }
+
+    .profile-locket-preview-info strong {
+      display: block;
+      font-size: 13.5px;
+      color: #1A1200;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .profile-sync-btn {
+      width: 100%;
+      margin-top: 8px;
+      border: 1.5px solid rgba(255, 176, 0, 0.65);
+      background: #fff6dc;
+      color: #9a5c00;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .profile-logout-btn {
+      width: 100%;
+      margin-top: 14px;
+      border: 1.5px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 800;
+    }
 
     /* ================= FLOATING TOAST (RECENT UPGRADES) ================= */
     .gold-float {
@@ -2212,7 +2583,7 @@
       background: rgba(26, 18, 0, 0.11);
     }
 
-    /* === Legal Overlay (Matches Attached Screenshot) === */
+    /* === Legal Overlay === */
     .legal-overlay {
       position: fixed;
       inset: 0;
@@ -2388,8 +2759,7 @@
       animation: softFabGlow 3.2s ease-in-out infinite;
     }
 
-
-    /* === Order Command Box (server.js + Bot Zalo) === */
+    /* === Order Command Box === */
     .order-result-box {
       margin-top: 12px;
       padding: 12px;
@@ -2444,7 +2814,6 @@
       background: #0068ff;
       color: #fff;
     }
-
 
     /* === Web Order QR + Bill Upload === */
     .web-qr-img {
@@ -2531,11 +2900,6 @@
       color: #065f46;
       letter-spacing: 0.5px;
     }
-    .modal-card {
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
   </style>
 </head>
 <body>
@@ -2573,6 +2937,9 @@
           <span class="free-tag" style="background:#0ea5e9">FREE</span>
         </a>
         <a href="#pricing" class="nav-cta">Mua Gold</a>
+        <button type="button" class="auth-nav-btn" id="authNavBtn" onclick="openAccountEntry()">
+          <span class="auth-nav-label" id="authNavLabel">Đăng nhập</span>
+        </button>
         <button type="button" class="menu-btn" id="menuBtn" aria-label="Mở menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
             <path d="M4 8h16M4 16h16" />
@@ -2583,6 +2950,7 @@
   </header>
 
   <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#account" id="mobileAuthLink" onclick="openAccountEntry();return false;">👤 Đăng nhập / Tài khoản</a>
     <a href="#pricing">Bảng giá</a>
     <a href="#reissue" onclick="openReissueModal();return false;">Đã mua? (Cấp lại Key)</a>
     <a href="#shortcuts">Hướng dẫn</a>
@@ -2918,6 +3286,129 @@
 
       <div class="modal-santa" aria-hidden="true">
         <img src="https://uplocket.io.vn/assets/seasonal/noel/santa.webp" alt="" style="width:100%;height:auto" onerror="this.style.display='none'" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: ĐĂNG NHẬP / ĐĂNG KÝ ================= -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-shell">
+      <div class="modal-card">
+        <button type="button" class="modal-close" id="authClose" aria-label="Đóng">×</button>
+        <span class="modal-badge">Tài khoản thành viên</span>
+        <h3 id="authModalTitle">Đăng nhập</h3>
+        <p class="modal-sub">Lưu hồ sơ cá nhân và liên kết @username Locket để đặt đơn nhanh hơn.</p>
+
+        <div id="authInAppWarn" class="auth-inapp-warn">
+          ⚠️ <b>Đang mở trong app Zalo/Facebook!</b> Nếu nút Đăng nhập Google bị chặn, hãy bấm <b>•••</b> góc trên &rarr; <b>Mở bằng Safari / Chrome</b>.
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab is-active" id="tabLogin" onclick="setAuthMode('login')">Đăng nhập</button>
+          <button type="button" class="auth-tab" id="tabRegister" onclick="setAuthMode('register')">Đăng ký</button>
+        </div>
+
+        <button type="button" class="google-btn" id="googleLoginBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.83z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.27v3.1A12 12 0 0 0 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.3A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.57.38-2.3V6.6H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.4l4.01-3.1z"/>
+            <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.6l4.01 3.1C6.23 6.86 8.88 4.75 12 4.75z"/>
+          </svg>
+          Tiếp tục với Google
+        </button>
+
+        <div class="auth-divider">hoặc dùng email</div>
+
+        <form id="authForm" novalidate>
+          <input
+            type="text"
+            class="modal-input"
+            id="authNameInput"
+            placeholder="Tên hiển thị (VD: Minh Anh)"
+            style="display:none"
+            autocomplete="name"
+          />
+          <input
+            type="email"
+            class="modal-input"
+            id="authEmailInput"
+            placeholder="Email của bạn"
+            required
+            autocomplete="email"
+          />
+          <input
+            type="password"
+            class="modal-input"
+            id="authPasswordInput"
+            placeholder="Mật khẩu (tối thiểu 6 ký tự)"
+            required
+            autocomplete="current-password"
+          />
+          <button type="submit" class="modal-submit is-ready" id="authSubmitBtn">Đăng nhập</button>
+          <button type="button" class="auth-forgot-link" id="authForgotBtn">Quên mật khẩu?</button>
+          <div class="modal-feedback" id="authFeedback"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: HỒ SƠ CÁ NHÂN ================= -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-shell">
+      <div class="modal-card">
+        <button type="button" class="modal-close" id="profileClose" aria-label="Đóng">×</button>
+        <span class="modal-badge">Hồ sơ của bạn</span>
+        <h3 id="profileModalTitle">Tài khoản</h3>
+
+        <div class="profile-hero">
+          <div class="profile-ava-wrap" id="profileAvaWrap" title="Bấm để đổi ảnh đại diện" onclick="document.getElementById('profileAvaFile').click()">
+            <span id="profileAvaContent">U</span>
+            <span class="profile-ava-badge" aria-hidden="true">📷</span>
+          </div>
+          <input type="file" id="profileAvaFile" accept="image/*" style="display:none" />
+          <div class="profile-email" id="profileEmail"></div>
+          <div class="profile-locket-pill" id="profileLocketBadge" style="display:none"></div>
+
+          <div class="preset-avas" aria-label="Chọn nhanh avatar">
+            <button type="button" class="preset-ava-btn" onclick="selectPresetAvatar('💛')">💛</button>
+            <button type="button" class="preset-ava-btn" onclick="selectPresetAvatar('😎')">😎</button>
+            <button type="button" class="preset-ava-btn" onclick="selectPresetAvatar('🐱')">🐱</button>
+            <button type="button" class="preset-ava-btn" onclick="selectPresetAvatar('❄️')">❄️</button>
+            <button type="button" class="preset-ava-btn" onclick="selectPresetAvatar('🎄')">🎄</button>
+            <button type="button" class="preset-ava-btn" onclick="resetAvatarToDefault()" title="Dùng lại ảnh gốc">↺</button>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <label for="profileNameInput">Tên hiển thị</label>
+          <div class="profile-inline-row">
+            <input type="text" id="profileNameInput" placeholder="Nhập tên hiển thị..." maxlength="40" />
+            <button type="button" class="profile-save-btn" id="profileSaveNameBtn">Lưu tên</button>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <label for="profileLocketInput">Liên kết Locket (không cần mật khẩu)</label>
+          <div class="profile-inline-row">
+            <input type="text" id="profileLocketInput" placeholder="@username hoặc link locket.cam" />
+            <button type="button" class="profile-save-btn dark" id="profileLookupLocketBtn">Tìm</button>
+          </div>
+          <div class="profile-locket-preview" id="profileLocketPreview">
+            <img id="previewLocketAva" src="" alt="" onerror="this.style.visibility='hidden'" />
+            <div class="profile-locket-preview-info">
+              <strong id="previewLocketName"></strong>
+              <span id="previewLocketHandle"></span>
+            </div>
+          </div>
+          <button type="button" class="profile-sync-btn" id="profileSyncLocketBtn" style="display:none">
+            Dùng tên &amp; avatar Locket này cho hồ sơ
+          </button>
+        </div>
+
+        <div class="modal-feedback" id="profileFeedback"></div>
+
+        <button type="button" class="profile-logout-btn" id="profileLogoutBtn">Đăng xuất</button>
       </div>
     </div>
   </div>
@@ -3371,8 +3862,9 @@
       document.getElementById('modalPlanPrice').textContent = p.priceText;
       modalFeedback.textContent = '';
       modalFeedback.className = 'modal-feedback';
-      locketInput.value = '';
-      modalSubmitBtn.classList.remove('is-ready');
+      const linked = typeof getLinkedLocketUsername === 'function' ? getLinkedLocketUsername() : '';
+      locketInput.value = linked ? ('https://locket.cam/' + linked) : '';
+      modalSubmitBtn.classList.toggle('is-ready', locketInput.value.trim().length > 6);
       modal.classList.add('is-open');
       setTimeout(() => locketInput.focus(), 120);
     }
@@ -3716,6 +4208,8 @@
         closeSupport();
         closeLegal();
         toggleChat(false);
+        if (typeof closeAuthModal === 'function') closeAuthModal();
+        if (typeof closeProfileModal === 'function') closeProfileModal();
       }
     });
 
@@ -3800,7 +4294,6 @@
         revealEls.forEach(el => el.classList.add('is-visible'));
       }
 
-      // Gentle desktop parallax on floating hero elements
       const floats = document.querySelectorAll('.hero-floats .float-item');
       const hero = document.getElementById('top');
       if (hero && floats.length && window.matchMedia('(pointer: fine)').matches) {
@@ -3834,7 +4327,8 @@
       stopReissuePolling();
       reissueFeedback.className = 'modal-feedback';
       reissueFeedback.innerHTML = '';
-      reissueInput.value = '';
+      const linked = typeof getLinkedLocketUsername === 'function' ? getLinkedLocketUsername() : '';
+      reissueInput.value = linked || '';
       reissueSubmitBtn.disabled = false;
       reissueSubmitBtn.textContent = 'Kiểm tra & Cấp lại Key';
       reissueModal.classList.add('is-open');
@@ -3952,7 +4446,443 @@
         reissueSubmitBtn.textContent = 'Kiểm tra & Cấp lại Key';
       }
     });
+  </script>
 
+  <!-- ============== 13. FIREBASE AUTH (EMAIL/PW + GOOGLE) + ĐỔI TÊN/AVATAR + LIÊN KẾT LOCKET ============== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      sendPasswordResetEmail,
+      updateProfile,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    // 👇 DÁN firebaseConfig TỪ FIREBASE CONSOLE VÀO ĐÂY:
+    const firebaseConfig = {
+      apiKey: "DAN_API_KEY_CUA_BAN",
+      authDomain: "DAN_PROJECT_ID.firebaseapp.com",
+      projectId: "DAN_PROJECT_ID",
+      storageBucket: "DAN_PROJECT_ID.firebasestorage.app",
+      messagingSenderId: "DAN_SENDER_ID",
+      appId: "DAN_APP_ID"
+    };
+
+    const isFirebaseConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("DAN_");
+    let auth = null;
+    let googleProvider = null;
+
+    if (isFirebaseConfigured) {
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      auth.languageCode = "vi";
+      googleProvider = new GoogleAuthProvider();
+    }
+
+    const authModal = document.getElementById("authModal");
+    const profileModal = document.getElementById("profileModal");
+    const authFeedback = document.getElementById("authFeedback");
+    const profileFeedback = document.getElementById("profileFeedback");
+    const authNavBtn = document.getElementById("authNavBtn");
+    const mobileAuthLink = document.getElementById("mobileAuthLink");
+    const authInAppWarn = document.getElementById("authInAppWarn");
+
+    let currentUser = null;
+    let authMode = "login";
+    let pendingLocketLookup = null;
+
+    if (/Zalo|FBAN|FBAV/i.test(navigator.userAgent || "")) {
+      authInAppWarn.style.display = "block";
+    }
+
+    function getLocalProfileKey(uid) {
+      return "lkg_profile_" + uid;
+    }
+
+    function loadLocalProfile(uid) {
+      try {
+        return JSON.parse(localStorage.getItem(getLocalProfileKey(uid)) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveLocalProfile(uid, patch) {
+      const merged = Object.assign({}, loadLocalProfile(uid), patch);
+      try {
+        localStorage.setItem(getLocalProfileKey(uid), JSON.stringify(merged));
+      } catch (e) {}
+      return merged;
+    }
+
+    function getEffectiveProfile(user) {
+      if (!user) return null;
+      const local = loadLocalProfile(user.uid);
+      const displayName = local.customName || user.displayName || (user.email ? user.email.split("@")[0] : "Thành viên");
+      const avatarType = local.avatarType || (user.photoURL ? "url" : "initial");
+      const avatarValue = local.avatarValue || user.photoURL || displayName.charAt(0).toUpperCase();
+      return {
+        displayName,
+        avatarType,
+        avatarValue,
+        email: user.email || "",
+        locketUsername: local.locketUsername || "",
+        locketFullName: local.locketFullName || "",
+        locketAvatarUrl: local.locketAvatarUrl || ""
+      };
+    }
+
+    window.getLinkedLocketUsername = function () {
+      if (!currentUser) return "";
+      return loadLocalProfile(currentUser.uid).locketUsername || "";
+    };
+
+    function renderAvatarInto(el, prof) {
+      el.innerHTML = "";
+      if (prof.avatarType === "url" && prof.avatarValue) {
+        const img = document.createElement("img");
+        img.src = prof.avatarValue;
+        img.alt = prof.displayName;
+        img.onerror = () => {
+          el.textContent = (prof.displayName || "U").charAt(0).toUpperCase();
+        };
+        el.appendChild(img);
+      } else if (prof.avatarType === "emoji" && prof.avatarValue) {
+        el.textContent = prof.avatarValue;
+      } else {
+        el.textContent = (prof.displayName || "U").charAt(0).toUpperCase();
+      }
+    }
+
+    function renderAuthUI() {
+      if (!currentUser) {
+        authNavBtn.classList.remove("is-logged");
+        authNavBtn.innerHTML = '<span class="auth-nav-label">Đăng nhập</span>';
+        if (mobileAuthLink) mobileAuthLink.textContent = "👤 Đăng nhập / Tài khoản";
+        return;
+      }
+      const prof = getEffectiveProfile(currentUser);
+      authNavBtn.classList.add("is-logged");
+      authNavBtn.innerHTML = '<span class="auth-nav-ava" id="navAvaMount"></span><span class="auth-nav-label" id="navNameMount"></span>';
+      renderAvatarInto(document.getElementById("navAvaMount"), prof);
+      document.getElementById("navNameMount").textContent = prof.displayName;
+      if (mobileAuthLink) {
+        mobileAuthLink.textContent = "👤 " + prof.displayName + (prof.locketUsername ? " (@" + prof.locketUsername + ")" : "");
+      }
+
+      // Cập nhật modal hồ sơ nếu đang mở
+      const avaContent = document.getElementById("profileAvaContent");
+      renderAvatarInto(avaContent, prof);
+      document.getElementById("profileEmail").textContent = prof.email;
+      document.getElementById("profileNameInput").value = prof.displayName;
+      document.getElementById("profileLocketInput").value = prof.locketUsername ? "@" + prof.locketUsername : "";
+
+      const badge = document.getElementById("profileLocketBadge");
+      if (prof.locketUsername) {
+        badge.style.display = "inline-flex";
+        badge.textContent = "Đã liên kết Locket: @" + prof.locketUsername;
+      } else {
+        badge.style.display = "none";
+      }
+    }
+
+    function mapFirebaseError(err) {
+      const code = err && err.code ? err.code : "";
+      if (code === "auth/invalid-email") return "Email không đúng định dạng.";
+      if (code === "auth/user-not-found" || code === "auth/invalid-credential") return "Email hoặc mật khẩu không đúng.";
+      if (code === "auth/wrong-password") return "Mật khẩu chưa chính xác.";
+      if (code === "auth/email-already-in-use") return "Email này đã được đăng ký rồi.";
+      if (code === "auth/weak-password") return "Mật khẩu cần tối thiểu 6 ký tự.";
+      if (code === "auth/popup-closed-by-user") return "Bạn đã đóng cửa sổ đăng nhập Google.";
+      if (code === "auth/popup-blocked") return "Trình duyệt chặn popup. Hãy mở bằng Safari / Chrome.";
+      if (code === "auth/unauthorized-domain") return "Domain chưa được thêm vào Authorized domains trên Firebase.";
+      return err && err.message ? err.message : "Đăng nhập thất bại, vui lòng thử lại.";
+    }
+
+    window.setAuthMode = function (mode) {
+      authMode = mode;
+      document.getElementById("tabLogin").classList.toggle("is-active", mode === "login");
+      document.getElementById("tabRegister").classList.toggle("is-active", mode === "register");
+      document.getElementById("authModalTitle").textContent = mode === "login" ? "Đăng nhập" : "Tạo tài khoản";
+      document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Đăng nhập" : "Đăng ký ngay";
+      document.getElementById("authNameInput").style.display = mode === "register" ? "block" : "none";
+      document.getElementById("authForgotBtn").style.display = mode === "login" ? "inline-block" : "none";
+      authFeedback.textContent = "";
+      authFeedback.className = "modal-feedback";
+    };
+
+    window.openAccountEntry = function () {
+      if (currentUser) {
+        renderAuthUI();
+        profileFeedback.textContent = "";
+        profileFeedback.className = "modal-feedback";
+        document.getElementById("profileLocketPreview").classList.remove("is-show");
+        document.getElementById("profileSyncLocketBtn").style.display = "none";
+        pendingLocketLookup = null;
+        profileModal.classList.add("is-open");
+      } else {
+        authFeedback.textContent = "";
+        authFeedback.className = "modal-feedback";
+        if (!isFirebaseConfigured) {
+          authFeedback.className = "modal-feedback err";
+          authFeedback.textContent = "Chưa dán firebaseConfig trong index.html (xem hướng dẫn).";
+        }
+        authModal.classList.add("is-open");
+      }
+    };
+
+    window.closeAuthModal = function () {
+      authModal.classList.remove("is-open");
+    };
+
+    window.closeProfileModal = function () {
+      profileModal.classList.remove("is-open");
+    };
+
+    document.getElementById("authClose").addEventListener("click", window.closeAuthModal);
+    authModal.addEventListener("click", e => {
+      if (e.target === authModal) window.closeAuthModal();
+    });
+
+    document.getElementById("profileClose").addEventListener("click", window.closeProfileModal);
+    profileModal.addEventListener("click", e => {
+      if (e.target === profileModal) window.closeProfileModal();
+    });
+
+    if (auth) {
+      onAuthStateChanged(auth, user => {
+        currentUser = user || null;
+        renderAuthUI();
+      });
+    }
+
+    // Đăng nhập bằng Google
+    document.getElementById("googleLoginBtn").addEventListener("click", async () => {
+      if (!auth) {
+        authFeedback.className = "modal-feedback err";
+        authFeedback.textContent = "Chưa cấu hình Firebase (hãy dán firebaseConfig).";
+        return;
+      }
+      authFeedback.className = "modal-feedback";
+      authFeedback.textContent = "Đang mở đăng nhập Google...";
+      try {
+        await signInWithPopup(auth, googleProvider);
+        window.closeAuthModal();
+      } catch (err) {
+        authFeedback.className = "modal-feedback err";
+        authFeedback.textContent = mapFirebaseError(err);
+      }
+    });
+
+    // Đăng nhập / Đăng ký bằng Email & Mật khẩu
+    document.getElementById("authForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!auth) {
+        authFeedback.className = "modal-feedback err";
+        authFeedback.textContent = "Chưa cấu hình Firebase (hãy dán firebaseConfig).";
+        return;
+      }
+      const email = document.getElementById("authEmailInput").value.trim();
+      const pass = document.getElementById("authPasswordInput").value;
+      const name = document.getElementById("authNameInput").value.trim();
+      if (!email || pass.length < 6) {
+        authFeedback.className = "modal-feedback err";
+        authFeedback.textContent = "Vui lòng nhập email hợp lệ và mật khẩu tối thiểu 6 ký tự.";
+        return;
+      }
+
+      const btn = document.getElementById("authSubmitBtn");
+      btn.disabled = true;
+      authFeedback.className = "modal-feedback";
+      authFeedback.textContent = authMode === "login" ? "Đang đăng nhập..." : "Đang tạo tài khoản...";
+
+      try {
+        if (authMode === "login") {
+          await signInWithEmailAndPassword(auth, email, pass);
+        } else {
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          if (name && cred.user) {
+            await updateProfile(cred.user, { displayName: name });
+            saveLocalProfile(cred.user.uid, { customName: name });
+          }
+        }
+        window.closeAuthModal();
+      } catch (err) {
+        authFeedback.className = "modal-feedback err";
+        authFeedback.textContent = mapFirebaseError(err);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Quên mật khẩu
+    document.getElementById("authForgotBtn").addEventListener("click", async () => {
+      if (!auth) return;
+      const email = document.getElementById("authEmailInput").value.trim();
+      if (!email) {
+        authFeedback.className = "modal-feedback err";
+        authFeedback.textContent = "Nhập email của bạn vào ô trên trước rồi bấm Quên mật khẩu.";
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        authFeedback.className = "modal-feedback ok";
+        authFeedback.textContent = "✅ Đã gửi email đặt lại mật khẩu tới " + email;
+      } catch (err) {
+        authFeedback.className = "modal-feedback err";
+        authFeedback.textContent = mapFirebaseError(err);
+      }
+    });
+
+    // Đổi ảnh đại diện từ máy (nén nhỏ 200x200 JPG lưu trực tiếp)
+    document.getElementById("profileAvaFile").addEventListener("change", e => {
+      if (!currentUser) return;
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const size = 200;
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+          saveLocalProfile(currentUser.uid, { avatarType: "url", avatarValue: dataUrl });
+          renderAuthUI();
+          profileFeedback.className = "modal-feedback ok";
+          profileFeedback.textContent = "✅ Đã cập nhật ảnh đại diện!";
+        };
+        img.src = String(ev.target.result || "");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    window.selectPresetAvatar = function (emoji) {
+      if (!currentUser) return;
+      saveLocalProfile(currentUser.uid, { avatarType: "emoji", avatarValue: emoji });
+      renderAuthUI();
+      profileFeedback.className = "modal-feedback ok";
+      profileFeedback.textContent = "✅ Đã đổi avatar thành " + emoji;
+    };
+
+    window.resetAvatarToDefault = function () {
+      if (!currentUser) return;
+      saveLocalProfile(currentUser.uid, { avatarType: "", avatarValue: "" });
+      renderAuthUI();
+      profileFeedback.className = "modal-feedback ok";
+      profileFeedback.textContent = "Đã đặt lại avatar mặc định.";
+    };
+
+    // Lưu tên hiển thị
+    document.getElementById("profileSaveNameBtn").addEventListener("click", async () => {
+      if (!currentUser) return;
+      const newName = document.getElementById("profileNameInput").value.trim();
+      if (!newName) {
+        profileFeedback.className = "modal-feedback err";
+        profileFeedback.textContent = "Tên hiển thị không được để trống.";
+        return;
+      }
+      try {
+        await updateProfile(currentUser, { displayName: newName });
+        saveLocalProfile(currentUser.uid, { customName: newName });
+        renderAuthUI();
+        profileFeedback.className = "modal-feedback ok";
+        profileFeedback.textContent = "✅ Đã lưu tên hiển thị mới!";
+      } catch (err) {
+        profileFeedback.className = "modal-feedback err";
+        profileFeedback.textContent = mapFirebaseError(err);
+      }
+    });
+
+    // Liên kết tài khoản Locket (không cần mật khẩu)
+    document.getElementById("profileLookupLocketBtn").addEventListener("click", async () => {
+      if (!currentUser) return;
+      const raw = document.getElementById("profileLocketInput").value.trim();
+      const username = typeof extractLocketUsername === "function" ? extractLocketUsername(raw) : raw.replace(/^@+/, "");
+      if (!username) {
+        profileFeedback.className = "modal-feedback err";
+        profileFeedback.textContent = "Nhập @username hoặc dán link locket.cam/... hợp lệ.";
+        return;
+      }
+
+      const btn = document.getElementById("profileLookupLocketBtn");
+      const apiBase = (window.ORDER_API_URL || "https://bot-locket-gold-1.onrender.com").replace(/\/$/, "");
+      btn.disabled = true;
+      btn.textContent = "Đang tìm...";
+      profileFeedback.className = "modal-feedback";
+      profileFeedback.textContent = "";
+
+      try {
+        const res = await fetch(apiBase + "/api/web/lookup-locket?username=" + encodeURIComponent(username));
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || "Không tìm thấy tài khoản Locket.");
+
+        pendingLocketLookup = data;
+        saveLocalProfile(currentUser.uid, {
+          locketUsername: data.username,
+          locketFullName: data.fullName || "",
+          locketAvatarUrl: data.avatarUrl || ""
+        });
+        renderAuthUI();
+
+        const preview = document.getElementById("profileLocketPreview");
+        const previewImg = document.getElementById("previewLocketAva");
+        preview.classList.add("is-show");
+        if (data.avatarUrl) {
+          previewImg.style.visibility = "visible";
+          previewImg.src = data.avatarUrl;
+        } else {
+          previewImg.style.visibility = "hidden";
+        }
+        document.getElementById("previewLocketName").textContent = data.fullName || ("@" + data.username);
+        document.getElementById("previewLocketHandle").textContent = "@" + data.username;
+        document.getElementById("profileSyncLocketBtn").style.display = "block";
+        profileFeedback.className = "modal-feedback ok";
+        profileFeedback.textContent = "✅ Đã liên kết @" + data.username + "! Khi đặt đơn sẽ tự điền sẵn.";
+      } catch (err) {
+        profileFeedback.className = "modal-feedback err";
+        profileFeedback.textContent = "❌ " + (err.message || "Không tìm thấy tài khoản Locket.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Tìm";
+      }
+    });
+
+    // Đồng bộ tên & avatar Locket sang hồ sơ web
+    document.getElementById("profileSyncLocketBtn").addEventListener("click", async () => {
+      if (!currentUser || !pendingLocketLookup) return;
+      const patch = {};
+      if (pendingLocketLookup.fullName) {
+        patch.customName = pendingLocketLookup.fullName;
+        try { await updateProfile(currentUser, { displayName: pendingLocketLookup.fullName }); } catch (e) {}
+      }
+      if (pendingLocketLookup.avatarUrl) {
+        patch.avatarType = "url";
+        patch.avatarValue = pendingLocketLookup.avatarUrl;
+      }
+      saveLocalProfile(currentUser.uid, patch);
+      renderAuthUI();
+      profileFeedback.className = "modal-feedback ok";
+      profileFeedback.textContent = "✅ Đã đồng bộ tên & avatar từ Locket!";
+    });
+
+    // Đăng xuất
+    document.getElementById("profileLogoutBtn").addEventListener("click", async () => {
+      if (!auth) return;
+      await signOut(auth);
+      window.closeProfileModal();
+    });
   </script>
 </body>
 </html>
