@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: 255 255 255;
@@ -572,7 +573,7 @@
     .phone-frame-anim {
       opacity: 0;
       transform: scale(0.55) rotate(-10deg);
-      animation: phonePop 0.95s cubic-bezier(0.22, 1, 0.36, 1) 2.75s forwards;
+      animation: phonePop 0.92s cubic-bezier(0.22, 1.18, 0.36, 1) 2.45s forwards;
     }
 
     @keyframes phonePop {
@@ -794,7 +795,7 @@
       text-align: center;
       opacity: 0;
       transform: translateY(18px);
-      animation: revealTop 0.8s cubic-bezier(0.22, 1, 0.36, 1) 3.0s forwards;
+      animation: revealTop 0.78s cubic-bezier(0.22, 1, 0.36, 1) 2.68s forwards;
     }
 
     .hero-wordmark {
@@ -2023,7 +2024,7 @@
       color: #1A1A1A;
     }
 
-    /* ================= INTRO SPLASH ANIMATION ================= */
+    /* ================= INTRO SPLASH ANIMATION (KINETIC TYPOGRAPHY) ================= */
     #lkgIntroSplash {
       position: fixed;
       inset: 0;
@@ -2031,52 +2032,115 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(160deg, #FFE89A 0%, #FFF7D8 52%, #FFFDF7 100%);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(180deg, #FFE49E 0%, #FFF3CE 42%, #FFFBF0 78%, #FFFDF8 100%);
+      transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: default;
       pointer-events: auto;
       touch-action: none;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
+      overflow: hidden;
+    }
+
+    #lkgIntroSplash::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(circle at 50% 18%, rgba(255, 191, 46, 0.34), transparent 58%);
+      pointer-events: none;
     }
 
     #lkgIntroSplash.is-leaving {
       opacity: 0;
-      transform: scale(1.06);
+      transform: scale(1.04) translateY(-10px);
       pointer-events: none;
     }
 
     .lkg-intro-stack {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      line-height: 0.94;
-      gap: 6px;
-      padding: 20px;
+      line-height: 0.9;
+      gap: 2px;
+      padding: 24px;
       text-align: center;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(42px);
+    }
+
+    .lkg-intro-stack.step-2 {
+      transform: translateY(18px);
+    }
+
+    .lkg-intro-stack.step-3 {
+      transform: translateY(0px);
+    }
+
+    .lkg-intro-stack.is-exit {
+      transform: translateY(-18px) scale(0.94);
     }
 
     .lkg-intro-word {
       display: inline-block;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-weight: 900;
-      font-size: clamp(48px, 15vw, 96px);
-      letter-spacing: -0.04em;
-      color: #1A1200;
+      font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 800;
+      font-size: clamp(50px, 14.5vw, 94px);
+      letter-spacing: -0.045em;
+      color: #161000;
       opacity: 0;
-      transform: scale(0.55) translateY(30px) rotate(var(--tilt, 0deg));
-      will-change: transform, opacity;
-      transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1.32, 0.36, 1);
+      filter: blur(8px);
+      transform: scale(0.42) translateY(26px) translateX(var(--sx, 0px)) rotate(calc(var(--tilt, 0deg) * 1.9));
+      will-change: transform, opacity, filter;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
-    .lkg-intro-word.w1 { --tilt: -6deg; }
-    .lkg-intro-word.w2 { --tilt: 3.5deg; }
-    .lkg-intro-word.w3 { --tilt: -4.5deg; }
+    .lkg-intro-word.w1 {
+      --tilt: -5.5deg;
+      --sx: -4px;
+    }
+
+    .lkg-intro-word.w2 {
+      --tilt: 2.5deg;
+      --sx: 6px;
+      font-size: clamp(54px, 15.5vw, 100px);
+    }
+
+    .lkg-intro-word.w3 {
+      --tilt: -3.5deg;
+      --sx: -2px;
+      font-size: clamp(52px, 15vw, 96px);
+    }
 
     .lkg-intro-word.is-in {
-      opacity: 1 !important;
-      transform: scale(1) translateY(0) rotate(var(--tilt, 0deg)) !important;
+      animation: lkgKineticSnap 0.68s cubic-bezier(0.18, 1.38, 0.34, 1) forwards;
+    }
+
+    @keyframes lkgKineticSnap {
+      0% {
+        opacity: 0;
+        filter: blur(8px);
+        transform: scale(0.42) translateY(26px) translateX(var(--sx, 0px)) rotate(calc(var(--tilt, 0deg) * 1.9));
+      }
+      45% {
+        opacity: 1;
+        filter: blur(0px);
+      }
+      72% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: scale(1.07) translateY(-4px) translateX(var(--sx, 0px)) rotate(calc(var(--tilt, 0deg) * 0.85));
+      }
+      88% {
+        transform: scale(0.985) translateY(1px) translateX(var(--sx, 0px)) rotate(calc(var(--tilt, 0deg) * 1.04));
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: scale(1) translateY(0) translateX(var(--sx, 0px)) rotate(var(--tilt, 0deg));
+      }
     }
 
     /* ================= 2x2 LOCKET WIDGET INSIDE PHONE ================= */
@@ -3253,24 +3317,32 @@
     (function () {
       var splash = document.getElementById('lkgIntroSplash');
       if (!splash) return;
+      var stack = splash.querySelector('.lkg-intro-stack');
       var words = splash.querySelectorAll('.lkg-intro-word');
-      var delays = [140, 780, 1420];
-      words.forEach(function (el, idx) {
-        setTimeout(function () {
-          el.classList.add('is-in');
-        }, delays[idx] || (idx * 640 + 140));
-      });
-      var dismissed = false;
-      function dismissSplash() {
-        if (dismissed) return;
-        dismissed = true;
+
+      // Nhịp giống hệt video: từ 1 giữa màn -> từ 2 đẩy lên -> từ 3 chốt khối -> thoát mượt
+      setTimeout(function () {
+        if (words[0]) words[0].classList.add('is-in');
+      }, 150);
+
+      setTimeout(function () {
+        if (stack) stack.classList.add('step-2');
+        if (words[1]) words[1].classList.add('is-in');
+      }, 720);
+
+      setTimeout(function () {
+        if (stack) stack.classList.add('step-3');
+        if (words[2]) words[2].classList.add('is-in');
+      }, 1280);
+
+      // Không cho chạm bỏ qua - chạy hết intro giống video
+      setTimeout(function () {
+        if (stack) stack.classList.add('is-exit');
         splash.classList.add('is-leaving');
         setTimeout(function () {
           if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-        }, 700);
-      }
-      // Không cho chạm bỏ qua - chạy hết intro giống video
-      setTimeout(dismissSplash, 2700);
+        }, 720);
+      }, 2480);
     })();
   </script>
 
