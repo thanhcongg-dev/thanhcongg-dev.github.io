@@ -4013,6 +4013,208 @@
       modal.classList.remove('is-open');
     }
 
+    window.openOrderDetailFromProfile = function (order) {
+      if (!order || !order.orderCode) return;
+      const botUrl = 'https://zalo.me/4363882791365502214';
+      const apiBase = (window.ORDER_API_URL || 'https://bot-locket-gold-1.onrender.com').replace(/\/$/, '');
+
+      stopWebOrderPolling();
+      const prof = document.getElementById('profileModal');
+      if (prof) prof.classList.remove('is-open');
+
+      openModal(0);
+      locketInput.value = order.username ? ('@' + order.username) : '';
+
+      const esc = s => String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+      // Case 1: Đơn đã duyệt -> hiện Key, nút Copy & link tải DNS
+      if (order.status === 'approved' && order.key) {
+        const safeKey = esc(order.key);
+        const safePortal = order.portalUrl ? esc(order.portalUrl) : '';
+        modalFeedback.className = 'modal-feedback ok';
+        modalFeedback.innerHTML =
+          '<div class="web-key-box">' +
+            '<div><strong>🎉 Đã duyệt đơn ' + esc(order.orderCode) + '!</strong></div>' +
+            '<div style="margin-top:4px">Tài khoản: <strong>@' + esc(order.username) + '</strong></div>' +
+            '<div class="web-key-code">' + safeKey + '</div>' +
+            '<div class="order-actions">' +
+              '<button type="button" class="order-btn-copy" id="copyDetailKeyBtn">Copy Key</button>' +
+              (safePortal ? '<a class="order-btn-zalo" href="' + safePortal + '" target="_blank" rel="noopener">Mở trang cài DNS</a>' : '') +
+            '</div>' +
+            '<div style="margin-top:8px;font-size:12px;line-height:1.5">' +
+              '⚠️ Mã Key có hiệu lực 60 phút và tự hủy sau 1 lần tải thành công. Mở link bằng Safari để tải cấu hình DNS.' +
+            '</div>' +
+          '</div>';
+        const copyKeyBtn = document.getElementById('copyDetailKeyBtn');
+        if (copyKeyBtn) {
+          copyKeyBtn.addEventListener('click', () => {
+            copyTextSafe(order.key).then(ok => {
+              copyKeyBtn.textContent = ok ? 'Đã copy Key ✓' : 'Copy thủ công';
+            });
+          });
+        }
+        return;
+      }
+
+      // Case 2: Yêu cầu cấp lại Key đang chờ Admin duyệt
+      if (order.status === 'pending_reissue' || order.type === 'reissue') {
+        modalFeedback.className = 'modal-feedback ok';
+        modalFeedback.innerHTML =
+          '<div class="order-result-box">' +
+            '<div><strong>🔄 Yêu cầu cấp lại ' + esc(order.orderCode) + '</strong></div>' +
+            '<div style="margin-top:6px;font-size:13px">Tài khoản: <strong>@' + esc(order.username) + '</strong></div>' +
+            '<div style="margin-top:8px;font-size:12.5px;color:#1e40af;background:#dbeafe;padding:8px 10px;border-radius:10px">' +
+              '⏳ Đang chờ Admin duyệt cấp lại Key. Nếu bạn thoát ra ngoài, khi Admin duyệt Key mới sẽ tự lưu về mục <b>Đơn hàng của tôi</b>!' +
+            '</div>' +
+          '</div>';
+        startWebOrderPolling(order.orderCode, apiBase);
+        return;
+      }
+
+      // Case 3: Đơn chờ thanh toán hoặc đã gửi bill chờ duyệt -> hiện mã QR + gửi bill + theo dõi tự động
+      const amountNum = Number(order.amount || 45000);
+      const amountStr = amountNum.toLocaleString('vi-VN') + 'đ';
+      const bankId = order.bankId || 'TCB';
+      const accountNo = order.accountNo || '999983862009';
+      const accountName = order.accountName || 'HA VAN THANH';
+      const transferNote = order.transferNote || ('LOCKET ' + order.orderCode + ' ' + order.username);
+      const qrUrl = order.qrUrl || (
+        'https://img.vietqr.io/image/' + encodeURIComponent(bankId) + '-' + encodeURIComponent(accountNo) +
+        '-compact2.png?amount=' + encodeURIComponent(amountNum) +
+        '&addInfo=' + encodeURIComponent(transferNote) +
+        '&accountName=' + encodeURIComponent(accountName)
+      );
+      const isBillSent = order.status === 'pending_review';
+
+      modalFeedback.className = 'modal-feedback ok';
+      modalFeedback.innerHTML =
+        '<div class="order-result-box">' +
+          '<div><strong>' + (isBillSent ? '⏳ Đơn ' + esc(order.orderCode) + ' — Đang chờ Admin duyệt bill' : '💳 Thanh toán đơn ' + esc(order.orderCode)) + '</strong></div>' +
+          '<img class="web-qr-img" src="' + esc(qrUrl) + '" alt="Mã QR thanh toán ' + esc(order.orderCode) + '" />' +
+          '<div class="web-order-meta">' +
+            '<div><span>Tài khoản</span><strong>@' + esc(order.username) + '</strong></div>' +
+            '<div><span>Số tiền</span><strong>' + esc(amountStr) + '</strong></div>' +
+            '<div><span>Ngân hàng</span><strong>' + esc(bankId) + ' · ' + esc(accountNo) + '</strong></div>' +
+            '<div><span>Chủ TK</span><strong>' + esc(accountName) + '</strong></div>' +
+            '<div><span>Nội dung CK</span><strong>' + esc(transferNote) + '</strong></div>' +
+          '</div>' +
+          '<div class="order-actions">' +
+            '<button type="button" class="order-btn-copy" id="copyDetailNoteBtn">Copy nội dung CK</button>' +
+            '<a class="order-btn-zalo" href="' + botUrl + '" target="_blank" rel="noopener">Mở Bot Zalo</a>' +
+          '</div>' +
+          '<div class="web-bill-upload">' +
+            '<strong>' + (isBillSent ? 'Gửi lại ảnh bill nếu cần:' : 'Gửi ảnh bill để Admin duyệt tay:') + '</strong>' +
+            '<input type="file" id="detailBillFile" accept="image/*" />' +
+            '<img class="web-bill-preview" id="detailBillPreview" alt="Xem trước ảnh bill" />' +
+            '<button type="button" class="order-btn-send-bill" id="sendDetailBillBtn">' + (isBillSent ? 'Đã gửi bill ✓ (gửi lại)' : 'Gửi ảnh bill cho Admin') + '</button>' +
+            '<div id="detailBillStatus" style="margin-top:6px;font-size:12px;color:' + (isBillSent ? '#047857' : 'rgba(26,18,0,0.75)') + '">' +
+              (isBillSent ? '✅ Đã gửi ảnh bill! Nếu bạn thoát ra ngoài, khi Admin duyệt Key sẽ tự lưu về mục Đơn hàng của tôi.' : '') +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      const copyNoteBtn = document.getElementById('copyDetailNoteBtn');
+      if (copyNoteBtn) {
+        copyNoteBtn.addEventListener('click', () => {
+          copyTextSafe(transferNote).then(ok => {
+            copyNoteBtn.textContent = ok ? 'Đã copy ✓' : 'Copy thủ công';
+          });
+        });
+      }
+
+      let selectedBase64 = '';
+      let selectedMime = 'image/jpeg';
+      let selectedName = 'bill.jpg';
+      const billInput = document.getElementById('detailBillFile');
+      const billPreview = document.getElementById('detailBillPreview');
+      const sendBillBtn = document.getElementById('sendDetailBillBtn');
+      const billStatus = document.getElementById('detailBillStatus');
+
+      billInput.addEventListener('change', () => {
+        const file = billInput.files && billInput.files[0];
+        if (!file) return;
+        selectedMime = 'image/jpeg';
+        selectedName = 'bill.jpg';
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const rawUrl = String(ev.target.result || '');
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 1280;
+            let w = img.width, h = img.height;
+            if (w > maxW) {
+              h = Math.round(h * (maxW / w));
+              w = maxW;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            selectedBase64 = canvas.toDataURL('image/jpeg', 0.8);
+            billPreview.src = selectedBase64;
+            billPreview.style.display = 'block';
+          };
+          img.onerror = () => {
+            selectedBase64 = rawUrl;
+            selectedMime = file.type || 'image/jpeg';
+            billPreview.src = selectedBase64;
+            billPreview.style.display = 'block';
+          };
+          img.src = rawUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      sendBillBtn.addEventListener('click', async () => {
+        if (!selectedBase64) {
+          billStatus.style.color = '#b91c1c';
+          billStatus.textContent = 'Vui lòng chọn ảnh chụp bill chuyển khoản trước.';
+          return;
+        }
+        sendBillBtn.disabled = true;
+        sendBillBtn.textContent = 'Đang gửi ảnh bill...';
+        billStatus.style.color = '#1A1200';
+        billStatus.textContent = '';
+
+        try {
+          const upRes = await fetch(apiBase + '/api/web/upload-bill', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              orderCode: order.orderCode,
+              imageBase64: selectedBase64,
+              mimeType: selectedMime,
+              fileName: selectedName
+            })
+          });
+          const upData = await upRes.json();
+          if (!upRes.ok || !upData.ok) throw new Error(upData.error || 'Gửi bill thất bại');
+          billStatus.style.color = '#047857';
+          billStatus.textContent = '✅ Đã gửi ảnh bill cho Admin! Đang chờ duyệt — nếu bạn thoát ra ngoài, Key sẽ tự lưu về Đơn hàng của tôi.';
+          sendBillBtn.textContent = 'Đã gửi bill ✓';
+          startWebOrderPolling(order.orderCode, apiBase);
+        } catch (upErr) {
+          sendBillBtn.disabled = false;
+          sendBillBtn.textContent = 'Gửi lại ảnh bill';
+          billStatus.style.color = '#b91c1c';
+          billStatus.textContent = '❌ ' + (upErr.message || 'Gửi bill thất bại');
+        }
+      });
+
+      // Tự động kiểm tra trạng thái nếu khách đã gửi bill hoặc đang chờ duyệt
+      if (isBillSent) {
+        startWebOrderPolling(order.orderCode, apiBase);
+      }
+    };
+
     modalClose.addEventListener('click', closeModal);
     modal.addEventListener('click', e => {
       if (e.target === modal) closeModal();
@@ -5072,19 +5274,27 @@
           return;
         }
 
-        box.innerHTML = orders.map(o => {
+        box.innerHTML = orders.map((o, idx) => {
           const st = getOrderStatusMeta(o.status);
           const dateStr = o.createdAt ? new Date(o.createdAt).toLocaleString("vi-VN") : "";
           const amountStr = Number(o.amount || 0) > 0 ? Number(o.amount).toLocaleString("vi-VN") + "đ" : "Cấp lại Key";
-          let keyHtml = "";
+          let actionsHtml = "";
           if (o.status === "approved" && o.key) {
             const safeKey = escapeHtml(o.key);
             const safePortal = o.portalUrl ? escapeHtml(o.portalUrl) : "";
-            keyHtml =
+            actionsHtml =
               '<div class="my-order-key">Key: ' + safeKey + '</div>' +
               '<div class="my-order-actions">' +
                 '<button type="button" class="my-order-mini-btn" data-copy-key="' + safeKey + '">Copy Key</button>' +
                 (safePortal ? '<a class="my-order-mini-btn primary" href="' + safePortal + '" target="_blank" rel="noopener">Cài DNS</a>' : '') +
+              '</div>' +
+              '<div class="my-order-actions">' +
+                '<button type="button" class="my-order-mini-btn" data-view-order="' + idx + '">Xem chi tiết</button>' +
+              '</div>';
+          } else {
+            actionsHtml =
+              '<div class="my-order-actions">' +
+                '<button type="button" class="my-order-mini-btn primary" data-view-order="' + idx + '">Xem chi tiết / Thanh toán</button>' +
               '</div>';
           }
           return (
@@ -5097,10 +5307,20 @@
                 'Locket: <strong>@' + escapeHtml(o.username) + '</strong> · ' + escapeHtml(amountStr) +
                 (dateStr ? '<br>' + escapeHtml(dateStr) : '') +
               '</div>' +
-              keyHtml +
+              actionsHtml +
             '</div>'
           );
         }).join("");
+
+        box.querySelectorAll("[data-view-order]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-view-order"));
+            const order = orders[idx];
+            if (order && typeof window.openOrderDetailFromProfile === "function") {
+              window.openOrderDetailFromProfile(order);
+            }
+          });
+        });
 
         box.querySelectorAll("[data-copy-key]").forEach(btn => {
           btn.addEventListener("click", async () => {
