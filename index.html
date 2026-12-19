@@ -5025,14 +5025,15 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok || !data.reply) {
-          throw new Error(data.error || 'fallback');
+          throw new Error((data && data.error) ? data.error : ('HTTP ' + res.status));
         }
         typingEl.innerHTML = formatAiTextSafe(data.reply);
         gaHistory.push({ role: 'user', text: question });
         gaHistory.push({ role: 'model', text: data.reply });
         if (gaHistory.length > 12) gaHistory.splice(0, gaHistory.length - 12);
       } catch (err) {
-        typingEl.innerHTML = getFallbackReply(question);
+        const reason = String((err && err.message) || 'network error').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        typingEl.innerHTML = getFallbackReply(question) + '<div style="margin-top:6px;font-size:10.5px;color:#b45309;opacity:0.85">(' + reason + ')</div>';
       } finally {
         gaLog.scrollTop = gaLog.scrollHeight;
         gaBusy = false;
