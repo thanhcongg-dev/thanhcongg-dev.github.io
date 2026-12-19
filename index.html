@@ -4966,13 +4966,83 @@
       'Nhắn Zalo': 'Mua Locket Qua Bot Zalo <a href="https://zalo.me/4363882791365502214" target="_blank" rel="noopener">https://zalo.me/4363882791365502214</a>'
     };
 
+    const gaHistory = [];
+    let gaBusy = false;
+
+    function formatAiTextSafe(rawText) {
+      const escaped = String(rawText || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+      return escaped
+        .replace(/(https?:\/\/[^\s<]+)/g, function (url) {
+          const clean = url.replace(/[.,);!?]+$/, '');
+          const tail = url.slice(clean.length);
+          return '<a href="' + clean + '" target="_blank" rel="noopener">' + clean + '</a>' + tail;
+        })
+        .replace(/\n/g, '<br>');
+    }
+
+    function getFallbackReply(text) {
+      if (botReplies[text]) return botReplies[text];
+      const lower = String(text || '').toLowerCase();
+      if (lower.includes('zalo') || lower.includes('mua') || lower.includes('bot')) {
+        return botReplies['Nhắn Zalo'];
+      }
+      if (lower.includes('giá') || lower.includes('gia') || lower.includes('bao nhiêu')) {
+        return botReplies['Bảng giá'];
+      }
+      if (lower.includes('dns') || lower.includes('cài') || lower.includes('cai')) {
+        return botReplies['Cách cài DNS'];
+      }
+      if (lower.includes('caption') || lower.includes('tuyết')) {
+        return 'Mở <a href="https://thanhcongg-dev.github.io/captionlkg.github.io/" target="_blank" rel="noopener">Up locket caption tuyết rơi miễn phí</a> để dùng ngay nhé!';
+      }
+      return 'Mình đã nhận tin nhắn! Bạn bấm nút Liên hệ hỗ trợ hoặc chọn "Nhắn Zalo" bên trên để gặp admin nhé.';
+    }
+
+    async function askAssistantAI(question) {
+      if (!question || gaBusy) return;
+      gaBusy = true;
+      addMsg(question, 'user', false);
+
+      const typingEl = document.createElement('div');
+      typingEl.className = 'ga-msg bot';
+      typingEl.textContent = 'Đang trả lời...';
+      gaLog.appendChild(typingEl);
+      gaLog.scrollTop = gaLog.scrollHeight;
+
+      const apiBase = (window.ORDER_API_URL || 'https://bot-locket-gold-1.onrender.com').replace(/\/$/, '');
+      try {
+        const res = await fetch(apiBase + '/api/web/ai-chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: question,
+            history: gaHistory.slice(-8)
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok || !data.reply) {
+          throw new Error(data.error || 'fallback');
+        }
+        typingEl.innerHTML = formatAiTextSafe(data.reply);
+        gaHistory.push({ role: 'user', text: question });
+        gaHistory.push({ role: 'model', text: data.reply });
+        if (gaHistory.length > 12) gaHistory.splice(0, gaHistory.length - 12);
+      } catch (err) {
+        typingEl.innerHTML = getFallbackReply(question);
+      } finally {
+        gaLog.scrollTop = gaLog.scrollHeight;
+        gaBusy = false;
+      }
+    }
+
     document.querySelectorAll('.ga-chips button').forEach(btn => {
       btn.addEventListener('click', () => {
         const q = btn.getAttribute('data-q');
-        addMsg(q, 'user', false);
-        setTimeout(() => {
-          addMsg(botReplies[q] || 'Cảm ơn bạn đã nhắn tin! Bạn bấm Liên hệ hỗ trợ để gặp admin nhanh hơn nhé.', 'bot', true);
-        }, 280);
+        askAssistantAI(q);
       });
     });
 
@@ -4980,20 +5050,8 @@
       e.preventDefault();
       const val = gaInput.value.trim();
       if (!val) return;
-      addMsg(val, 'user', false);
       gaInput.value = '';
-      const lower = val.toLowerCase();
-      let reply = 'Mình đã nhận tin nhắn! Bạn bấm nút Liên hệ hỗ trợ hoặc chọn "Nhắn Zalo" bên trên để gặp admin nhé.';
-      if (lower.includes('zalo') || lower.includes('mua') || lower.includes('bot')) {
-        reply = botReplies['Nhắn Zalo'];
-      } else if (lower.includes('giá') || lower.includes('gia') || lower.includes('bao nhiêu')) {
-        reply = botReplies['Bảng giá'];
-      } else if (lower.includes('dns') || lower.includes('cài') || lower.includes('cai')) {
-        reply = botReplies['Cách cài DNS'];
-      } else if (lower.includes('caption') || lower.includes('tuyết')) {
-        reply = 'Mở <a href="https://thanhcongg-dev.github.io/captionlkg.github.io/" target="_blank" rel="noopener">Up locket caption tuyết rơi miễn phí</a> để dùng ngay nhé!';
-      }
-      setTimeout(() => addMsg(reply, 'bot', true), 280);
+      askAssistantAI(val);
     });
 
     /* ============== 11. SCROLL REVEAL & SUBTLE PARALLAX ============== */
