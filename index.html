@@ -4410,22 +4410,25 @@
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
 
-      // Case 1: Đơn đã duyệt -> hiện Key, nút Copy & link tải DNS
-      if (order.status === 'approved' && order.key) {
+      // Case 1: Đơn đã có file DNS -> tải trực tiếp (không cần Key)
+      if (order.status === 'approved' && (order.portalUrl || order.key)) {
+        const hasKey = Boolean(order.key);
         const safeKey = esc(order.key);
         const safePortal = order.portalUrl ? esc(order.portalUrl) : '';
         modalFeedback.className = 'modal-feedback ok';
         modalFeedback.innerHTML =
           '<div class="web-key-box">' +
-            '<div><strong>🎉 Đã duyệt đơn ' + esc(order.orderCode) + '!</strong></div>' +
+            '<div><strong>🎉 Hồ sơ DNS đơn ' + esc(order.orderCode) + ' đã sẵn sàng!</strong></div>' +
             '<div style="margin-top:4px">Tài khoản: <strong>@' + esc(order.username) + '</strong></div>' +
-            '<div class="web-key-code">' + safeKey + '</div>' +
+            (hasKey ? '<div class="web-key-code">' + safeKey + '</div>' : '') +
             '<div class="order-actions">' +
-              '<button type="button" class="order-btn-copy" id="copyDetailKeyBtn">Copy Key</button>' +
-              (safePortal ? '<a class="order-btn-zalo" href="' + safePortal + '" target="_blank" rel="noopener">Mở trang cài DNS</a>' : '') +
+              (hasKey ? '<button type="button" class="order-btn-copy" id="copyDetailKeyBtn">Copy Key</button>' : '') +
+              (safePortal ? '<a class="order-btn-zalo" href="' + safePortal + '" target="_blank" rel="noopener">Tải hồ sơ DNS (Safari)</a>' : '') +
             '</div>' +
             '<div style="margin-top:8px;font-size:12px;line-height:1.5">' +
-              '⚠️ Mã Key có hiệu lực 60 phút và tự hủy sau 1 lần tải thành công. Mở link bằng Safari để tải cấu hình DNS.' +
+              (hasKey
+                ? '⚠️ Mã Key có hiệu lực 60 phút. Mở link bằng Safari để tải cấu hình DNS.'
+                : '📥 Bấm nút trên bằng Safari để tải trực tiếp file DNS về iPhone (không cần nhập Key). Sau đó vào Cài đặt → Đã tải về hồ sơ → Cài đặt → bật tin cậy Root CA.') +
             '</div>' +
           '</div>';
         const copyKeyBtn = document.getElementById('copyDetailKeyBtn');
@@ -4436,6 +4439,21 @@
             });
           });
         }
+        return;
+      }
+
+      // Case 1.5: Đã duyệt đơn, đang chờ Admin tải file (~30 phút)
+      if (order.status === 'waiting_file') {
+        modalFeedback.className = 'modal-feedback ok';
+        modalFeedback.innerHTML =
+          '<div class="order-result-box">' +
+            '<div><strong>✅ Đã duyệt đơn ' + esc(order.orderCode) + '!</strong></div>' +
+            '<div style="margin-top:6px;font-size:13px">Tài khoản: <strong>@' + esc(order.username) + '</strong></div>' +
+            '<div style="margin-top:8px;font-size:12.5px;color:#1e40af;background:#dbeafe;padding:9px 11px;border-radius:10px;line-height:1.5">' +
+              '⏳ Admin đang tạo hồ sơ DNS cho bạn (dự kiến khoảng <b>30 phút</b>). Bạn có thể thoát ra ngoài — khi có file, nút tải sẽ tự lưu tại đây &amp; trong mục <b>Đơn hàng của tôi</b>!' +
+            '</div>' +
+          '</div>';
+        startWebOrderPolling(order.orderCode, apiBase);
         return;
       }
 
@@ -4650,17 +4668,28 @@
         try {
           const res = await fetch(apiBase + '/api/web/order-status?orderCode=' + encodeURIComponent(orderCode));
           const data = await res.json();
-          if (data && data.ok && data.status === 'approved' && data.key) {
+          if (data && data.ok && data.status === 'waiting_file') {
+            modalFeedback.className = 'modal-feedback ok';
+            modalFeedback.innerHTML =
+              '<div class="order-result-box">' +
+                '<div><strong>✅ Đã duyệt đơn ' + data.orderCode + '!</strong></div>' +
+                '<div style="margin-top:4px">Tài khoản: <strong>@' + data.username + '</strong></div>' +
+                '<div style="margin-top:8px;font-size:12.5px;color:#1e40af;background:#dbeafe;padding:9px 11px;border-radius:10px;line-height:1.5">' +
+                  '⏳ Admin đang tạo file DNS riêng cho bạn (dự kiến khoảng <b>30 phút</b>). Bạn cứ thoát ra thoải mái — khi có file, nút tải sẽ tự lưu trong mục <b>Đơn hàng của tôi</b>!' +
+                '</div>' +
+              '</div>';
+          } else if (data && data.ok && data.status === 'approved' && (data.portalUrl || data.key)) {
             stopWebOrderPolling();
+            const hasKey = Boolean(data.key);
             modalFeedback.className = 'modal-feedback ok';
             modalFeedback.innerHTML =
               '<div class="web-key-box">' +
-                '<div><strong>🎉 Đã duyệt đơn ' + data.orderCode + '!</strong></div>' +
+                '<div><strong>🎉 Hồ sơ DNS đơn ' + data.orderCode + ' đã sẵn sàng!</strong></div>' +
                 '<div style="margin-top:4px">Tài khoản: <strong>@' + data.username + '</strong></div>' +
-                '<div class="web-key-code">' + data.key + '</div>' +
+                (hasKey ? '<div class="web-key-code">' + data.key + '</div>' : '') +
                 '<div class="order-actions">' +
-                  '<button type="button" class="order-btn-copy" id="copyIssuedKeyBtn">Copy Key</button>' +
-                  '<a class="order-btn-zalo" href="' + data.portalUrl + '" target="_blank" rel="noopener">Mở trang cài DNS</a>' +
+                  (hasKey ? '<button type="button" class="order-btn-copy" id="copyIssuedKeyBtn">Copy Key</button>' : '') +
+                  (data.portalUrl ? '<a class="order-btn-zalo" href="' + data.portalUrl + '" target="_blank" rel="noopener">Tải hồ sơ DNS (Safari)</a>' : '') +
                 '</div>' +
                 '<div style="margin-top:8px;font-size:12px;line-height:1.5;white-space:pre-line">' + (data.installGuide || '') + '</div>' +
                 (data.fullNote ? '<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #6ee7b7;font-size:12px;line-height:1.5;white-space:pre-line">' + data.fullNote + '</div>' : '') +
@@ -5692,8 +5721,9 @@
     }
 
     function getOrderStatusMeta(status) {
-      if (status === "approved") return { label: "Đã duyệt", cls: "ok" };
-      if (status === "pending_reissue") return { label: "Chờ cấp lại Key", cls: "warn" };
+      if (status === "approved") return { label: "Đã có file DNS", cls: "ok" };
+      if (status === "waiting_file") return { label: "Đang tạo file (~30p)", cls: "warn" };
+      if (status === "pending_reissue") return { label: "Chờ duyệt cấp lại", cls: "warn" };
       if (status === "pending_review") return { label: "Chờ duyệt bill", cls: "warn" };
       return { label: "Chờ thanh toán", cls: "pending" };
     }
@@ -5730,17 +5760,23 @@
           const dateStr = o.createdAt ? new Date(o.createdAt).toLocaleString("vi-VN") : "";
           const amountStr = Number(o.amount || 0) > 0 ? Number(o.amount).toLocaleString("vi-VN") + "đ" : "Cấp lại Key";
           let actionsHtml = "";
-          if (o.status === "approved" && o.key) {
-            const safeKey = escapeHtml(o.key);
+          if (o.status === "approved" && (o.portalUrl || o.key)) {
+            const safeKey = o.key ? escapeHtml(o.key) : "";
             const safePortal = o.portalUrl ? escapeHtml(o.portalUrl) : "";
             actionsHtml =
-              '<div class="my-order-key">Key: ' + safeKey + '</div>' +
+              (safeKey ? '<div class="my-order-key">Key: ' + safeKey + '</div>' : '') +
               '<div class="my-order-actions">' +
-                '<button type="button" class="my-order-mini-btn" data-copy-key="' + safeKey + '">Copy Key</button>' +
-                (safePortal ? '<a class="my-order-mini-btn primary" href="' + safePortal + '" target="_blank" rel="noopener">Cài DNS</a>' : '') +
+                (safeKey ? '<button type="button" class="my-order-mini-btn" data-copy-key="' + safeKey + '">Copy Key</button>' : '') +
+                (safePortal ? '<a class="my-order-mini-btn primary" href="' + safePortal + '" target="_blank" rel="noopener">Tải file DNS</a>' : '') +
               '</div>' +
               '<div class="my-order-actions">' +
                 '<button type="button" class="my-order-mini-btn" data-view-order="' + idx + '">Xem chi tiết</button>' +
+              '</div>';
+          } else if (o.status === "waiting_file") {
+            actionsHtml =
+              '<div style="margin-top:6px;font-size:11.5px;color:#1e40af">⏳ Admin đang tạo file DNS (~30 phút)</div>' +
+              '<div class="my-order-actions">' +
+                '<button type="button" class="my-order-mini-btn primary" data-view-order="' + idx + '">Xem chi tiết</button>' +
               '</div>';
           } else {
             actionsHtml =
