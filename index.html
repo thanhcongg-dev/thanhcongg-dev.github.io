@@ -2270,12 +2270,23 @@
 
     /* Fix mobile header overlap between brand name and Đăng nhập pill */
     @media (max-width: 480px) {
-      .brand-link span:not(.brand-heart-box) {
+      .brand-link .brand-text-name {
         font-size: 15px !important;
         max-width: 150px;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+      }
+      .brand-noel-lights {
+        top: -8px;
+        height: 16px;
+      }
+      .noel-deco {
+        font-size: 11px;
+      }
+      .noel-santa {
+        top: -7px;
+        right: 10px;
       }
       .auth-nav-btn {
         height: 34px;
@@ -2714,27 +2725,90 @@
       }
     }
 
-    .seasonal-logo-accessory {
-      position: static !important;
+    .brand-text-wrap {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      width: 36px;
-      height: auto;
-      margin-left: -2px;
-      transform: rotate(-4deg);
-      animation: sleighBobAfter 3.4s ease-in-out infinite;
-      flex-shrink: 0;
+      padding: 6px 2px 2px;
+      line-height: 1;
+      overflow: visible;
     }
 
-    .seasonal-logo-accessory img {
-      width: 36px;
-      height: auto;
-      display: block;
+    .brand-text-wrap .brand-text-name {
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-noel-lights {
+      position: absolute;
+      left: -6px;
+      right: -6px;
+      top: -10px;
+      width: calc(100% + 12px);
+      height: 20px;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .noel-bulb {
+      transform-box: fill-box;
+      transform-origin: center top;
+      animation: noelTwinkle 1.8s ease-in-out infinite alternate;
+    }
+    .noel-bulb.b2 { animation-delay: 0.35s; }
+    .noel-bulb.b3 { animation-delay: 0.7s; }
+    .noel-bulb.b4 { animation-delay: 1.05s; }
+    .noel-bulb.b5 { animation-delay: 1.4s; }
+
+    @keyframes noelTwinkle {
+      0% { opacity: 0.65; filter: brightness(0.95); }
+      100% { opacity: 1; filter: brightness(1.3) drop-shadow(0 0 3px currentColor); }
+    }
+
+    .noel-deco {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      z-index: 3;
+      line-height: 1;
+      font-size: 13px;
+    }
+
+    .noel-tree {
+      left: -10px;
+      bottom: -5px;
+      font-size: 12px;
+      animation: noelSway 3.2s ease-in-out infinite;
+    }
+
+    .noel-santa {
+      right: 16px;
+      top: -9px;
+      font-size: 13px;
+      animation: noelBounce 2.6s ease-in-out infinite;
+    }
+
+    .noel-snow {
+      right: -11px;
+      bottom: -5px;
+      font-size: 12px;
+      animation: noelSway 3.6s ease-in-out infinite reverse;
+    }
+
+    @keyframes noelBounce {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-2.5px) rotate(4deg); }
+    }
+
+    @keyframes noelSway {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
     }
 
     @keyframes sleighBobAfter {
-      0%, 100% { transform: rotate(-4deg) translateY(0); }
-      50% { transform: rotate(-1deg) translateY(-2.5px); }
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
     }
 
     .hero-brand-lockup {
@@ -3357,9 +3431,19 @@
               <path d="M16 24.3438C16.1817 24.3438 16.4414 24.2227 16.6318 24.1103C21.5042 20.9975 24.5938 17.3747 24.5938 13.6912C24.5938 10.6304 22.4907 8.46875 19.7733 8.46875C18.0857 8.46875 16.7875 9.40257 16 10.8292C15.2298 9.41122 13.9143 8.46875 12.2267 8.46875C9.50925 8.46875 7.40625 10.6304 7.40625 13.6912C7.40625 17.3747 10.4958 20.9975 15.3769 24.1103C15.5586 24.2227 15.8183 24.3438 16 24.3438Z" fill="#C67700" />
             </svg>
           </span>
-          <span class="brand-text-name">LKG Ha Van Thanh</span>
-          <span class="seasonal-logo-accessory" aria-hidden="true">
-            <img src="https://uplocket.io.vn/assets/seasonal/noel/sleigh.webp" alt="" onerror="this.style.display='none'" />
+          <span class="brand-text-wrap">
+            <svg class="brand-noel-lights" viewBox="0 0 220 26" fill="none" aria-hidden="true">
+              <path d="M2 5 Q55 18 110 7 T218 6" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round"/>
+              <g class="noel-bulb b1"><line x1="28" y1="11" x2="28" y2="14" stroke="#1f2937" stroke-width="1.4"/><ellipse cx="28" cy="18" rx="3.4" ry="4.6" fill="#FFB800"/></g>
+              <g class="noel-bulb b2"><line x1="72" y1="12" x2="72" y2="15" stroke="#1f2937" stroke-width="1.4"/><ellipse cx="72" cy="19" rx="3.4" ry="4.6" fill="#EF4444"/></g>
+              <g class="noel-bulb b3"><line x1="120" y1="7" x2="120" y2="10" stroke="#1f2937" stroke-width="1.4"/><ellipse cx="120" cy="14" rx="3.4" ry="4.6" fill="#22D3EE"/></g>
+              <g class="noel-bulb b4"><line x1="168" y1="10" x2="168" y2="13" stroke="#1f2937" stroke-width="1.4"/><ellipse cx="168" cy="17" rx="3.4" ry="4.6" fill="#A3E635"/></g>
+              <g class="noel-bulb b5"><line x1="202" y1="8" x2="202" y2="11" stroke="#1f2937" stroke-width="1.4"/><ellipse cx="202" cy="15" rx="3.4" ry="4.6" fill="#FB7185"/></g>
+            </svg>
+            <span class="brand-text-name">LKG Ha Van Thanh</span>
+            <span class="noel-deco noel-tree" aria-hidden="true">🎄</span>
+            <span class="noel-deco noel-santa" aria-hidden="true">🎅</span>
+            <span class="noel-deco noel-snow" aria-hidden="true">☃️</span>
           </span>
         </a>
       </div>
@@ -3550,7 +3634,7 @@
               <rect width="32" height="32" rx="8" fill="#1A1200" />
               <path d="M16 24.3438C16.1817 24.3438 16.4414 24.2227 16.6318 24.1103C21.5042 20.9975 24.5938 17.3747 24.5938 13.6912C24.5938 10.6304 22.4907 8.46875 19.7733 8.46875C18.0857 8.46875 16.7875 9.40257 16 10.8292C15.2298 9.41122 13.9143 8.46875 12.2267 8.46875C9.50925 8.46875 7.40625 10.6304 7.40625 13.6912C7.40625 17.3747 10.4958 20.9975 15.3769 24.1103C15.5586 24.2227 15.8183 24.3438 16 24.3438Z" fill="#FFB000" />
             </svg>
-            45.000đ
+            30.000đ
           </a>
           <a href="https://thanhcongg-dev.github.io/captionlkg.github.io/" target="_blank" rel="noopener" class="hero-caption-btn">
             <span class="caption-snow-ico" style="width:26px;height:26px" aria-hidden="true">❄️</span>
@@ -3640,10 +3724,10 @@
 
         <div class="sec-head">
           <p class="kicker">Bảng giá</p>
-          <h2>Gói Vĩnh Viễn trọn đời</h2>
+          <h2>Chọn gói Locket Gold</h2>
         </div>
 
-        <div class="plans single-plan" id="plansGrid"></div>
+        <div class="plans" id="plansGrid"></div>
 
         <div class="plan-after">
           <span>Đã mua?</span>
@@ -3718,7 +3802,7 @@
               <strong id="modalPlanName">Locket Gold Vĩnh Viễn</strong>
               <small id="modalPlanDuration">Trọn đời</small>
             </div>
-            <div class="modal-summary-price" id="modalPlanPrice">45.000đ</div>
+            <div class="modal-summary-price" id="modalPlanPrice">30.000đ</div>
           </div>
 
           <button type="submit" class="modal-submit" id="modalSubmitBtn">Tạo đơn & Lấy mã QR</button>
@@ -4301,23 +4385,67 @@
 
     const plans = [
       {
-        badge: 'VIP Trọn Đời',
+        id: 'anhtu_vv',
+        badge: 'Tiết kiệm · Vĩnh viễn',
         name: 'Locket Gold Vĩnh Viễn',
-        duration: 'Trọn đời',
+        subtitle: 'DNS LKG ANH TU',
+        duration: 'Vĩnh viễn',
+        priceText: '30.000đ',
+        priceHtml: '30.000<span class="cur">đ</span>',
+        logo: 'https://uplocket.io.vn/assets/logos/gold_on_black.webp',
+        hot: false,
+        btnClass: 'btn-secondary',
+        features: [
+          'DNS LKG ANH TU — Bản quyền vĩnh viễn',
+          'Không hỗ trợ bảo hành — Hỗ trợ cấp lại DNS',
+          'Filter VIP dùng không giới hạn',
+          'Quay video 30s dài nhất',
+          'Đăng ảnh/video thư viện, xem ai xem, bạn bè vô hạn',
+          'Caption dài hơn, không quảng cáo, tùy chỉnh giao diện'
+        ],
+        extras: ['Tặng kèm 9 app Premium trên iPhone', 'Hỗ trợ cấp lại DNS qua web & bot Zalo']
+      },
+      {
+        id: 'pro_1y',
+        badge: 'DNS Bản Quyền · 1 Năm',
+        name: 'Locket Gold 1 Năm',
+        subtitle: 'DNS Xịn Bản Quyền',
+        duration: '1 năm',
         priceText: '45.000đ',
         priceHtml: '45.000<span class="cur">đ</span>',
         logo: 'https://uplocket.io.vn/assets/logos/gold_on_black.webp',
         hot: true,
         btnClass: 'btn-primary',
         features: [
-          'Bản quyền VĨNH VIỄN không giới hạn ngày',
-          'Quay video 30s dài nhất',
-          'Đầy đủ 7 đặc quyền VIP Locket Gold cao cấp',
-          'Đăng ảnh/video thư viện, xem ai xem, bạn bè vô hạn',
-          'Caption dài hơn, không quảng cáo, tùy chỉnh giao diện',
-          'Filter AI (9999 lần/ngày) + PhotoBooth'
+          'DNS Xịn Bản Quyền cấp theo tài khoản',
+          'Hỗ trợ lâu dài trong suốt thời gian sử dụng',
+          'Có huy hiệu Gold cho bạn bè chung hệ thống',
+          'Filter VIP dùng không giới hạn',
+          'Quay video 30s dài nhất, đầy đủ 7 đặc quyền VIP',
+          'Đăng ảnh/video thư viện, bạn bè vô hạn, không quảng cáo'
         ],
-        extras: ['Tự động cập nhật khi có phiên bản mới', 'Hỗ trợ kỹ thuật ưu tiên qua Zalo & Telegram']
+        extras: ['Tặng kèm 9 app Premium trên iPhone', 'Tự động cập nhật khi có phiên bản mới', 'Hỗ trợ ưu tiên qua Zalo & Telegram']
+      },
+      {
+        id: 'pro_vv',
+        badge: 'VIP Trọn Đời · Bản Quyền',
+        name: 'Locket Gold Vĩnh Viễn',
+        subtitle: 'DNS Xịn Bản Quyền',
+        duration: 'Vĩnh viễn',
+        priceText: '100.000đ',
+        priceHtml: '100.000<span class="cur">đ</span>',
+        logo: 'https://uplocket.io.vn/assets/logos/gold_on_black.webp',
+        hot: false,
+        btnClass: 'btn-primary',
+        features: [
+          'DNS Xịn Bản Quyền cấp theo tài khoản (Trọn đời)',
+          'Hỗ trợ lâu dài xuyên suốt quá trình sử dụng',
+          'Có huy hiệu Gold cho bạn bè chung hệ thống',
+          'Filter VIP dùng không giới hạn',
+          'Quay video 30s dài nhất, đầy đủ 7 đặc quyền VIP',
+          'Đăng ảnh/video thư viện, bạn bè vô hạn, không quảng cáo'
+        ],
+        extras: ['Tặng kèm 9 app Premium trên iPhone', 'Tự động cập nhật khi có phiên bản mới', 'Hỗ trợ kỹ thuật ưu tiên qua Zalo & Telegram']
       }
     ];
 
@@ -4337,7 +4465,7 @@
             <span class="pico"><img src="${p.logo}" alt="" onerror="this.style.display='none'" /></span>
             <div>
               <div class="pname">${p.name}</div>
-              <div class="pplat"><span>iPhone</span></div>
+              <div class="pplat"><span>iPhone</span>${p.subtitle ? `<span style="margin-left:6px;background:rgba(255,176,0,0.18);color:#7A4900;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800">${p.subtitle}</span>` : ''}</div>
             </div>
           </div>
           <div class="price">${p.priceHtml}</div>
@@ -4473,7 +4601,7 @@
       }
 
       // Case 3: Đơn chờ thanh toán hoặc đã gửi bill chờ duyệt -> hiện mã QR + gửi bill + theo dõi tự động
-      const amountNum = Number(order.amount || 45000);
+      const amountNum = Number(order.amount || 30000);
       const amountStr = amountNum.toLocaleString('vi-VN') + 'đ';
       const bankId = order.bankId || 'TCB';
       const accountNo = order.accountNo || '999983862009';
@@ -4756,14 +4884,14 @@
         const res = await fetch(apiBase + '/api/web/create-order', {
           method: 'POST',
           headers: Object.assign({ 'Content-Type': 'application/json' }, idToken ? { 'Authorization': 'Bearer ' + idToken } : {}),
-          body: JSON.stringify({ locketLink: raw, username: username, idToken: idToken || undefined })
+          body: JSON.stringify({ locketLink: raw, username: username, planId: window.selectedPlanId || 'anhtu_vv', idToken: idToken || undefined })
         });
         const data = await res.json();
         if (!res.ok || !data.ok) {
           throw new Error(data.error || 'Không tạo được đơn');
         }
 
-        const amountStr = Number(data.amount || 45000).toLocaleString('vi-VN') + 'đ';
+        const amountStr = Number(data.amount || 30000).toLocaleString('vi-VN') + 'đ';
         modalFeedback.className = 'modal-feedback ok';
         modalFeedback.innerHTML =
           '<div class="order-result-box">' +
@@ -4989,7 +5117,7 @@
 
     const botReplies = {
       'Cài rồi chưa lên Gold': 'Bạn thử tắt hẳn app Locket rồi mở lại, hoặc kiểm tra hồ sơ DNS đã bật trong Cài đặt chưa nhé. Nếu vẫn chưa lên, bấm nút Liên hệ hỗ trợ để admin kiểm tra.',
-      'Bảng giá': 'Hiện có duy nhất 1 gói: <strong>Locket Gold Vĩnh Viễn</strong> giá <strong>45.000đ</strong> (dùng trọn đời trên iPhone).',
+      'Bảng giá': 'Hiện có 3 gói (tất cả đều có <strong>Filter VIP không giới hạn</strong> &amp; 9 app Premium):<br>• <strong>30.000đ</strong> — Vĩnh viễn (DNS LKG ANH TU, không BH, hỗ trợ cấp lại DNS)<br>• <strong>45.000đ</strong> — 1 năm (DNS Xịn Bản Quyền, hỗ trợ lâu dài, huy hiệu Gold bạn bè chung hệ thống)<br>• <strong>100.000đ</strong> — Vĩnh viễn (DNS Xịn Bản Quyền, hỗ trợ lâu dài, huy hiệu Gold bạn bè chung hệ thống)',
       'Cách cài DNS': 'Chỉ đúng 4 bước theo hướng dẫn trên trang, không cần đăng nhập iCloud hay mật khẩu Locket.',
       'Gia hạn gói': 'Gói Vĩnh Viễn dùng trọn đời không cần gia hạn. Nếu đổi máy mới, bạn nhắn hỗ trợ để được hướng dẫn cài lại nhé.',
       'Nhắn Zalo': 'Mua Locket Qua Bot Zalo <a href="https://zalo.me/4363882791365502214" target="_blank" rel="noopener">https://zalo.me/4363882791365502214</a>'
@@ -5220,7 +5348,7 @@
             '<div class="order-result-box" style="background:#fef2f2;border-color:#fca5a5">' +
               '<div>❌ ' + (data.error || ('Username @' + username + ' chưa có trong danh sách đã mua.')) + '</div>' +
               '<div class="order-actions">' +
-                '<button type="button" class="order-btn-zalo" style="background:#FFB000;color:#1A1200" onclick="closeReissueModal();openModal(0);">Mua gói mới (45.000đ)</button>' +
+                '<button type="button" class="order-btn-zalo" style="background:#FFB000;color:#1A1200" onclick="closeReissueModal();openModal(0);">Mua gói mới (30.000đ)</button>' +
               '</div>' +
             '</div>';
           return;
