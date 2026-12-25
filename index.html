@@ -4500,9 +4500,11 @@
     const modalSubmitBtn = document.getElementById('modalSubmitBtn');
     const modalFeedback = document.getElementById('modalFeedback');
 
+    window.selectedPlanId = plans[0].id;
     function openModal(idx) {
       const p = plans[idx] || plans[0];
-      document.getElementById('modalPlanName').textContent = p.name;
+      window.selectedPlanId = p.id;
+      document.getElementById('modalPlanName').textContent = p.name + (p.subtitle ? ' (' + p.subtitle + ')' : '');
       document.getElementById('modalPlanDuration').textContent = p.duration;
       document.getElementById('modalPlanPrice').textContent = p.priceText;
       modalFeedback.textContent = '';
