@@ -4,6 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>LKG Ha Van Thanh · Nâng cấp Locket Gold Vĩnh Viễn</title>
+  <meta name="description" content="Nâng cấp Locket Gold trên iPhone nhanh chóng, không cần mật khẩu hay iCloud. Chỉ 4 bước cài DNS, tặng kèm 9 app Premium, giá từ 30.000đ." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="LKG Ha Van Thanh · Nâng cấp Locket Gold Vĩnh Viễn" />
+  <meta property="og:description" content="Nâng cấp Locket Gold trên iPhone chỉ từ 30.000đ, không cần mật khẩu hay iCloud. Filter VIP không giới hạn, quay video 30s, tặng kèm 9 app Premium." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -93,11 +98,18 @@
     .nav-wrap {
       max-width: 1400px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-wrap {
+        padding: 16px 24px;
+        gap: 16px;
+      }
     }
 
     @media (min-width: 1024px) {
@@ -110,14 +122,22 @@
       display: flex;
       align-items: center;
       position: relative;
-      flex: 1;
+      flex: 1 1 auto;
       min-width: 0;
+    }
+
+    @media (min-width: 1024px) {
+      .nav-brand {
+        flex: 1;
+      }
     }
 
     .brand-link {
       position: relative;
       display: inline-flex;
       align-items: center;
+      max-width: 100%;
+      min-width: 0;
     }
 
     .brand-logo {
@@ -176,10 +196,17 @@
 
     .nav-actions {
       display: flex;
-      flex: 1;
+      flex: 0 0 auto;
       align-items: center;
       justify-content: flex-end;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    @media (min-width: 1024px) {
+      .nav-actions {
+        flex: 1;
+        gap: 10px;
+      }
     }
 
     .free-tag {
@@ -1096,14 +1123,17 @@
     }
 
     .badge {
-      position: absolute;
-      top: 18px;
-      right: 18px;
+      position: static;
+      align-self: flex-start;
+      margin-bottom: 14px;
       display: inline-flex;
-      padding: 5px 11px;
+      align-items: center;
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
+      line-height: 1.25;
+      max-width: 100%;
       background: rgba(26, 18, 0, 0.07);
       color: rgba(26, 18, 0, 0.78);
     }
@@ -1118,7 +1148,12 @@
       align-items: center;
       gap: 12px;
       margin-bottom: 18px;
-      padding-right: 76px;
+      padding-right: 0;
+    }
+
+    .ptop > div {
+      flex: 1;
+      min-width: 0;
     }
 
     .pico {
@@ -1148,18 +1183,28 @@
     }
 
     .pplat {
-      margin-top: 5px;
+      margin-top: 6px;
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
     }
 
     .pplat span {
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: rgba(26, 18, 0, 0.07);
       color: rgba(26, 18, 0, 0.68);
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .pplat span.pplat-sub {
+      background: rgba(255, 176, 0, 0.18);
+      color: #7A4900;
+      font-weight: 800;
     }
 
     .price {
@@ -1352,12 +1397,14 @@
       filter: brightness(1.03);
     }
 
-    .btn-cream {
+    .btn-cream,
+    .btn-secondary {
       background: rgba(26, 18, 0, 0.08);
       color: #1A1200;
     }
 
-    .btn-cream:hover {
+    .btn-cream:hover,
+    .btn-secondary:hover {
       background: rgba(26, 18, 0, 0.13);
     }
 
@@ -1454,11 +1501,22 @@
     }
 
     @media (max-width: 560px) {
+      .modal-backdrop {
+        padding: 14px;
+      }
+      .modal-card {
+        border-radius: 26px;
+        padding: 24px 18px 20px;
+      }
       .modal-santa {
-        right: -18px;
+        right: 10px;
         bottom: auto;
-        top: -64px;
-        width: 78px;
+        top: -52px;
+        width: 68px;
+      }
+      .modal-input {
+        padding: 12px 15px;
+        font-size: 13.5px;
       }
     }
 
@@ -2268,36 +2326,6 @@
       letter-spacing: 0.01em;
     }
 
-    /* Fix mobile header overlap between brand name and Đăng nhập pill */
-    @media (max-width: 480px) {
-      .brand-link .brand-text-name {
-        font-size: 15px !important;
-        max-width: 150px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .brand-noel-lights {
-        top: -8px;
-        height: 16px;
-      }
-      .noel-deco {
-        font-size: 11px;
-      }
-      .noel-santa {
-        top: -7px;
-        right: 10px;
-      }
-      .auth-nav-btn {
-        height: 34px;
-        padding: 0 11px;
-        font-size: 12.5px;
-      }
-      .hero-copy {
-        margin-top: -78px !important;
-      }
-    }
-
     /* Elevate iPhone mockup prominently in front of main screen */
     .phone-cluster {
       z-index: 15;
@@ -2326,6 +2354,7 @@
       bottom: 84px;
       z-index: 45;
       pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
     .gold-toast {
@@ -3315,8 +3344,15 @@
     .web-order-meta div {
       display: flex;
       justify-content: space-between;
-      gap: 8px;
-      word-break: break-all;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .web-order-meta div span {
+      flex-shrink: 0;
+    }
+    .web-order-meta div strong {
+      text-align: right;
+      word-break: break-word;
     }
     .web-bill-upload {
       margin-top: 10px;
@@ -3375,6 +3411,484 @@
       text-align: center;
       color: #065f46;
       letter-spacing: 0.5px;
+    }
+
+    /* ================= QUICK COMPARISON TABLE ================= */
+    .compare-section {
+      margin-top: 32px;
+      position: relative;
+      z-index: 2;
+    }
+    .compare-card {
+      background: #fff;
+      border: 1.5px solid rgba(26, 18, 0, 0.08);
+      border-radius: 28px;
+      box-shadow: 0 18px 46px -28px rgba(26, 18, 0, 0.22);
+      overflow: hidden;
+    }
+    .compare-head {
+      padding: 22px 24px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(26, 18, 0, 0.06);
+      background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);
+    }
+    .compare-head h3 {
+      margin: 0;
+      font-size: clamp(19px, 3vw, 24px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #1A1200;
+    }
+    .compare-head p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(26, 18, 0, 0.56);
+    }
+    .compare-swipe-hint {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #a15c00;
+      background: rgba(255, 176, 0, 0.16);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .compare-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .compare-table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 13.5px;
+      color: #1A1200;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 13px 12px;
+      border-bottom: 1px solid rgba(26, 18, 0, 0.06);
+      vertical-align: middle;
+      line-height: 1.4;
+    }
+    .compare-table thead th {
+      padding: 16px 12px;
+      background: #fffdf8;
+      border-bottom: 1.5px solid rgba(26, 18, 0, 0.08);
+    }
+    .compare-table th:first-child,
+    .compare-table td:first-child {
+      text-align: left;
+      font-weight: 700;
+      color: #1A1200;
+      width: 28%;
+      min-width: 140px;
+      padding-left: 20px;
+    }
+    .compare-table th.col-hot,
+    .compare-table td.col-hot {
+      background: rgba(255, 246, 220, 0.65);
+    }
+    .compare-table thead th.col-hot {
+      background: linear-gradient(180deg, #fff5d6 0%, #ffe8ad 100%);
+    }
+    .compare-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .cmp-plan-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(26, 18, 0, 0.07);
+      color: rgba(26, 18, 0, 0.72);
+      margin-bottom: 5px;
+    }
+    .col-hot .cmp-plan-tag {
+      background: #1A1200;
+      color: #FFB000;
+    }
+    .cmp-plan-price {
+      display: block;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #1A1200;
+    }
+    .cmp-plan-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(26, 18, 0, 0.56);
+    }
+    .cmp-yes {
+      color: #15803d;
+      font-weight: 800;
+    }
+    .cmp-warn {
+      color: #9a5c00;
+      font-weight: 700;
+    }
+    .cmp-no {
+      color: rgba(26, 18, 0, 0.36);
+      font-weight: 700;
+    }
+    .compare-cta-row td {
+      padding: 14px 10px 18px;
+      background: #fffcf5;
+    }
+    .compare-cta-row td.col-hot {
+      background: #fff4d1;
+    }
+    .cmp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 132px;
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .cmp-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+    }
+    .cmp-btn-soft {
+      background: rgba(26, 18, 0, 0.08);
+      color: #1A1200;
+    }
+    .cmp-btn-gold {
+      background: #FFB000;
+      color: #1A1200;
+      box-shadow: 0 8px 18px -8px rgba(255, 176, 0, 0.72);
+    }
+    .cmp-btn-dark {
+      background: #1A1200;
+      color: #FFB000;
+    }
+
+    /* ================= CHAT FAB SIZE & MODAL/TOAST INTERACTION ================= */
+    .ga-fab .wa {
+      --wa-size: 46px;
+    }
+    body.ga-chat-open .gold-float,
+    body:has(.modal-backdrop.is-open) .gold-float,
+    body:has(.support-backdrop.is-open) .gold-float,
+    body:has(.legal-overlay.is-open) .gold-float {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+    }
+
+    /* ================= MOBILE POLISH (360px - 430px & <= 767px) ================= */
+    @media (max-width: 767px) {
+      .hero-floats .float-item:nth-child(3),
+      .hero-floats .float-item:nth-child(6) {
+        display: none;
+      }
+      .hero-floats .float-item:nth-child(1) {
+        left: 11%;
+        top: 17%;
+      }
+      .hero-floats .float-item:nth-child(1) .bubble-card {
+        width: 58px;
+      }
+      .hero-floats .float-item:nth-child(2) {
+        left: 89%;
+        top: 19%;
+      }
+      .hero-floats .float-item:nth-child(2) .bubble-card {
+        width: 60px;
+      }
+      .hero-floats .float-item:nth-child(5) {
+        left: 9%;
+        top: 34%;
+      }
+      .hero-floats .float-item:nth-child(5) .noel-sticker {
+        width: 46px;
+      }
+      .hero-floats .float-item:nth-child(7) {
+        left: 88%;
+        top: 33%;
+      }
+      .hero-floats .float-item:nth-child(7) .noel-sticker {
+        width: 48px;
+      }
+      .hero-floats .float-item:nth-child(8) {
+        left: 90%;
+        top: 46%;
+      }
+      .hero-floats .float-item:nth-child(8) .noel-sticker {
+        width: 46px;
+      }
+      footer {
+        margin-top: 24px;
+        padding: 40px 18px 124px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .seasonal-garland {
+        top: 52px;
+        opacity: 0.9;
+      }
+      .hero {
+        min-height: auto;
+        justify-content: flex-start;
+        padding: 78px 16px 118px;
+      }
+      .hero-stage {
+        margin-top: 4px;
+        width: 100%;
+      }
+      .phone-mask {
+        width: min(60vw, 240px);
+      }
+      .hero-copy {
+        margin-top: -66px;
+        gap: 10px;
+      }
+      .hero-brand-lockup svg {
+        width: 32px;
+        height: 32px;
+      }
+      .hero-brand-lockup span {
+        font-size: clamp(22px, 6.2vw, 28px);
+      }
+      .hero-caption {
+        font-size: 16.5px;
+      }
+      .hero-buy-mobile {
+        padding: 10px 22px;
+        font-size: 16px;
+      }
+      .hero-caption-btn {
+        font-size: 12.5px;
+        padding: 9px 13px 9px 9px;
+        gap: 7px;
+        margin-top: 4px;
+      }
+      .hero-caption-btn .caption-snow-ico {
+        width: 22px !important;
+        height: 22px !important;
+        font-size: 11px;
+      }
+      .support-fab {
+        left: 12px;
+        bottom: 12px;
+        height: 42px;
+        padding: 0 13px;
+        font-size: 12.5px;
+        gap: 6px;
+      }
+      .support-fab svg {
+        width: 17px;
+        height: 17px;
+      }
+      .ga-root {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        align-items: flex-end;
+        pointer-events: none;
+        gap: 10px;
+      }
+      .ga-root > * {
+        pointer-events: auto;
+      }
+      .ga-panel {
+        width: min(350px, 100%);
+        max-height: calc(100dvh - 132px);
+        border-radius: 22px;
+      }
+      .ga-log {
+        height: auto;
+        min-height: 110px;
+        max-height: 175px;
+      }
+      .ga-fab {
+        height: 42px;
+        padding: 4px 13px 4px 4px;
+        font-size: 12.5px;
+        gap: 7px;
+      }
+      .ga-fab .wa {
+        --wa-size: 34px;
+      }
+      .gold-float {
+        left: 12px;
+        right: 12px;
+        bottom: 62px;
+        display: flex;
+        justify-content: flex-start;
+      }
+      .gold-toast {
+        padding: 5px 11px 5px 6px;
+        gap: 8px;
+        font-size: 11.5px;
+        max-width: 100%;
+      }
+      .gold-toast-ava {
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+      }
+      .gold-toast small {
+        font-size: 10px;
+      }
+      .compare-swipe-hint {
+        display: inline-flex;
+      }
+      .compare-head {
+        padding: 18px 16px 14px;
+      }
+      .compare-card {
+        border-radius: 24px;
+      }
+      .compare-table {
+        min-width: 500px;
+        font-size: 12.5px;
+      }
+      .compare-table th:first-child,
+      .compare-table td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: #fff;
+        padding: 11px 12px;
+        min-width: 126px;
+        max-width: 138px;
+        border-right: 1px solid rgba(26, 18, 0, 0.07);
+        box-shadow: 4px 0 10px -6px rgba(26, 18, 0, 0.12);
+      }
+      .compare-table thead th:first-child {
+        background: #fffdf8;
+        z-index: 3;
+      }
+      .compare-table .compare-cta-row td:first-child {
+        background: #fffcf5;
+      }
+      .compare-table th,
+      .compare-table td {
+        padding: 11px 10px;
+      }
+      .cmp-plan-price {
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-wrap {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+      .brand-link {
+        gap: 7px;
+      }
+      .brand-heart-box {
+        width: 26px;
+        height: 26px;
+      }
+      .brand-heart-box svg {
+        width: 26px;
+        height: 26px;
+      }
+      .brand-text-wrap {
+        min-width: 0;
+        max-width: 100%;
+        padding: 5px 0 2px;
+      }
+      .brand-text-name {
+        font-size: clamp(13px, 3.8vw, 15px);
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .brand-noel-lights {
+        left: 0;
+        right: 0;
+        width: 100%;
+        top: -8px;
+        height: 15px;
+      }
+      .noel-tree,
+      .noel-snow {
+        display: none;
+      }
+      .noel-santa {
+        top: -10px;
+        right: 0;
+        font-size: 11px;
+      }
+      .auth-nav-btn {
+        height: 34px;
+        padding: 0 10px;
+        font-size: 12px;
+        max-width: 122px;
+        gap: 5px;
+      }
+      .auth-nav-btn.is-logged {
+        padding: 3px 9px 3px 4px;
+      }
+      .auth-nav-ava {
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+      }
+      .menu-btn {
+        width: 38px;
+        height: 38px;
+      }
+      .mobile-drawer {
+        top: 64px;
+        left: 12px;
+        right: 12px;
+      }
+      #shortcuts {
+        padding: 16px 14px 36px;
+        gap: 12px;
+      }
+      .shortcut-card {
+        border-radius: 28px;
+        padding: 24px 20px;
+        min-height: 240px;
+      }
+      #pricing {
+        padding: 52px 14px 64px;
+      }
+      .sec-head {
+        margin-bottom: 28px;
+      }
+      .plan {
+        border-radius: 26px;
+        padding: 22px 18px 20px;
+      }
+      .plan-after {
+        margin-top: 22px;
+        gap: 8px;
+      }
+      .legal-wrap {
+        padding: 20px 14px 48px;
+      }
+      .legal-section-card {
+        padding: 16px;
+        border-radius: 20px;
+      }
     }
   </style>
 </head>
@@ -3729,6 +4243,93 @@
 
         <div class="plans" id="plansGrid"></div>
 
+        <!-- Bảng so sánh nhanh 3 gói -->
+        <div class="compare-section" aria-label="Bảng so sánh nhanh 3 gói">
+          <div class="compare-card">
+            <div class="compare-head">
+              <div>
+                <h3>So sánh nhanh 3 gói</h3>
+                <p>Xem nhanh điểm khác biệt giữa 30k, 45k và 100k để chọn đúng nhu cầu</p>
+              </div>
+              <span class="compare-swipe-hint">← Vuốt ngang →</span>
+            </div>
+            <div class="compare-scroll">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Quyền lợi</th>
+                    <th scope="col">
+                      <span class="cmp-plan-tag">Tiết kiệm</span>
+                      <span class="cmp-plan-price">30.000đ</span>
+                      <span class="cmp-plan-sub">DNS LKG ANH TU</span>
+                    </th>
+                    <th scope="col" class="col-hot">
+                      <span class="cmp-plan-tag">Phổ biến</span>
+                      <span class="cmp-plan-price">45.000đ</span>
+                      <span class="cmp-plan-sub">DNS Xịn · 1 Năm</span>
+                    </th>
+                    <th scope="col">
+                      <span class="cmp-plan-tag">VIP Trọn Đời</span>
+                      <span class="cmp-plan-price">100.000đ</span>
+                      <span class="cmp-plan-sub">DNS Xịn · Vĩnh viễn</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Loại DNS</td>
+                    <td>DNS LKG ANH TU</td>
+                    <td class="col-hot"><strong>DNS Xịn Bản Quyền</strong></td>
+                    <td><strong>DNS Xịn Bản Quyền</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Thời hạn</td>
+                    <td>Vĩnh viễn</td>
+                    <td class="col-hot">1 năm</td>
+                    <td><strong>Vĩnh viễn</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Bảo hành &amp; hỗ trợ</td>
+                    <td><span class="cmp-warn">Không BH · Cấp lại DNS</span></td>
+                    <td class="col-hot"><span class="cmp-yes">Hỗ trợ lâu dài (1 năm)</span></td>
+                    <td><span class="cmp-yes">Hỗ trợ trọn đời · Ưu tiên</span></td>
+                  </tr>
+                  <tr>
+                    <td>Huy hiệu Gold bạn bè</td>
+                    <td><span class="cmp-no">—</span></td>
+                    <td class="col-hot"><span class="cmp-yes">✓ Có</span></td>
+                    <td><span class="cmp-yes">✓ Có</span></td>
+                  </tr>
+                  <tr>
+                    <td>Filter VIP, Video 30s, Không QC</td>
+                    <td><span class="cmp-yes">✓ 50Lượt/Ngày</span></td>
+                    <td class="col-hot"><span class="cmp-yes">✓ Đầy đủ</span></td>
+                    <td><span class="cmp-yes">✓ Đầy đủ</span></td>
+                  </tr>
+                  <tr>
+                    <td>Tặng kèm 9 app Premium</td>
+                    <td><span class="cmp-yes">✓ Có</span></td>
+                    <td class="col-hot"><span class="cmp-yes">✓ Có</span></td>
+                    <td><span class="cmp-yes">✓ Có</span></td>
+                  </tr>
+                  <tr>
+                    <td>Cập nhật bản mới</td>
+                    <td>Cấp lại qua Web/Bot</td>
+                    <td class="col-hot"><span class="cmp-yes">✓ Tự động</span></td>
+                    <td><span class="cmp-yes">✓ Tự động</span></td>
+                  </tr>
+                  <tr class="compare-cta-row">
+                    <td>Chọn nhanh</td>
+                    <td><button type="button" class="cmp-btn cmp-btn-soft" onclick="openModal(0)">Chọn 30k</button></td>
+                    <td class="col-hot"><button type="button" class="cmp-btn cmp-btn-gold" onclick="openModal(1)">Chọn 45k</button></td>
+                    <td><button type="button" class="cmp-btn cmp-btn-dark" onclick="openModal(2)">Chọn 100k</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
         <div class="plan-after">
           <span>Đã mua?</span>
           <button type="button" class="plan-tool" onclick="openReissueModal()">Cấp lại Key / Cài lại DNS</button>
@@ -4003,7 +4604,7 @@
     </div>
 
     <button type="button" class="ga-fab" id="gaFab" aria-expanded="false" aria-label="Mở trợ lý LKG Ha Van Thanh" onclick="toggleChat()">
-      <span class="wa" style="--wa-size:46px" aria-hidden="true">
+      <span class="wa" aria-hidden="true">
         <span class="wa-face"><span class="wa-eyes"><i></i><i></i></span></span>
       </span>
       <span>Hỏi trợ lý</span>
@@ -4219,7 +4820,7 @@
             type="text"
             class="modal-input"
             id="reissueInput"
-            placeholder="VD: namnguyen99 hoặc https://locket.cam/namnguyen99"
+            placeholder="VD: namnguyen99 hoặc link locket.cam"
             autocomplete="off"
           />
           <button type="submit" class="modal-submit is-ready" id="reissueSubmitBtn">Kiểm tra &amp; Cấp lại Key</button>
@@ -4398,8 +4999,8 @@
         features: [
           'DNS LKG ANH TU — Bản quyền vĩnh viễn',
           'Không hỗ trợ bảo hành — Hỗ trợ cấp lại DNS',
-          'Filter VIP dùng không giới hạn',
-          'Quay video 30s dài nhất',
+          'Filter VIP 50Lượt/Ngày',
+          'Quay video 60s dài nhất',
           'Đăng ảnh/video thư viện, xem ai xem, bạn bè vô hạn',
           'Caption dài hơn, không quảng cáo, tùy chỉnh giao diện'
         ],
@@ -4465,7 +5066,7 @@
             <span class="pico"><img src="${p.logo}" alt="" onerror="this.style.display='none'" /></span>
             <div>
               <div class="pname">${p.name}</div>
-              <div class="pplat"><span>iPhone</span>${p.subtitle ? `<span style="margin-left:6px;background:rgba(255,176,0,0.18);color:#7A4900;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800">${p.subtitle}</span>` : ''}</div>
+              <div class="pplat"><span>iPhone</span>${p.subtitle ? `<span class="pplat-sub">${p.subtitle}</span>` : ''}</div>
             </div>
           </div>
           <div class="price">${p.priceHtml}</div>
@@ -5103,6 +5704,7 @@
       gaPanel.classList.toggle('is-open', open);
       gaPanel.setAttribute('aria-hidden', String(!open));
       gaFab.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('ga-chat-open', open);
     }
 
     function addMsg(content, who, isHtml) {
