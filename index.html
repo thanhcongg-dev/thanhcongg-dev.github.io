@@ -6112,6 +6112,11 @@
           closeModal();
           if (typeof window.requireWebLogin === 'function') {
             window.requireWebLogin('🔒 Vui lòng đăng nhập tài khoản trước khi tạo đơn mua Locket Gold.');
+          } else {
+            const am = document.getElementById('authModal');
+            const af = document.getElementById('authFeedback');
+            if (af) { af.className = 'modal-feedback err'; af.textContent = '🔒 Vui lòng đăng nhập tài khoản trước khi tạo đơn mua Locket Gold.'; }
+            if (am) am.classList.add('is-open');
           }
           return;
         }
@@ -6184,6 +6189,11 @@
           closeUpgradeModal();
           if (typeof window.requireWebLogin === 'function') {
             window.requireWebLogin('🔒 Vui lòng đăng nhập tài khoản trước khi tạo đơn Bù Lúa Gold → VIP.');
+          } else {
+            const am = document.getElementById('authModal');
+            const af = document.getElementById('authFeedback');
+            if (af) { af.className = 'modal-feedback err'; af.textContent = '🔒 Vui lòng đăng nhập tài khoản trước khi tạo đơn Bù Lúa Gold → VIP.'; }
+            if (am) am.classList.add('is-open');
           }
           return;
         }
@@ -6778,7 +6788,9 @@
 
     window.requireWebLogin = function (message) {
       if (currentUser) return true;
-      window.switchAuthTab("login");
+      if (typeof window.setAuthMode === "function") {
+        window.setAuthMode("login");
+      }
       authFeedback.className = "modal-feedback err";
       authFeedback.textContent = message || "🔒 Vui lòng đăng nhập tài khoản trước khi mua hàng.";
       authModal.classList.add("is-open");
