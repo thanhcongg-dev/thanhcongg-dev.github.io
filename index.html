@@ -6108,12 +6108,26 @@
 
       try {
         const idToken = (typeof window.getWebIdToken === 'function') ? await window.getWebIdToken() : '';
+        if (!idToken) {
+          closeModal();
+          if (typeof window.requireWebLogin === 'function') {
+            window.requireWebLogin('🔒 Vui lòng đăng nhập tài khoản trước khi tạo đơn mua Locket Gold.');
+          }
+          return;
+        }
         const res = await fetch(apiBase + '/api/web/create-order', {
           method: 'POST',
-          headers: Object.assign({ 'Content-Type': 'application/json' }, idToken ? { 'Authorization': 'Bearer ' + idToken } : {}),
-          body: JSON.stringify({ locketLink: raw, username: username, planId: window.selectedPlanId || 'gold_1y', idToken: idToken || undefined })
+          headers: Object.assign({ 'Content-Type': 'application/json' }, { 'Authorization': 'Bearer ' + idToken }),
+          body: JSON.stringify({ locketLink: raw, username: username, planId: window.selectedPlanId || 'gold_1y', idToken: idToken })
         });
         const data = await res.json();
+        if (res.status === 401) {
+          closeModal();
+          if (typeof window.requireWebLogin === 'function') {
+            window.requireWebLogin(data.error || '🔒 Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại để mua hàng.');
+          }
+          return;
+        }
         if (!res.ok || !data.ok) {
           throw new Error(data.error || 'Không tạo được đơn');
         }
@@ -6166,18 +6180,32 @@
 
       try {
         const idToken = (typeof window.getWebIdToken === 'function') ? await window.getWebIdToken() : '';
+        if (!idToken) {
+          closeUpgradeModal();
+          if (typeof window.requireWebLogin === 'function') {
+            window.requireWebLogin('🔒 Vui lòng đăng nhập tài khoản trước khi tạo đơn Bù Lúa Gold → VIP.');
+          }
+          return;
+        }
         const res = await fetch(apiBase + '/api/web/create-order', {
           method: 'POST',
-          headers: Object.assign({ 'Content-Type': 'application/json' }, idToken ? { 'Authorization': 'Bearer ' + idToken } : {}),
+          headers: Object.assign({ 'Content-Type': 'application/json' }, { 'Authorization': 'Bearer ' + idToken }),
           body: JSON.stringify({
             locketLink: raw,
             username: username,
             planId: upg.id,
             upgradeFrom: 'gold_1y',
-            idToken: idToken || undefined
+            idToken: idToken
           })
         });
         const data = await res.json();
+        if (res.status === 401) {
+          closeUpgradeModal();
+          if (typeof window.requireWebLogin === 'function') {
+            window.requireWebLogin(data.error || '🔒 Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
+          }
+          return;
+        }
         if (!res.ok || !data.ok) {
           throw new Error(data.error || 'Không tạo được đơn bù lúa');
         }
@@ -6746,6 +6774,15 @@
       document.getElementById("authForgotBtn").style.display = mode === "login" ? "inline-block" : "none";
       authFeedback.textContent = "";
       authFeedback.className = "modal-feedback";
+    };
+
+    window.requireWebLogin = function (message) {
+      if (currentUser) return true;
+      window.switchAuthTab("login");
+      authFeedback.className = "modal-feedback err";
+      authFeedback.textContent = message || "🔒 Vui lòng đăng nhập tài khoản trước khi mua hàng.";
+      authModal.classList.add("is-open");
+      return false;
     };
 
     window.openAccountEntry = function () {
