@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LKG Ha Van Thanh · Nâng cấp Locket Gold Vĩnh Viễn</title>
-  <meta name="description" content="Nâng cấp Locket Gold trên iPhone nhanh chóng, không cần mật khẩu hay iCloud. Chỉ 4 bước cài DNS, tặng kèm 9 app Premium, giá từ 30.000đ." />
+  <title>LKG Ha Van Thanh · Sale Tết 2027 — Locket Gold chỉ từ 15.000đ</title>
+  <meta name="description" content="Nâng cấp Locket Gold trên iPhone nhanh chóng, không cần mật khẩu hay iCloud. Chỉ 4 bước cài DNS, tặng kèm 9 app Premium, Sale Tết 2027 giảm sốc chỉ từ 15.000đ." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="vi_VN" />
-  <meta property="og:title" content="LKG Ha Van Thanh · Nâng cấp Locket Gold Vĩnh Viễn" />
-  <meta property="og:description" content="Nâng cấp Locket Gold trên iPhone chỉ từ 30.000đ, không cần mật khẩu hay iCloud. Filter VIP không giới hạn, quay video 30s, tặng kèm 9 app Premium." />
+  <meta property="og:title" content="LKG Ha Van Thanh · Sale Tết 2027 — Locket Gold từ 15.000đ" />
+  <meta property="og:description" content="Sale Tết 2027: Locket Gold 15k (1 năm) / 30k (VV), DNS LKG ANH TU 40k BH 10 năm, DNS Xịn Bản Quyền 40k (1 năm) & 70k (VV). Tặng kèm 9 app Premium." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -182,16 +182,26 @@
       justify-content: center;
       white-space: nowrap;
       border-radius: 999px;
-      padding: 8px 16px;
-      font-size: 16px;
+      padding: 8px 14px;
+      font-size: 15px;
       font-weight: 700;
-      color: rgba(26, 18, 0, 0.52);
+      color: rgba(26, 18, 0, 0.56);
       transition: color 0.2s ease, background 0.2s ease;
     }
 
     .nav-links a:hover {
       color: rgb(var(--fg));
       background: rgba(26, 18, 0, 0.06);
+    }
+
+    .nav-links a.nav-upgrade-link {
+      color: #9a5c00;
+      background: rgba(255, 176, 0, 0.14);
+    }
+
+    .nav-links a.nav-upgrade-link:hover {
+      background: rgba(255, 176, 0, 0.28);
+      color: #1A1200;
     }
 
     .nav-actions {
@@ -351,6 +361,12 @@
 
     .mobile-drawer a:hover {
       background: rgba(255, 176, 0, 0.12);
+    }
+
+    .mobile-drawer a.drawer-upgrade-item {
+      background: linear-gradient(90deg, rgba(255, 244, 209, 0.95), rgba(255, 232, 163, 0.85));
+      border: 1px solid rgba(255, 176, 0, 0.45);
+      color: #7A4900;
     }
 
     /* Entry reveal */
@@ -1068,7 +1084,13 @@
       align-items: stretch;
     }
 
-    @media (min-width: 900px) {
+    @media (min-width: 720px) {
+      .plans {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
       .plans {
         grid-template-columns: repeat(3, 1fr);
         gap: 22px;
@@ -1093,18 +1115,34 @@
       box-shadow: 0 28px 60px -28px rgba(26, 18, 0, 0.3);
     }
 
+    /* Màu vàng nhạt hơn cho gói Locket Gold 1 năm (Không AI) */
+    .plan.gold-soft {
+      background: linear-gradient(180deg, #fffdf4 0%, #fff4cc 100%);
+      border: 1.5px solid rgba(255, 196, 46, 0.55);
+      box-shadow: 0 18px 46px -28px rgba(217, 155, 0, 0.32);
+    }
+
+    .plan.gold-soft .badge {
+      background: rgba(255, 176, 0, 0.2);
+      color: #8a5600;
+    }
+
+    .plan.gold-soft .papps {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
     .plan.hot {
       background: linear-gradient(180deg, #fff6dc 0%, #ffe8ad 100%);
       border: 2px solid #ffb000;
       box-shadow: 0 26px 64px -22px rgba(255, 176, 0, 0.48);
     }
 
-    @media (min-width: 900px) {
+    @media (min-width: 1024px) {
       .plan.hot {
-        transform: scale(1.03);
+        transform: scale(1.02);
       }
       .plan.hot:hover {
-        transform: scale(1.03) translateY(-5px);
+        transform: scale(1.02) translateY(-5px);
       }
     }
 
@@ -1442,7 +1480,14 @@
       background: rgba(255, 176, 0, 0.12);
     }
 
-    /* ================= MODAL: DÁN LINK LOCKET ================= */
+    .plan-tool.upgrade-pill {
+      background: #fff6dc;
+      border-color: #FFB000;
+      color: #8a5600;
+      font-weight: 800;
+    }
+
+    /* ================= MODAL: DÁN LINK LOCKET & BÙ LÚA ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1616,6 +1661,70 @@
       font-size: 17px;
       font-weight: 900;
       color: #d47b00;
+    }
+
+    .upgrade-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .upgrade-opt {
+      width: 100%;
+      border: 1.8px solid rgba(26, 18, 0, 0.12);
+      background: #fff;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .upgrade-opt:hover {
+      border-color: #f0b429;
+      background: #fffdf5;
+    }
+
+    .upgrade-opt.is-active {
+      border-color: #FFB000;
+      background: #fff4d1;
+      box-shadow: 0 8px 20px -12px rgba(255, 176, 0, 0.65);
+    }
+
+    .upgrade-opt strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: #1A1200;
+    }
+
+    .upgrade-opt small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(26, 18, 0, 0.58);
+      margin-top: 2px;
+    }
+
+    .upgrade-opt-price {
+      flex-shrink: 0;
+      font-size: 15px;
+      font-weight: 900;
+      color: #b46c00;
+      background: rgba(255, 176, 0, 0.18);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .upgrade-opt.is-active .upgrade-opt-price {
+      background: #1A1200;
+      color: #FFB000;
     }
 
     .modal-submit {
@@ -3466,21 +3575,21 @@
     }
     .compare-table {
       width: 100%;
-      min-width: 560px;
+      min-width: 720px;
       border-collapse: collapse;
       text-align: center;
-      font-size: 13.5px;
+      font-size: 13px;
       color: #1A1200;
     }
     .compare-table th,
     .compare-table td {
-      padding: 13px 12px;
+      padding: 12px 10px;
       border-bottom: 1px solid rgba(26, 18, 0, 0.06);
       vertical-align: middle;
       line-height: 1.4;
     }
     .compare-table thead th {
-      padding: 16px 12px;
+      padding: 15px 10px;
       background: #fffdf8;
       border-bottom: 1.5px solid rgba(26, 18, 0, 0.08);
     }
@@ -3489,13 +3598,17 @@
       text-align: left;
       font-weight: 700;
       color: #1A1200;
-      width: 28%;
+      width: 20%;
       min-width: 140px;
-      padding-left: 20px;
+      padding-left: 18px;
+    }
+    .compare-table th.col-soft,
+    .compare-table td.col-soft {
+      background: rgba(255, 249, 224, 0.55);
     }
     .compare-table th.col-hot,
     .compare-table td.col-hot {
-      background: rgba(255, 246, 220, 0.65);
+      background: rgba(255, 246, 220, 0.72);
     }
     .compare-table thead th.col-hot {
       background: linear-gradient(180deg, #fff5d6 0%, #ffe8ad 100%);
@@ -3505,13 +3618,18 @@
     }
     .cmp-plan-tag {
       display: inline-block;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 999px;
       background: rgba(26, 18, 0, 0.07);
       color: rgba(26, 18, 0, 0.72);
       margin-bottom: 5px;
+      white-space: nowrap;
+    }
+    .col-soft .cmp-plan-tag {
+      background: rgba(255, 176, 0, 0.22);
+      color: #8a5600;
     }
     .col-hot .cmp-plan-tag {
       background: #1A1200;
@@ -3519,7 +3637,7 @@
     }
     .cmp-plan-price {
       display: block;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 900;
       letter-spacing: -0.02em;
       color: #1A1200;
@@ -3527,7 +3645,7 @@
     .cmp-plan-sub {
       display: block;
       margin-top: 2px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: rgba(26, 18, 0, 0.56);
     }
@@ -3544,7 +3662,7 @@
       font-weight: 700;
     }
     .compare-cta-row td {
-      padding: 14px 10px 18px;
+      padding: 13px 8px 16px;
       background: #fffcf5;
     }
     .compare-cta-row td.col-hot {
@@ -3555,11 +3673,11 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      max-width: 132px;
+      max-width: 118px;
       border: 0;
       border-radius: 999px;
-      padding: 9px 12px;
-      font-size: 12.5px;
+      padding: 8px 10px;
+      font-size: 12px;
       font-weight: 800;
       transition: transform 0.16s ease, filter 0.16s ease;
     }
@@ -3760,8 +3878,8 @@
         border-radius: 24px;
       }
       .compare-table {
-        min-width: 500px;
-        font-size: 12.5px;
+        min-width: 660px;
+        font-size: 12px;
       }
       .compare-table th:first-child,
       .compare-table td:first-child {
@@ -3770,8 +3888,8 @@
         z-index: 2;
         background: #fff;
         padding: 11px 12px;
-        min-width: 126px;
-        max-width: 138px;
+        min-width: 120px;
+        max-width: 132px;
         border-right: 1px solid rgba(26, 18, 0, 0.07);
         box-shadow: 4px 0 10px -6px rgba(26, 18, 0, 0.12);
       }
@@ -3784,10 +3902,10 @@
       }
       .compare-table th,
       .compare-table td {
-        padding: 11px 10px;
+        padding: 10px 8px;
       }
       .cmp-plan-price {
-        font-size: 16px;
+        font-size: 15px;
       }
     }
 
@@ -3890,6 +4008,163 @@
         border-radius: 20px;
       }
     }
+
+    /* ================= TẾT 2027 THEME OVERRIDES ================= */
+    .hero-glow {
+      background:
+        radial-gradient(circle at 22% 18%, rgba(220, 38, 38, 0.16), transparent 46%),
+        radial-gradient(circle at 78% 22%, rgba(255, 176, 0, 0.28), transparent 48%),
+        radial-gradient(circle at 50% 82%, rgba(244, 114, 182, 0.12), transparent 52%) !important;
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%) !important;
+      color: #FEF08A !important;
+      box-shadow: 0 8px 20px -8px rgba(185, 28, 28, 0.55) !important;
+    }
+
+    .nav-cta:hover {
+      background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    }
+
+    .tet-sale-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 0 auto 12px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+      color: #FEF08A;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: 0 10px 24px -10px rgba(220, 38, 38, 0.55);
+      border: 1.5px solid rgba(253, 224, 71, 0.65);
+    }
+
+    .sec-head .kicker {
+      color: #B91C1C !important;
+    }
+
+    .price-old {
+      display: inline-block;
+      font-size: 16px;
+      font-weight: 700;
+      color: rgba(26, 18, 0, 0.38);
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      text-decoration-color: rgba(220, 38, 38, 0.72);
+      vertical-align: middle;
+      margin-right: 8px;
+      line-height: 1;
+    }
+
+    .price-sale-tag {
+      display: inline-block;
+      vertical-align: middle;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid rgba(220, 38, 38, 0.25);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .cmp-plan-old {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(26, 18, 0, 0.38);
+      text-decoration: line-through;
+      text-decoration-color: rgba(220, 38, 38, 0.7);
+      margin-top: 2px;
+    }
+
+    .cmp-tet-price {
+      color: #B91C1C !important;
+    }
+
+    .plan.hot {
+      border-color: rgba(220, 38, 38, 0.45) !important;
+      box-shadow: 0 22px 54px -18px rgba(220, 38, 38, 0.25), 0 0 0 1px rgba(251, 191, 36, 0.35) !important;
+    }
+
+    .plan.hot .badge {
+      background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%) !important;
+      color: #FEF08A !important;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%) !important;
+      color: #FEF08A !important;
+      box-shadow: 0 12px 26px -12px rgba(185, 28, 28, 0.58) !important;
+    }
+
+    .hero-buy-mobile {
+      background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%) !important;
+      color: #FEF08A !important;
+      box-shadow: 0 14px 30px -12px rgba(185, 28, 28, 0.55) !important;
+    }
+
+    .tet-svg-sticker {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 12px 18px rgba(185, 28, 28, 0.18));
+    }
+
+    .tet-lantern {
+      transform-box: fill-box;
+      transform-origin: center top;
+      animation: noelSway 3.4s ease-in-out infinite;
+      animation-delay: var(--blink-delay, 0s);
+    }
+
+    /* Hoa mai & hoa đào petals */
+    .snow-flake.petal-mai {
+      border-radius: 65% 35% 65% 35%;
+      background: radial-gradient(circle at 35% 35%, #FEF08A, #FACC15 70%, #EAB308);
+      box-shadow: 0 0 6px rgba(250, 204, 21, 0.55);
+      opacity: 0.9;
+    }
+
+    .snow-flake.petal-dao {
+      border-radius: 35% 65% 35% 65%;
+      background: radial-gradient(circle at 35% 35%, #FCE7F3, #F472B6 72%, #DB2777);
+      box-shadow: 0 0 6px rgba(244, 114, 182, 0.5);
+      opacity: 0.88;
+    }
+
+    .snow-flake.petal-gold {
+      width: calc(var(--size) * 0.65) !important;
+      height: calc(var(--size) * 0.65) !important;
+      border-radius: 2px;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, #FEF08A, #F59E0B);
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+      opacity: 0.78;
+    }
+
+    .modal-badge {
+      background: #FEF2F2 !important;
+      color: #B91C1C !important;
+      border: 1px solid rgba(220, 38, 38, 0.22);
+    }
+
+    .modal-submit {
+      background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%) !important;
+      color: #FEF08A !important;
+    }
+
+    @media (max-width: 560px) {
+      .price-old { font-size: 14px; }
+      .tet-sale-pill { font-size: 11px; padding: 6px 12px; }
+    }
   </style>
 </head>
 <body>
@@ -3908,7 +4183,6 @@
       var stack = splash.querySelector('.lkg-intro-stack');
       var words = splash.querySelectorAll('.lkg-intro-word');
 
-      // Nhịp giống hệt video: từ 1 giữa màn -> từ 2 đẩy lên -> từ 3 chốt khối -> thoát mượt
       setTimeout(function () {
         if (words[0]) words[0].classList.add('is-in');
       }, 150);
@@ -3923,7 +4197,6 @@
         if (words[2]) words[2].classList.add('is-in');
       }, 1280);
 
-      // Không cho chạm bỏ qua - chạy hết intro giống video
       setTimeout(function () {
         if (stack) stack.classList.add('is-exit');
         splash.classList.add('is-leaving');
@@ -3947,23 +4220,24 @@
           </span>
           <span class="brand-text-wrap">
             <svg class="brand-noel-lights" viewBox="0 0 220 26" fill="none" aria-hidden="true">
-              <path d="M2 5 Q55 18 110 7 T218 6" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round"/>
-              <g class="noel-bulb b1"><line x1="28" y1="11" x2="28" y2="14" stroke="#1f2937" stroke-width="1.4"/><ellipse cx="28" cy="18" rx="3.4" ry="4.6" fill="#FFB800"/></g>
-              <g class="noel-bulb b2"><line x1="72" y1="12" x2="72" y2="15" stroke="#1f2937" stroke-width="1.4"/><ellipse cx="72" cy="19" rx="3.4" ry="4.6" fill="#EF4444"/></g>
-              <g class="noel-bulb b3"><line x1="120" y1="7" x2="120" y2="10" stroke="#1f2937" stroke-width="1.4"/><ellipse cx="120" cy="14" rx="3.4" ry="4.6" fill="#22D3EE"/></g>
-              <g class="noel-bulb b4"><line x1="168" y1="10" x2="168" y2="13" stroke="#1f2937" stroke-width="1.4"/><ellipse cx="168" cy="17" rx="3.4" ry="4.6" fill="#A3E635"/></g>
-              <g class="noel-bulb b5"><line x1="202" y1="8" x2="202" y2="11" stroke="#1f2937" stroke-width="1.4"/><ellipse cx="202" cy="15" rx="3.4" ry="4.6" fill="#FB7185"/></g>
+              <path d="M2 5 Q55 18 110 7 T218 6" stroke="#B91C1C" stroke-width="1.6" stroke-linecap="round"/>
+              <g class="noel-bulb b1"><line x1="28" y1="11" x2="28" y2="13" stroke="#92400E" stroke-width="1.3"/><rect x="24" y="13" width="8" height="8" rx="4" fill="#DC2626"/><rect x="26" y="12.5" width="4" height="1.5" rx="0.5" fill="#F59E0B"/><line x1="28" y1="21" x2="28" y2="24" stroke="#F59E0B" stroke-width="1.4"/></g>
+              <g class="noel-bulb b2"><line x1="72" y1="12" x2="72" y2="14" stroke="#92400E" stroke-width="1.3"/><rect x="68" y="14" width="8" height="8" rx="4" fill="#F59E0B"/><rect x="70" y="13.5" width="4" height="1.5" rx="0.5" fill="#B91C1C"/><line x1="72" y1="22" x2="72" y2="25" stroke="#DC2626" stroke-width="1.4"/></g>
+              <g class="noel-bulb b3"><line x1="120" y1="7" x2="120" y2="9" stroke="#92400E" stroke-width="1.3"/><rect x="116" y="9" width="8" height="8" rx="4" fill="#DC2626"/><rect x="118" y="8.5" width="4" height="1.5" rx="0.5" fill="#F59E0B"/><line x1="120" y1="17" x2="120" y2="20" stroke="#F59E0B" stroke-width="1.4"/></g>
+              <g class="noel-bulb b4"><line x1="168" y1="10" x2="168" y2="12" stroke="#92400E" stroke-width="1.3"/><rect x="164" y="12" width="8" height="8" rx="4" fill="#F59E0B"/><rect x="166" y="11.5" width="4" height="1.5" rx="0.5" fill="#B91C1C"/><line x1="168" y1="20" x2="168" y2="23" stroke="#DC2626" stroke-width="1.4"/></g>
+              <g class="noel-bulb b5"><line x1="202" y1="8" x2="202" y2="10" stroke="#92400E" stroke-width="1.3"/><rect x="198" y="10" width="8" height="8" rx="4" fill="#DC2626"/><rect x="200" y="9.5" width="4" height="1.5" rx="0.5" fill="#F59E0B"/><line x1="202" y1="18" x2="202" y2="21" stroke="#F59E0B" stroke-width="1.4"/></g>
             </svg>
             <span class="brand-text-name">LKG Ha Van Thanh</span>
-            <span class="noel-deco noel-tree" aria-hidden="true">🎄</span>
-            <span class="noel-deco noel-santa" aria-hidden="true">🎅</span>
-            <span class="noel-deco noel-snow" aria-hidden="true">☃️</span>
+            <span class="noel-deco noel-tree" aria-hidden="true">🏮</span>
+            <span class="noel-deco noel-santa" aria-hidden="true">🌸</span>
+            <span class="noel-deco noel-snow" aria-hidden="true">🧧</span>
           </span>
         </a>
       </div>
 
       <ul class="nav-links reveal-top" style="animation-delay:0.1s">
         <li><a href="#pricing">Bảng giá</a></li>
+        <li><a href="#upgrade" class="nav-upgrade-link" onclick="openUpgradeModal(0);return false;">Bù Lúa Gold → VIP</a></li>
         <li><a href="#reissue" onclick="openReissueModal();return false;">Đã mua?</a></li>
         <li><a href="#shortcuts">Hướng dẫn</a></li>
         <li><a href="https://thanhcongg-dev.github.io/captionlkg.github.io/" target="_blank" rel="noopener">Caption tuyết rơi</a></li>
@@ -3992,6 +4266,7 @@
   <div class="mobile-drawer" id="mobileDrawer">
     <a href="#account" id="mobileAuthLink" onclick="openAccountEntry();return false;">👤 Đăng nhập / Tài khoản</a>
     <a href="#pricing">Bảng giá</a>
+    <a href="#upgrade" class="drawer-upgrade-item" onclick="openUpgradeModal(0);return false;">🚀 Bù Lúa Gold → VIP (+30k / +40k)</a>
     <a href="#reissue" onclick="openReissueModal();return false;">Đã mua? (Cấp lại Key)</a>
     <a href="#shortcuts">Hướng dẫn</a>
     <a href="https://thanhcongg-dev.github.io/captionlkg.github.io/" target="_blank" rel="noopener">❄️ Up locket caption tuyết rơi miễn phí</a>
@@ -4065,7 +4340,7 @@
         <div class="float-item" style="--x:11%;--y:37%;--delay:0.2s">
           <div class="float-bob" style="--rot:-5deg;--bob-delay:-0.6s">
             <div class="noel-sticker" style="--w:clamp(54px,10vmin,104px)">
-              <img src="https://uplocket.io.vn/assets/seasonal/noel/tree.webp" alt="" onerror="this.style.display='none'" />
+              <svg viewBox="0 0 80 100" class="tet-svg-sticker" aria-hidden="true"><line x1="40" y1="0" x2="40" y2="14" stroke="#B91C1C" stroke-width="3"/><rect x="26" y="12" width="28" height="7" rx="3" fill="#F59E0B"/><ellipse cx="40" cy="46" rx="28" ry="30" fill="#DC2626"/><ellipse cx="40" cy="46" rx="18" ry="29" fill="none" stroke="#FBBF24" stroke-width="2" opacity="0.65"/><line x1="40" y1="17" x2="40" y2="75" stroke="#FBBF24" stroke-width="2" opacity="0.65"/><circle cx="40" cy="46" r="10" fill="#FDE047" opacity="0.28"/><rect x="28" y="73" width="24" height="6" rx="3" fill="#F59E0B"/><path d="M36 79l-2 16M40 79v18M44 79l2 16" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/></svg>
             </div>
           </div>
         </div>
@@ -4073,7 +4348,7 @@
         <div class="float-item" style="--x:24.5%;--y:57%;--delay:0.28s">
           <div class="float-bob" style="--rot:-10deg;--bob-delay:-1.8s">
             <div class="noel-sticker" style="--w:clamp(52px,9.6vmin,98px)">
-              <img src="https://uplocket.io.vn/assets/seasonal/noel/deer.webp" alt="" onerror="this.style.display='none'" />
+              <svg viewBox="0 0 90 90" class="tet-svg-sticker" aria-hidden="true"><g transform="translate(45,45)"><circle cx="0" cy="-21" r="14" fill="#FACC15"/><circle cx="20" cy="-6" r="14" fill="#FDE047"/><circle cx="12" cy="17" r="14" fill="#FACC15"/><circle cx="-12" cy="17" r="14" fill="#FDE047"/><circle cx="-20" cy="-6" r="14" fill="#FACC15"/><circle cx="0" cy="0" r="9" fill="#EA580C"/><circle cx="-4" cy="-3" r="2" fill="#FEF08A"/><circle cx="4" cy="-3" r="2" fill="#FEF08A"/><circle cx="0" cy="5" r="2" fill="#FEF08A"/><circle cx="5" cy="2" r="1.8" fill="#FEF08A"/><circle cx="-5" cy="2" r="1.8" fill="#FEF08A"/></g></svg>
             </div>
           </div>
         </div>
@@ -4081,7 +4356,7 @@
         <div class="float-item" style="--x:72.5%;--y:24%;--delay:0.24s">
           <div class="float-bob" style="--rot:5deg;--bob-delay:-1.1s">
             <div class="noel-sticker" style="--w:clamp(60px,11.2vmin,114px)">
-              <img src="https://uplocket.io.vn/assets/seasonal/noel/bells.webp" alt="" onerror="this.style.display='none'" />
+              <svg viewBox="0 0 80 104" class="tet-svg-sticker" aria-hidden="true"><rect x="8" y="10" width="64" height="86" rx="10" fill="#DC2626"/><path d="M8 22c20 20 44 20 64 0" fill="none" stroke="#FBBF24" stroke-width="3"/><circle cx="40" cy="40" r="13" fill="#FBBF24"/><circle cx="40" cy="40" r="9" fill="#FDE047"/><rect x="36" y="36" width="8" height="8" rx="1" fill="#DC2626"/><rect x="14" y="66" width="52" height="22" rx="6" fill="#B91C1C" opacity="0.55"/><text x="40" y="81" text-anchor="middle" fill="#FDE047" font-size="13" font-weight="800" font-family="Inter,sans-serif">LÌ XÌ</text></svg>
             </div>
           </div>
         </div>
@@ -4089,7 +4364,7 @@
         <div class="float-item" style="--x:86%;--y:44%;--delay:0.32s">
           <div class="float-bob" style="--rot:-4deg;--bob-delay:-2.4s">
             <div class="noel-sticker" style="--w:clamp(58px,10.8vmin,110px)">
-              <img src="https://uplocket.io.vn/assets/seasonal/noel/gifts.webp" alt="" onerror="this.style.display='none'" />
+              <svg viewBox="0 0 90 90" class="tet-svg-sticker" aria-hidden="true"><g transform="translate(45,45)"><circle cx="0" cy="-21" r="14" fill="#F472B6"/><circle cx="20" cy="-6" r="14" fill="#F9A8D4"/><circle cx="12" cy="17" r="14" fill="#F472B6"/><circle cx="-12" cy="17" r="14" fill="#F9A8D4"/><circle cx="-20" cy="-6" r="14" fill="#F472B6"/><circle cx="0" cy="0" r="8.5" fill="#BE185D"/><circle cx="-3.5" cy="-3" r="1.8" fill="#FDE047"/><circle cx="3.5" cy="-3" r="1.8" fill="#FDE047"/><circle cx="0" cy="4.5" r="1.8" fill="#FDE047"/></g></svg>
             </div>
           </div>
         </div>
@@ -4097,7 +4372,7 @@
         <div class="float-item desktop-only" style="--x:90%;--y:76%;--delay:0.4s">
           <div class="float-bob" style="--rot:10deg;--bob-delay:-1.5s">
             <div class="noel-sticker" style="--w:clamp(54px,9.4vmin,96px)">
-              <img src="https://uplocket.io.vn/assets/seasonal/noel/ginger.webp" alt="" onerror="this.style.display='none'" />
+              <svg viewBox="0 0 88 88" class="tet-svg-sticker" aria-hidden="true"><rect x="10" y="10" width="68" height="68" rx="14" fill="#15803D"/><rect x="16" y="16" width="56" height="56" rx="10" fill="#16A34A"/><rect x="10" y="34" width="68" height="5" fill="#FDE68A"/><rect x="10" y="49" width="68" height="5" fill="#FDE68A"/><rect x="34" y="10" width="5" height="68" fill="#FDE68A"/><rect x="49" y="10" width="5" height="68" fill="#FDE68A"/><circle cx="44" cy="44" r="5" fill="#FACC15"/></svg>
             </div>
           </div>
         </div>
@@ -4124,7 +4399,7 @@
             <a href="#pricing" class="qr-card" aria-label="Mua Locket Gold">
               <img class="qr-img" src="https://uplocket.io.vn/assets/index/qr-hero.svg" alt="" onerror="this.style.opacity='0.15'" />
               <span class="seasonal-qr-peek" aria-hidden="true">
-                <img src="https://uplocket.io.vn/assets/seasonal/noel/santa.webp" alt="" style="width:100%;height:auto" onerror="this.style.display='none'" />
+                <svg viewBox="0 0 80 104" class="tet-svg-sticker" aria-hidden="true"><rect x="8" y="10" width="64" height="86" rx="10" fill="#DC2626"/><path d="M8 22c20 20 44 20 64 0" fill="none" stroke="#FBBF24" stroke-width="3"/><circle cx="40" cy="40" r="13" fill="#FBBF24"/><circle cx="40" cy="40" r="9" fill="#FDE047"/><rect x="36" y="36" width="8" height="8" rx="1" fill="#DC2626"/><rect x="14" y="66" width="52" height="22" rx="6" fill="#B91C1C" opacity="0.55"/><text x="40" y="81" text-anchor="middle" fill="#FDE047" font-size="13" font-weight="800" font-family="Inter,sans-serif">LÌ XÌ</text></svg>
               </span>
             </a>
             <div class="qr-tooltip">
@@ -4148,7 +4423,7 @@
               <rect width="32" height="32" rx="8" fill="#1A1200" />
               <path d="M16 24.3438C16.1817 24.3438 16.4414 24.2227 16.6318 24.1103C21.5042 20.9975 24.5938 17.3747 24.5938 13.6912C24.5938 10.6304 22.4907 8.46875 19.7733 8.46875C18.0857 8.46875 16.7875 9.40257 16 10.8292C15.2298 9.41122 13.9143 8.46875 12.2267 8.46875C9.50925 8.46875 7.40625 10.6304 7.40625 13.6912C7.40625 17.3747 10.4958 20.9975 15.3769 24.1103C15.5586 24.2227 15.8183 24.3438 16 24.3438Z" fill="#FFB000" />
             </svg>
-            30.000đ
+            15.000đ
           </a>
           <a href="https://thanhcongg-dev.github.io/captionlkg.github.io/" target="_blank" rel="noopener" class="hero-caption-btn">
             <span class="caption-snow-ico" style="width:26px;height:26px" aria-hidden="true">❄️</span>
@@ -4225,31 +4500,32 @@
     <section id="pricing">
       <div class="pricing-wrap">
         <div class="seasonal-pricing-rail seasonal-pricing-rail--left" aria-hidden="true">
-          <div class="rail-item" style="--top:14%;--tilt:-10deg"><img src="https://uplocket.io.vn/assets/seasonal/noel/tree.webp" alt="" style="width:100%" onerror="this.style.display='none'" /></div>
-          <div class="rail-item" style="--top:48%;--tilt:12deg"><img src="https://uplocket.io.vn/assets/seasonal/noel/ginger.webp" alt="" style="width:100%" onerror="this.style.display='none'" /></div>
-          <div class="rail-item" style="--top:82%;--tilt:-8deg"><img src="https://uplocket.io.vn/assets/seasonal/noel/gifts.webp" alt="" style="width:100%" onerror="this.style.display='none'" /></div>
+          <div class="rail-item" style="--top:14%;--tilt:-10deg"><svg viewBox="0 0 80 100" class="tet-svg-sticker" aria-hidden="true"><line x1="40" y1="0" x2="40" y2="14" stroke="#B91C1C" stroke-width="3"/><rect x="26" y="12" width="28" height="7" rx="3" fill="#F59E0B"/><ellipse cx="40" cy="46" rx="28" ry="30" fill="#DC2626"/><ellipse cx="40" cy="46" rx="18" ry="29" fill="none" stroke="#FBBF24" stroke-width="2" opacity="0.65"/><line x1="40" y1="17" x2="40" y2="75" stroke="#FBBF24" stroke-width="2" opacity="0.65"/><circle cx="40" cy="46" r="10" fill="#FDE047" opacity="0.28"/><rect x="28" y="73" width="24" height="6" rx="3" fill="#F59E0B"/><path d="M36 79l-2 16M40 79v18M44 79l2 16" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+          <div class="rail-item" style="--top:48%;--tilt:12deg"><svg viewBox="0 0 90 90" class="tet-svg-sticker" aria-hidden="true"><g transform="translate(45,45)"><circle cx="0" cy="-21" r="14" fill="#FACC15"/><circle cx="20" cy="-6" r="14" fill="#FDE047"/><circle cx="12" cy="17" r="14" fill="#FACC15"/><circle cx="-12" cy="17" r="14" fill="#FDE047"/><circle cx="-20" cy="-6" r="14" fill="#FACC15"/><circle cx="0" cy="0" r="9" fill="#EA580C"/><circle cx="-4" cy="-3" r="2" fill="#FEF08A"/><circle cx="4" cy="-3" r="2" fill="#FEF08A"/><circle cx="0" cy="5" r="2" fill="#FEF08A"/><circle cx="5" cy="2" r="1.8" fill="#FEF08A"/><circle cx="-5" cy="2" r="1.8" fill="#FEF08A"/></g></svg></div>
+          <div class="rail-item" style="--top:82%;--tilt:-8deg"><svg viewBox="0 0 80 104" class="tet-svg-sticker" aria-hidden="true"><rect x="8" y="10" width="64" height="86" rx="10" fill="#DC2626"/><path d="M8 22c20 20 44 20 64 0" fill="none" stroke="#FBBF24" stroke-width="3"/><circle cx="40" cy="40" r="13" fill="#FBBF24"/><circle cx="40" cy="40" r="9" fill="#FDE047"/><rect x="36" y="36" width="8" height="8" rx="1" fill="#DC2626"/><rect x="14" y="66" width="52" height="22" rx="6" fill="#B91C1C" opacity="0.55"/><text x="40" y="81" text-anchor="middle" fill="#FDE047" font-size="13" font-weight="800" font-family="Inter,sans-serif">LÌ XÌ</text></svg></div>
         </div>
 
         <div class="seasonal-pricing-rail seasonal-pricing-rail--right" aria-hidden="true">
-          <div class="rail-item" style="--top:16%;--tilt:10deg"><img src="https://uplocket.io.vn/assets/seasonal/noel/bells.webp" alt="" style="width:100%" onerror="this.style.display='none'" /></div>
-          <div class="rail-item" style="--top:50%;--tilt:-12deg"><img src="https://uplocket.io.vn/assets/seasonal/noel/deer.webp" alt="" style="width:100%" onerror="this.style.display='none'" /></div>
-          <div class="rail-item" style="--top:83%;--tilt:10deg"><img src="https://uplocket.io.vn/assets/seasonal/noel/ginger.webp" alt="" style="width:100%" onerror="this.style.display='none'" /></div>
+          <div class="rail-item" style="--top:16%;--tilt:10deg"><svg viewBox="0 0 90 90" class="tet-svg-sticker" aria-hidden="true"><g transform="translate(45,45)"><circle cx="0" cy="-21" r="14" fill="#F472B6"/><circle cx="20" cy="-6" r="14" fill="#F9A8D4"/><circle cx="12" cy="17" r="14" fill="#F472B6"/><circle cx="-12" cy="17" r="14" fill="#F9A8D4"/><circle cx="-20" cy="-6" r="14" fill="#F472B6"/><circle cx="0" cy="0" r="8.5" fill="#BE185D"/><circle cx="-3.5" cy="-3" r="1.8" fill="#FDE047"/><circle cx="3.5" cy="-3" r="1.8" fill="#FDE047"/><circle cx="0" cy="4.5" r="1.8" fill="#FDE047"/></g></svg></div>
+          <div class="rail-item" style="--top:50%;--tilt:-12deg"><svg viewBox="0 0 88 88" class="tet-svg-sticker" aria-hidden="true"><rect x="10" y="10" width="68" height="68" rx="14" fill="#15803D"/><rect x="16" y="16" width="56" height="56" rx="10" fill="#16A34A"/><rect x="10" y="34" width="68" height="5" fill="#FDE68A"/><rect x="10" y="49" width="68" height="5" fill="#FDE68A"/><rect x="34" y="10" width="5" height="68" fill="#FDE68A"/><rect x="49" y="10" width="5" height="68" fill="#FDE68A"/><circle cx="44" cy="44" r="5" fill="#FACC15"/></svg></div>
+          <div class="rail-item" style="--top:83%;--tilt:10deg"><svg viewBox="0 0 90 90" class="tet-svg-sticker" aria-hidden="true"><g transform="translate(45,45)"><circle cx="0" cy="-21" r="14" fill="#FACC15"/><circle cx="20" cy="-6" r="14" fill="#FDE047"/><circle cx="12" cy="17" r="14" fill="#FACC15"/><circle cx="-12" cy="17" r="14" fill="#FDE047"/><circle cx="-20" cy="-6" r="14" fill="#FACC15"/><circle cx="0" cy="0" r="9" fill="#EA580C"/><circle cx="-4" cy="-3" r="2" fill="#FEF08A"/><circle cx="4" cy="-3" r="2" fill="#FEF08A"/><circle cx="0" cy="5" r="2" fill="#FEF08A"/><circle cx="5" cy="2" r="1.8" fill="#FEF08A"/><circle cx="-5" cy="2" r="1.8" fill="#FEF08A"/></g></svg></div>
         </div>
 
         <div class="sec-head">
-          <p class="kicker">Bảng giá</p>
+          <div class="tet-sale-pill">🧧 SALE TẾT 2027 · GIẢM SỐC TOÀN BỘ GÓI</div>
+          <p class="kicker">Bảng giá ưu đãi đầu xuân</p>
           <h2>Chọn gói Locket Gold</h2>
         </div>
 
         <div class="plans" id="plansGrid"></div>
 
-        <!-- Bảng so sánh nhanh 3 gói -->
-        <div class="compare-section" aria-label="Bảng so sánh nhanh 3 gói">
+        <!-- Bảng so sánh nhanh 5 gói -->
+        <div class="compare-section" aria-label="Bảng so sánh nhanh 5 gói">
           <div class="compare-card">
             <div class="compare-head">
               <div>
-                <h3>So sánh nhanh 3 gói</h3>
-                <p>Xem nhanh điểm khác biệt giữa 30k, 45k và 100k để chọn đúng nhu cầu</p>
+                <h3>So sánh nhanh 5 gói</h3>
+                <p>Xem nhanh điểm khác biệt giữa các gói Gold (Không AI), DNS LKG ANH TU và DNS Xịn Bản Quyền</p>
               </div>
               <span class="compare-swipe-hint">← Vuốt ngang →</span>
             </div>
@@ -4258,71 +4534,97 @@
                 <thead>
                   <tr>
                     <th scope="col">Quyền lợi</th>
+                    <th scope="col" class="col-soft">
+                      <span class="cmp-plan-tag">Gold · Không AI</span>
+                      <span class="cmp-plan-old">25.000đ</span><span class="cmp-plan-price cmp-tet-price">15.000đ</span>
+                      <span class="cmp-plan-sub">1 Năm</span>
+                    </th>
                     <th scope="col">
-                      <span class="cmp-plan-tag">Tiết kiệm</span>
-                      <span class="cmp-plan-price">30.000đ</span>
+                      <span class="cmp-plan-tag">Gold · Không AI</span>
+                      <span class="cmp-plan-old">50.000đ</span><span class="cmp-plan-price cmp-tet-price">30.000đ</span>
+                      <span class="cmp-plan-sub">Vĩnh viễn</span>
+                    </th>
+                    <th scope="col">
+                      <span class="cmp-plan-tag">BH 10 Năm</span>
+                      <span class="cmp-plan-old">45.000đ</span><span class="cmp-plan-price cmp-tet-price">40.000đ</span>
                       <span class="cmp-plan-sub">DNS LKG ANH TU</span>
                     </th>
                     <th scope="col" class="col-hot">
                       <span class="cmp-plan-tag">Phổ biến</span>
-                      <span class="cmp-plan-price">45.000đ</span>
+                      <span class="cmp-plan-old">45.000đ</span><span class="cmp-plan-price cmp-tet-price">40.000đ</span>
                       <span class="cmp-plan-sub">DNS Xịn · 1 Năm</span>
                     </th>
                     <th scope="col">
                       <span class="cmp-plan-tag">VIP Trọn Đời</span>
-                      <span class="cmp-plan-price">100.000đ</span>
-                      <span class="cmp-plan-sub">DNS Xịn · Vĩnh viễn</span>
+                      <span class="cmp-plan-old">100.000đ</span><span class="cmp-plan-price cmp-tet-price">70.000đ</span>
+                      <span class="cmp-plan-sub">DNS Xịn · VV</span>
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td>Loại DNS</td>
+                    <td class="col-soft">Locket Gold</td>
+                    <td>Locket Gold</td>
                     <td>DNS LKG ANH TU</td>
                     <td class="col-hot"><strong>DNS Xịn Bản Quyền</strong></td>
                     <td><strong>DNS Xịn Bản Quyền</strong></td>
                   </tr>
                   <tr>
                     <td>Thời hạn</td>
-                    <td>Vĩnh viễn</td>
+                    <td class="col-soft">1 năm</td>
+                    <td><strong>Vĩnh viễn</strong></td>
+                    <td><strong>BH 10 năm</strong></td>
                     <td class="col-hot">1 năm</td>
                     <td><strong>Vĩnh viễn</strong></td>
                   </tr>
                   <tr>
+                    <td>Filter AI</td>
+                    <td class="col-soft"><span class="cmp-no">Không có</span></td>
+                    <td><span class="cmp-no">Không có</span></td>
+                    <td><span class="cmp-yes">✓ 50 lượt/ngày</span></td>
+                    <td class="col-hot"><span class="cmp-yes">✓ Không giới hạn</span></td>
+                    <td><span class="cmp-yes">✓ Không giới hạn</span></td>
+                  </tr>
+                  <tr>
+                    <td>Bù lên VIP</td>
+                    <td class="col-soft"><span class="cmp-warn">+30k / +40k</span></td>
+                    <td><span class="cmp-warn">+30k</span></td>
+                    <td><span class="cmp-no">—</span></td>
+                    <td class="col-hot"><span class="cmp-yes">Đã là VIP</span></td>
+                    <td><span class="cmp-yes">Đã là VIP</span></td>
+                  </tr>
+                  <tr>
                     <td>Bảo hành &amp; hỗ trợ</td>
-                    <td><span class="cmp-warn">Không BH · Cấp lại DNS</span></td>
+                    <td class="col-soft"><span class="cmp-yes">Hỗ trợ sử dụng</span></td>
+                    <td><span class="cmp-yes">Hỗ trợ sử dụng</span></td>
+                    <td><span class="cmp-yes">BH 10 năm · Cấp lại DNS</span></td>
                     <td class="col-hot"><span class="cmp-yes">Hỗ trợ lâu dài (1 năm)</span></td>
                     <td><span class="cmp-yes">Hỗ trợ trọn đời · Ưu tiên</span></td>
                   </tr>
                   <tr>
                     <td>Huy hiệu Gold bạn bè</td>
+                    <td class="col-soft"><span class="cmp-no">—</span></td>
+                    <td><span class="cmp-no">—</span></td>
                     <td><span class="cmp-no">—</span></td>
                     <td class="col-hot"><span class="cmp-yes">✓ Có</span></td>
                     <td><span class="cmp-yes">✓ Có</span></td>
                   </tr>
                   <tr>
-                    <td>Filter VIP, Video 30s, Không QC</td>
-                    <td><span class="cmp-yes">✓ 50Lượt/Ngày</span></td>
-                    <td class="col-hot"><span class="cmp-yes">✓ Đầy đủ</span></td>
+                    <td>Full tính năng còn lại &amp; 9 app</td>
+                    <td class="col-soft"><span class="cmp-yes">✓ Đầy đủ</span></td>
                     <td><span class="cmp-yes">✓ Đầy đủ</span></td>
-                  </tr>
-                  <tr>
-                    <td>Tặng kèm 9 app Premium</td>
-                    <td><span class="cmp-yes">✓ Có</span></td>
-                    <td class="col-hot"><span class="cmp-yes">✓ Có</span></td>
-                    <td><span class="cmp-yes">✓ Có</span></td>
-                  </tr>
-                  <tr>
-                    <td>Cập nhật bản mới</td>
-                    <td>Cấp lại qua Web/Bot</td>
-                    <td class="col-hot"><span class="cmp-yes">✓ Tự động</span></td>
-                    <td><span class="cmp-yes">✓ Tự động</span></td>
+                    <td><span class="cmp-yes">✓ Đầy đủ (60s)</span></td>
+                    <td class="col-hot"><span class="cmp-yes">✓ Đầy đủ (30s)</span></td>
+                    <td><span class="cmp-yes">✓ Đầy đủ (30s)</span></td>
                   </tr>
                   <tr class="compare-cta-row">
                     <td>Chọn nhanh</td>
-                    <td><button type="button" class="cmp-btn cmp-btn-soft" onclick="openModal(0)">Chọn 30k</button></td>
-                    <td class="col-hot"><button type="button" class="cmp-btn cmp-btn-gold" onclick="openModal(1)">Chọn 45k</button></td>
-                    <td><button type="button" class="cmp-btn cmp-btn-dark" onclick="openModal(2)">Chọn 100k</button></td>
+                    <td class="col-soft"><button type="button" class="cmp-btn cmp-btn-soft" onclick="openModal(0)">Chọn 15k</button></td>
+                    <td><button type="button" class="cmp-btn cmp-btn-soft" onclick="openModal(1)">Chọn 30k</button></td>
+                    <td><button type="button" class="cmp-btn cmp-btn-soft" onclick="openModal(2)">Chọn 40k</button></td>
+                    <td class="col-hot"><button type="button" class="cmp-btn cmp-btn-gold" onclick="openModal(3)">Chọn 40k</button></td>
+                    <td><button type="button" class="cmp-btn cmp-btn-dark" onclick="openModal(4)">Chọn 70k</button></td>
                   </tr>
                 </tbody>
               </table>
@@ -4332,6 +4634,7 @@
 
         <div class="plan-after">
           <span>Đã mua?</span>
+          <button type="button" class="plan-tool upgrade-pill" onclick="openUpgradeModal(0)">🚀 Bù Lúa Gold → VIP</button>
           <button type="button" class="plan-tool" onclick="openReissueModal()">Cấp lại Key / Cài lại DNS</button>
           <button type="button" class="plan-tool" onclick="document.getElementById('shortcuts').scrollIntoView({behavior:'smooth'})">Hướng dẫn</button>
         </div>
@@ -4360,6 +4663,7 @@
           <div class="footer-col">
             <p>Mua Gold</p>
             <a href="#pricing">Bảng giá</a>
+            <a href="#upgrade" onclick="openUpgradeModal(0);return false;">Bù Lúa Gold → VIP</a>
             <a href="#shortcuts">Hướng dẫn</a>
           </div>
           <div class="footer-col">
@@ -4400,19 +4704,73 @@
 
           <div class="modal-summary">
             <div>
-              <strong id="modalPlanName">Locket Gold Vĩnh Viễn</strong>
-              <small id="modalPlanDuration">Trọn đời</small>
+              <strong id="modalPlanName">Locket Gold 1 Năm</strong>
+              <small id="modalPlanDuration">1 năm</small>
             </div>
-            <div class="modal-summary-price" id="modalPlanPrice">30.000đ</div>
+            <div class="modal-summary-price" id="modalPlanPrice">15.000đ</div>
           </div>
 
-          <button type="submit" class="modal-submit" id="modalSubmitBtn">Tạo đơn & Lấy mã QR</button>
+          <button type="submit" class="modal-submit" id="modalSubmitBtn">Tạo đơn &amp; Lấy mã QR</button>
           <div class="modal-feedback" id="modalFeedback"></div>
         </form>
       </div>
 
       <div class="modal-santa" aria-hidden="true">
-        <img src="https://uplocket.io.vn/assets/seasonal/noel/santa.webp" alt="" style="width:100%;height:auto" onerror="this.style.display='none'" />
+        <svg viewBox="0 0 80 104" class="tet-svg-sticker" aria-hidden="true"><rect x="8" y="10" width="64" height="86" rx="10" fill="#DC2626"/><path d="M8 22c20 20 44 20 64 0" fill="none" stroke="#FBBF24" stroke-width="3"/><circle cx="40" cy="40" r="13" fill="#FBBF24"/><circle cx="40" cy="40" r="9" fill="#FDE047"/><rect x="36" y="36" width="8" height="8" rx="1" fill="#DC2626"/><rect x="14" y="66" width="52" height="22" rx="6" fill="#B91C1C" opacity="0.55"/><text x="40" y="81" text-anchor="middle" fill="#FDE047" font-size="13" font-weight="800" font-family="Inter,sans-serif">LÌ XÌ</text></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= POPUP MODAL: BÙ LÚA GOLD -> VIP ================= -->
+  <div class="modal-backdrop" id="upgradeModal" role="dialog" aria-modal="true" aria-labelledby="upgradeModalTitle">
+    <div class="modal-shell">
+      <div class="modal-card">
+        <button type="button" class="modal-close" id="upgradeClose" aria-label="Đóng">×</button>
+        <span class="modal-badge">Bù Lúa Gold → VIP</span>
+        <h3 id="upgradeModalTitle">Nâng cấp từ Gold lên VIP</h3>
+        <p class="modal-sub">Chọn gói bù lúa, dán link hoặc nhập @username Locket đã mua để tạo đơn QR &amp; gửi ảnh bill.</p>
+
+        <div class="upgrade-grid" id="upgradeOptions">
+          <button type="button" class="upgrade-opt is-active" data-upg-idx="0" onclick="selectUpgradeOption(0)">
+            <div>
+              <strong>Gold 1 năm → VIP 1 năm</strong>
+              <small>Mở thêm Filter VIP / đầy đủ đặc quyền VIP (1 năm)</small>
+            </div>
+            <span class="upgrade-opt-price">+30.000đ</span>
+          </button>
+          <button type="button" class="upgrade-opt" data-upg-idx="1" onclick="selectUpgradeOption(1)">
+            <div>
+              <strong>Gold 1 năm → Vĩnh Viễn</strong>
+              <small>Nâng cấp trọn đời lên gói VIP Vĩnh Viễn</small>
+            </div>
+            <span class="upgrade-opt-price">+40.000đ</span>
+          </button>
+        </div>
+
+        <form id="upgradeForm" novalidate>
+          <input
+            type="text"
+            class="modal-input"
+            id="upgradeInput"
+            placeholder="https://locket.cam/ten_cua_ban hoặc @username"
+            autocomplete="off"
+          />
+
+          <div class="modal-summary">
+            <div>
+              <strong id="upgradePlanName">Bù Lúa: Gold 1 năm → VIP 1 năm</strong>
+              <small id="upgradePlanDuration">Nâng cấp 1 năm</small>
+            </div>
+            <div class="modal-summary-price" id="upgradePlanPrice">30.000đ</div>
+          </div>
+
+          <button type="submit" class="modal-submit" id="upgradeSubmitBtn">Tạo đơn bù lúa &amp; Lấy mã QR</button>
+          <div class="modal-feedback" id="upgradeFeedback"></div>
+        </form>
+      </div>
+
+      <div class="modal-santa" aria-hidden="true">
+        <svg viewBox="0 0 80 104" class="tet-svg-sticker" aria-hidden="true"><rect x="8" y="10" width="64" height="86" rx="10" fill="#DC2626"/><path d="M8 22c20 20 44 20 64 0" fill="none" stroke="#FBBF24" stroke-width="3"/><circle cx="40" cy="40" r="13" fill="#FBBF24"/><circle cx="40" cy="40" r="9" fill="#FDE047"/><rect x="36" y="36" width="8" height="8" rx="1" fill="#DC2626"/><rect x="14" y="66" width="52" height="22" rx="6" fill="#B91C1C" opacity="0.55"/><text x="40" y="81" text-anchor="middle" fill="#FDE047" font-size="13" font-weight="800" font-family="Inter,sans-serif">LÌ XÌ</text></svg>
       </div>
     </div>
   </div>
@@ -4592,13 +4950,13 @@
       <div class="ga-chips">
         <button type="button" data-q="Cài rồi chưa lên Gold">Cài rồi chưa lên Gold</button>
         <button type="button" data-q="Bảng giá">Bảng giá</button>
+        <button type="button" data-q="Bù lúa Gold lên VIP">Bù lúa Gold → VIP</button>
         <button type="button" data-q="Cách cài DNS">Cách cài DNS</button>
-        <button type="button" data-q="Gia hạn gói">Gia hạn gói</button>
         <button type="button" data-q="Nhắn Zalo">Nhắn Zalo</button>
       </div>
 
       <form class="ga-input" id="gaForm">
-        <input id="gaInput" placeholder="Hỏi về giá, cách cài, gia hạn…" maxlength="300" autocomplete="off" />
+        <input id="gaInput" placeholder="Hỏi về giá, bù lúa, cách cài…" maxlength="300" autocomplete="off" />
         <button type="submit" aria-label="Gửi">↑</button>
       </form>
     </div>
@@ -4847,47 +5205,53 @@
       a.addEventListener('click', () => mobileDrawer.classList.remove('is-open'));
     });
 
-    /* ============== 3. CHRISTMAS LED GARLAND ============== */
+    /* ============== 3. TẾT 2027 LANTERN GARLAND ============== */
     (function buildGarland() {
       const mount = document.getElementById('garlandMount');
-      const colors = ['#ffc328', '#f10d24', '#00bdd3', '#a7cb00'];
       const points = [
-        [24, 25, -9], [88, 32, 12], [152, 24, -9], [216, 16, 12],
-        [280, 35, -9], [344, 43, 12], [408, 27, -9], [472, 46, 12]
+        [32, 24, -4], [96, 36, 5], [160, 22, -4], [224, 34, 4],
+        [288, 24, -5], [352, 38, 4], [416, 23, -4], [480, 35, 5]
       ];
       let groups = '';
       for (let i = 0; i < 6; i++) {
         const offset = i * 512;
-        let bulbs = '';
+        let lanterns = '';
         points.forEach((pt, idx) => {
-          const delay = -(idx * 0.31 + i * 0.55).toFixed(2);
-          const color = colors[idx % colors.length];
-          bulbs += `
-            <g transform="translate(${pt[0]} ${pt[1]}) rotate(${pt[2]})">
-              <rect x="-4" y="-4" width="8" height="9" rx="3" fill="#272418"></rect>
-              <path class="led-bulb" style="--blink-delay:${delay}s;color:${color}" d="M-7 6Q-10 17 0 29Q10 17 7 6Q0 0-7 6" fill="${color}"></path>
+          const delay = -(idx * 0.4 + i * 0.6).toFixed(2);
+          const isRed = idx % 2 === 0;
+          const bodyColor = isRed ? '#DC2626' : '#F59E0B';
+          const trimColor = isRed ? '#FBBF24' : '#B91C1C';
+          lanterns += `
+            <g transform="translate(${pt[0]} ${pt[1]}) rotate(${pt[2]})" class="tet-lantern" style="--blink-delay:${delay}s">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#92400E" stroke-width="1.6"/>
+              <rect x="-6" y="7" width="12" height="3.2" rx="1.5" fill="${trimColor}"/>
+              <ellipse cx="0" cy="21" rx="11.5" ry="12.5" fill="${bodyColor}"/>
+              <ellipse cx="0" cy="21" rx="6.5" ry="12" fill="none" stroke="${trimColor}" stroke-width="1.2" opacity="0.72"/>
+              <rect x="-5.5" y="32.5" width="11" height="3" rx="1.5" fill="${trimColor}"/>
+              <line x1="0" y1="35.5" x2="0" y2="46" stroke="${trimColor}" stroke-width="2" stroke-linecap="round"/>
             </g>`;
         });
         groups += `
           <g transform="translate(${offset} 0)">
-            <path d="M0 34 C 12 34, 12 25, 24 25 C 56 25, 56 32, 88 32 C 120 32, 120 24, 152 24 C 184 24, 184 16, 216 16 C 248 16, 248 35, 280 35 C 312 35, 312 43, 344 43 C 376 43, 376 27, 408 27 C 440 27, 440 46, 472 46 C 492 46, 492 34, 512 34" stroke="#292819" stroke-width="1.6" fill="none"></path>
-            ${bulbs}
+            <path d="M0 32 C 16 32, 16 24, 32 24 C 64 24, 64 36, 96 36 C 128 36, 128 22, 160 22 C 192 22, 192 34, 224 34 C 256 34, 256 24, 288 24 C 320 24, 320 38, 352 38 C 384 38, 384 23, 416 23 C 448 23, 448 35, 480 35 C 496 35, 496 32, 512 32" stroke="#B91C1C" stroke-width="2" fill="none"></path>
+            ${lanterns}
           </g>`;
       }
       mount.innerHTML = `<svg viewBox="0 0 3072 92" class="block">${groups}</svg>`;
     })();
 
-    /* ============== 4. FALLING SNOW PARTICLES ============== */
+    /* ============== 4. FALLING HOA MAI & HOA ĐÀO PETALS ============== */
     (function buildSnow() {
       const mount = document.getElementById('snowMount');
       let html = '';
-      for (let i = 0; i < 42; i++) {
+      for (let i = 0; i < 36; i++) {
         const left = ((i * 37) % 98) + 1;
-        const size = 4 + (i % 4);
-        const dur = 16 + (i % 10) * 1.4;
-        const delay = -(i * 1.1).toFixed(1);
-        const drift = i % 2 === 0 ? -24 : 28;
-        html += `<i class="snow-flake" style="--left:${left}%;--size:${size}px;--duration:${dur}s;--delay:${delay}s;--drift:${drift}px"></i>`;
+        const size = 9 + (i % 6) * 2;
+        const dur = 14 + (i % 9) * 1.6;
+        const delay = -(i * 1.05).toFixed(1);
+        const drift = i % 2 === 0 ? -36 : 42;
+        const kind = i % 3 === 0 ? 'petal-dao' : (i % 3 === 1 ? 'petal-mai' : 'petal-gold');
+        html += `<i class="snow-flake ${kind}" style="--left:${left}%;--size:${size}px;--duration:${dur}s;--delay:${delay}s;--drift:${drift}px"></i>`;
       }
       mount.innerHTML = html;
     })();
@@ -4971,7 +5335,7 @@
       }, 2600);
     })();
 
-    /* ============== 6. PRICING CARDS ============== */
+    /* ============== 6. PRICING CARDS (5 GÓI) ============== */
     const includedApps = [
       { name: 'Spotify', tier: 'Premium', icon: 'https://www.google.com/s2/favicons?domain=open.spotify.com&sz=64' },
       { name: 'YouTube', tier: 'No Ads & PiP', icon: 'https://www.google.com/s2/favicons?domain=youtube.com&sz=64' },
@@ -4986,34 +5350,80 @@
 
     const plans = [
       {
-        id: 'anhtu_vv',
-        badge: 'Tiết kiệm · Vĩnh viễn',
-        name: 'Locket Gold Vĩnh Viễn',
-        subtitle: 'DNS LKG ANH TU',
-        duration: 'Vĩnh viễn',
-        priceText: '30.000đ',
-        priceHtml: '30.000<span class="cur">đ</span>',
+        id: 'gold_1y',
+        cardClass: 'gold-soft',
+        badge: 'Locket Gold · 1 Năm',
+        name: 'Locket Gold 1 Năm',
+        subtitle: 'Không có lượt AI',
+        duration: '1 năm',
+        priceText: '15.000đ',
+        priceHtml: '<span class="price-old">25.000đ</span><span class="price-sale-tag">Tết -40%</span><br>15.000<span class="cur">đ</span>',
         logo: 'https://uplocket.io.vn/assets/logos/gold_on_black.webp',
         hot: false,
         btnClass: 'btn-secondary',
         features: [
-          'DNS LKG ANH TU — Bản quyền vĩnh viễn',
-          'Không hỗ trợ bảo hành — Hỗ trợ cấp lại DNS',
-          'Filter VIP 50Lượt/Ngày',
+          'Locket Gold 1 năm — Còn lại đầy đủ Full tính năng',
+          'Không bao gồm lượt Filter AI',
+          'Bù lên VIP bất cứ lúc nào chỉ +30.000đ',
+          'Quay video 30s dài nhất, không quảng cáo',
+          'Đăng ảnh/video thư viện, xem ai xem, bạn bè vô hạn',
+          'Caption dài hơn, tùy chỉnh giao diện'
+        ],
+        extras: ['Tặng kèm 9 app Premium trên iPhone', 'Có thể nâng cấp lên VIP 1 năm (+30k) hoặc Vĩnh viễn (+40k)']
+      },
+      {
+        id: 'gold_vv',
+        cardClass: '',
+        badge: 'Locket Gold · Vĩnh Viễn',
+        name: 'Locket Gold Vĩnh Viễn',
+        subtitle: 'Không có lượt AI',
+        duration: 'Vĩnh viễn',
+        priceText: '30.000đ',
+        priceHtml: '<span class="price-old">50.000đ</span><span class="price-sale-tag">Tết -40%</span><br>30.000<span class="cur">đ</span>',
+        logo: 'https://uplocket.io.vn/assets/logos/gold_on_black.webp',
+        hot: false,
+        btnClass: 'btn-secondary',
+        features: [
+          'Locket Gold vĩnh viễn — Còn lại đầy đủ Full tính năng',
+          'Không bao gồm lượt Filter AI',
+          'Bù lên VIP bất cứ lúc nào chỉ +30.000đ',
+          'Quay video 30s dài nhất, không quảng cáo',
+          'Đăng ảnh/video thư viện, xem ai xem, bạn bè vô hạn',
+          'Caption dài hơn, tùy chỉnh giao diện'
+        ],
+        extras: ['Tặng kèm 9 app Premium trên iPhone', 'Hỗ trợ cấp lại DNS khi đổi máy']
+      },
+      {
+        id: 'anhtu_vv',
+        cardClass: '',
+        badge: 'Bảo hành 10 năm · ANH TU',
+        name: 'Locket Gold Vĩnh Viễn',
+        subtitle: 'DNS LKG ANH TU',
+        duration: 'Bảo hành 10 năm',
+        priceText: '40.000đ',
+        priceHtml: '<span class="price-old">45.000đ</span><span class="price-sale-tag">Sale Tết</span><br>40.000<span class="cur">đ</span>',
+        logo: 'https://uplocket.io.vn/assets/logos/gold_on_black.webp',
+        hot: false,
+        btnClass: 'btn-secondary',
+        features: [
+          'DNS LKG ANH TU — Bảo hành 10 năm',
+          'Hỗ trợ cấp lại DNS qua web & bot Zalo',
+          'Filter VIP 50 lượt / ngày',
           'Quay video 60s dài nhất',
           'Đăng ảnh/video thư viện, xem ai xem, bạn bè vô hạn',
           'Caption dài hơn, không quảng cáo, tùy chỉnh giao diện'
         ],
-        extras: ['Tặng kèm 9 app Premium trên iPhone', 'Hỗ trợ cấp lại DNS qua web & bot Zalo']
+        extras: ['Tặng kèm 9 app Premium trên iPhone', 'Bảo hành & hỗ trợ kỹ thuật 10 năm']
       },
       {
         id: 'pro_1y',
+        cardClass: 'hot',
         badge: 'DNS Bản Quyền · 1 Năm',
         name: 'Locket Gold 1 Năm',
         subtitle: 'DNS Xịn Bản Quyền',
         duration: '1 năm',
-        priceText: '45.000đ',
-        priceHtml: '45.000<span class="cur">đ</span>',
+        priceText: '40.000đ',
+        priceHtml: '<span class="price-old">45.000đ</span><span class="price-sale-tag">Sale Tết</span><br>40.000<span class="cur">đ</span>',
         logo: 'https://uplocket.io.vn/assets/logos/gold_on_black.webp',
         hot: true,
         btnClass: 'btn-primary',
@@ -5029,12 +5439,13 @@
       },
       {
         id: 'pro_vv',
+        cardClass: '',
         badge: 'VIP Trọn Đời · Bản Quyền',
         name: 'Locket Gold Vĩnh Viễn',
         subtitle: 'DNS Xịn Bản Quyền',
         duration: 'Vĩnh viễn',
-        priceText: '100.000đ',
-        priceHtml: '100.000<span class="cur">đ</span>',
+        priceText: '70.000đ',
+        priceHtml: '<span class="price-old">100.000đ</span><span class="price-sale-tag">Tết -30%</span><br>70.000<span class="cur">đ</span>',
         logo: 'https://uplocket.io.vn/assets/logos/gold_on_black.webp',
         hot: false,
         btnClass: 'btn-primary',
@@ -5050,6 +5461,25 @@
       }
     ];
 
+    const upgradePlans = [
+      {
+        id: 'upgrade_gold1y_vip1y',
+        name: 'Bù Lúa: Gold 1 năm → VIP 1 năm',
+        duration: 'Nâng cấp 1 năm',
+        price: 30000,
+        priceText: '30.000đ',
+        notePrefix: 'BULUA1Y'
+      },
+      {
+        id: 'upgrade_gold1y_vv',
+        name: 'Bù Lúa: Gold 1 năm → Vĩnh Viễn',
+        duration: 'Nâng cấp trọn đời',
+        price: 40000,
+        priceText: '40.000đ',
+        notePrefix: 'BULUAVV'
+      }
+    ];
+
     (function buildPlans() {
       const iconsHtml = includedApps.map(a =>
         `<span class="papp-ico" style="background-image:url('${a.icon}')"></span>`
@@ -5059,7 +5489,7 @@
       ).join('');
 
       document.getElementById('plansGrid').innerHTML = plans.map((p, idx) => `
-        <div class="plan ${p.hot ? 'hot' : ''}" data-plan-idx="${idx}">
+        <div class="plan ${p.cardClass || ''}" data-plan-idx="${idx}">
           ${p.hot ? '<span class="shine" aria-hidden="true"></span>' : ''}
           <span class="badge">${p.badge}</span>
           <div class="ptop">
@@ -5082,7 +5512,7 @@
             ${p.features.map(f => `<li>${f}</li>`).join('')}
             ${p.extras.map(e => `<li class="extra-item">${e}</li>`).join('')}
           </ul>
-          <button type="button" class="pmore" onclick="toggleMore(this)">Xem thêm 2 quyền lợi</button>
+          <button type="button" class="pmore" onclick="toggleMore(this)">Xem thêm ${p.extras.length} quyền lợi</button>
           <button type="button" class="btn-block ${p.btnClass}" onclick="openModal(${idx})">Nâng cấp ngay</button>
         </div>
       `).join('');
@@ -5091,17 +5521,26 @@
     function toggleMore(btn) {
       const card = btn.closest('.plan');
       const expanded = card.classList.toggle('show-more');
-      btn.textContent = expanded ? 'Thu gọn quyền lợi' : 'Xem thêm 2 quyền lợi';
+      const count = card.querySelectorAll('li.extra-item').length;
+      btn.textContent = expanded ? 'Thu gọn quyền lợi' : ('Xem thêm ' + count + ' quyền lợi');
     }
 
-    /* ============== 7. MODAL POPUP ============== */
+    /* ============== 7. MODAL POPUP (MUA HÀNG + BÙ LÚA) ============== */
     const modal = document.getElementById('locketModal');
     const modalClose = document.getElementById('modalClose');
     const locketInput = document.getElementById('locketInput');
     const modalSubmitBtn = document.getElementById('modalSubmitBtn');
     const modalFeedback = document.getElementById('modalFeedback');
 
+    const upgradeModal = document.getElementById('upgradeModal');
+    const upgradeClose = document.getElementById('upgradeClose');
+    const upgradeInput = document.getElementById('upgradeInput');
+    const upgradeSubmitBtn = document.getElementById('upgradeSubmitBtn');
+    const upgradeFeedback = document.getElementById('upgradeFeedback');
+
     window.selectedPlanId = plans[0].id;
+    window.selectedUpgradeIdx = 0;
+
     function openModal(idx) {
       const p = plans[idx] || plans[0];
       window.selectedPlanId = p.id;
@@ -5120,6 +5559,34 @@
     function closeModal() {
       stopWebOrderPolling();
       modal.classList.remove('is-open');
+    }
+
+    function selectUpgradeOption(idx) {
+      const u = upgradePlans[idx] || upgradePlans[0];
+      window.selectedUpgradeIdx = idx;
+      document.querySelectorAll('#upgradeOptions .upgrade-opt').forEach((el, i) => {
+        el.classList.toggle('is-active', i === idx);
+      });
+      document.getElementById('upgradePlanName').textContent = u.name;
+      document.getElementById('upgradePlanDuration').textContent = u.duration;
+      document.getElementById('upgradePlanPrice').textContent = u.priceText;
+    }
+
+    function openUpgradeModal(idx) {
+      stopWebOrderPolling();
+      selectUpgradeOption(typeof idx === 'number' ? idx : 0);
+      upgradeFeedback.textContent = '';
+      upgradeFeedback.className = 'modal-feedback';
+      const linked = typeof getLinkedLocketUsername === 'function' ? getLinkedLocketUsername() : '';
+      upgradeInput.value = linked ? ('https://locket.cam/' + linked) : '';
+      upgradeSubmitBtn.classList.toggle('is-ready', upgradeInput.value.trim().length > 2);
+      upgradeModal.classList.add('is-open');
+      setTimeout(() => upgradeInput.focus(), 120);
+    }
+
+    function closeUpgradeModal() {
+      stopWebOrderPolling();
+      upgradeModal.classList.remove('is-open');
     }
 
     window.openOrderDetailFromProfile = function (order) {
@@ -5141,7 +5608,6 @@
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
 
-      // Case 1: Đơn đã có file DNS -> tải trực tiếp (không cần Key)
       if (order.status === 'approved' && (order.portalUrl || order.key)) {
         const hasKey = Boolean(order.key);
         const safeKey = esc(order.key);
@@ -5173,7 +5639,6 @@
         return;
       }
 
-      // Case 1.5: Đã duyệt đơn, đang chờ Admin tải file (~30 phút)
       if (order.status === 'waiting_file') {
         modalFeedback.className = 'modal-feedback ok';
         modalFeedback.innerHTML =
@@ -5184,11 +5649,10 @@
               '⏳ Admin đang tạo hồ sơ DNS cho bạn (dự kiến khoảng <b>30 phút</b>). Bạn có thể thoát ra ngoài — khi có file, nút tải sẽ tự lưu tại đây &amp; trong mục <b>Đơn hàng của tôi</b>!' +
             '</div>' +
           '</div>';
-        startWebOrderPolling(order.orderCode, apiBase);
+        startWebOrderPolling(order.orderCode, apiBase, modalFeedback);
         return;
       }
 
-      // Case 2: Yêu cầu cấp lại Key đang chờ Admin duyệt
       if (order.status === 'pending_reissue' || order.type === 'reissue') {
         modalFeedback.className = 'modal-feedback ok';
         modalFeedback.innerHTML =
@@ -5199,12 +5663,11 @@
               '⏳ Đang chờ Admin duyệt cấp lại Key. Nếu bạn thoát ra ngoài, khi Admin duyệt Key mới sẽ tự lưu về mục <b>Đơn hàng của tôi</b>!' +
             '</div>' +
           '</div>';
-        startWebOrderPolling(order.orderCode, apiBase);
+        startWebOrderPolling(order.orderCode, apiBase, modalFeedback);
         return;
       }
 
-      // Case 3: Đơn chờ thanh toán hoặc đã gửi bill chờ duyệt -> hiện mã QR + gửi bill + theo dõi tự động
-      const amountNum = Number(order.amount || 30000);
+      const amountNum = Number(order.amount || 15000);
       const amountStr = amountNum.toLocaleString('vi-VN') + 'đ';
       const bankId = order.bankId || 'TCB';
       const accountNo = order.accountNo || '999983862009';
@@ -5254,13 +5717,137 @@
         });
       }
 
+      bindBillUpload({
+        orderCode: order.orderCode,
+        apiBase,
+        fileInputId: 'detailBillFile',
+        previewId: 'detailBillPreview',
+        sendBtnId: 'sendDetailBillBtn',
+        statusId: 'detailBillStatus',
+        feedbackEl: modalFeedback,
+        sentText: '✅ Đã gửi ảnh bill cho Admin! Đang chờ duyệt — nếu bạn thoát ra ngoài, Key sẽ tự lưu về Đơn hàng của tôi.'
+      });
+
+      if (isBillSent) {
+        startWebOrderPolling(order.orderCode, apiBase, modalFeedback);
+      }
+    };
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeModal();
+    });
+    upgradeClose.addEventListener('click', closeUpgradeModal);
+    upgradeModal.addEventListener('click', e => {
+      if (e.target === upgradeModal) closeUpgradeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeUpgradeModal();
+      }
+    });
+
+    locketInput.addEventListener('input', () => {
+      modalSubmitBtn.classList.toggle('is-ready', locketInput.value.trim().length > 6);
+    });
+    upgradeInput.addEventListener('input', () => {
+      upgradeSubmitBtn.classList.toggle('is-ready', upgradeInput.value.trim().length > 2);
+    });
+
+    window.ORDER_API_URL = window.ORDER_API_URL || 'https://bot-locket-gold-1.onrender.com';
+    let webOrderPollTimer = null;
+
+    function stopWebOrderPolling() {
+      if (webOrderPollTimer) {
+        clearInterval(webOrderPollTimer);
+        webOrderPollTimer = null;
+      }
+    }
+
+    function extractLocketUsername(raw) {
+      if (!raw) return '';
+      let s = raw.trim();
+      const m = s.match(/(?:https?:\/\/)?(?:www\.)?locket\.cam\/([A-Za-z0-9._-]+)/i);
+      if (m && m[1]) return m[1].toLowerCase();
+      s = s.replace(/^@+/, '').split(/[?#/\s]/)[0].toLowerCase();
+      return /^[a-z0-9._-]{2,40}$/.test(s) ? s : '';
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        return Promise.resolve(true);
+      } catch (e) {
+        return Promise.resolve(false);
+      }
+    }
+
+    function startWebOrderPolling(orderCode, apiBase, targetFeedbackEl) {
+      const fbEl = targetFeedbackEl || modalFeedback;
+      stopWebOrderPolling();
+      webOrderPollTimer = setInterval(async () => {
+        try {
+          const res = await fetch(apiBase + '/api/web/order-status?orderCode=' + encodeURIComponent(orderCode));
+          const data = await res.json();
+          if (data && data.ok && data.status === 'waiting_file') {
+            fbEl.className = 'modal-feedback ok';
+            fbEl.innerHTML =
+              '<div class="order-result-box">' +
+                '<div><strong>✅ Đã duyệt đơn ' + data.orderCode + '!</strong></div>' +
+                '<div style="margin-top:4px">Tài khoản: <strong>@' + data.username + '</strong></div>' +
+                '<div style="margin-top:8px;font-size:12.5px;color:#1e40af;background:#dbeafe;padding:9px 11px;border-radius:10px;line-height:1.5">' +
+                  '⏳ Admin đang tạo file DNS riêng cho bạn (dự kiến khoảng <b>30 phút</b>). Bạn cứ thoát ra thoải mái — khi có file, nút tải sẽ tự lưu trong mục <b>Đơn hàng của tôi</b>!' +
+                '</div>' +
+              '</div>';
+          } else if (data && data.ok && data.status === 'approved' && (data.portalUrl || data.key)) {
+            stopWebOrderPolling();
+            const hasKey = Boolean(data.key);
+            fbEl.className = 'modal-feedback ok';
+            fbEl.innerHTML =
+              '<div class="web-key-box">' +
+                '<div><strong>🎉 Hồ sơ DNS đơn ' + data.orderCode + ' đã sẵn sàng!</strong></div>' +
+                '<div style="margin-top:4px">Tài khoản: <strong>@' + data.username + '</strong></div>' +
+                (hasKey ? '<div class="web-key-code">' + data.key + '</div>' : '') +
+                '<div class="order-actions">' +
+                  (hasKey ? '<button type="button" class="order-btn-copy" id="copyIssuedKeyBtn">Copy Key</button>' : '') +
+                  (data.portalUrl ? '<a class="order-btn-zalo" href="' + data.portalUrl + '" target="_blank" rel="noopener">Tải hồ sơ DNS (Safari)</a>' : '') +
+                '</div>' +
+                '<div style="margin-top:8px;font-size:12px;line-height:1.5;white-space:pre-line">' + (data.installGuide || '') + '</div>' +
+                (data.fullNote ? '<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #6ee7b7;font-size:12px;line-height:1.5;white-space:pre-line">' + data.fullNote + '</div>' : '') +
+              '</div>';
+            const copyKeyBtn = document.getElementById('copyIssuedKeyBtn');
+            if (copyKeyBtn) {
+              copyKeyBtn.addEventListener('click', () => {
+                copyTextSafe(data.key).then(ok => {
+                  copyKeyBtn.textContent = ok ? 'Đã copy Key ✓' : 'Copy thủ công';
+                });
+              });
+            }
+          }
+        } catch (e) {}
+      }, 5000);
+    }
+
+    function bindBillUpload(opts) {
       let selectedBase64 = '';
       let selectedMime = 'image/jpeg';
       let selectedName = 'bill.jpg';
-      const billInput = document.getElementById('detailBillFile');
-      const billPreview = document.getElementById('detailBillPreview');
-      const sendBillBtn = document.getElementById('sendDetailBillBtn');
-      const billStatus = document.getElementById('detailBillStatus');
+      const billInput = document.getElementById(opts.fileInputId);
+      const billPreview = document.getElementById(opts.previewId);
+      const sendBillBtn = document.getElementById(opts.sendBtnId);
+      const billStatus = document.getElementById(opts.statusId);
+      if (!billInput || !sendBillBtn) return;
 
       billInput.addEventListener('change', () => {
         const file = billInput.files && billInput.files[0];
@@ -5312,11 +5899,11 @@
         billStatus.textContent = '';
 
         try {
-          const upRes = await fetch(apiBase + '/api/web/upload-bill', {
+          const upRes = await fetch(opts.apiBase + '/api/web/upload-bill', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              orderCode: order.orderCode,
+              orderCode: opts.orderCode,
               imageBase64: selectedBase64,
               mimeType: selectedMime,
               fileName: selectedName
@@ -5325,123 +5912,23 @@
           const upData = await upRes.json();
           if (!upRes.ok || !upData.ok) throw new Error(upData.error || 'Gửi bill thất bại');
           billStatus.style.color = '#047857';
-          billStatus.textContent = '✅ Đã gửi ảnh bill cho Admin! Đang chờ duyệt — nếu bạn thoát ra ngoài, Key sẽ tự lưu về Đơn hàng của tôi.';
+          billStatus.textContent = opts.sentText || '✅ Đã gửi ảnh bill cho Admin! Đang chờ duyệt để nhận Key ngay tại đây...';
           sendBillBtn.textContent = 'Đã gửi bill ✓';
-          startWebOrderPolling(order.orderCode, apiBase);
+          startWebOrderPolling(opts.orderCode, opts.apiBase, opts.feedbackEl);
         } catch (upErr) {
           sendBillBtn.disabled = false;
           sendBillBtn.textContent = 'Gửi lại ảnh bill';
           billStatus.style.color = '#b91c1c';
-          billStatus.textContent = '❌ ' + (upErr.message || 'Gửi bill thất bại');
+          billStatus.textContent = '❌ ' + (upErr.message || 'Không gửi được ảnh bill.');
         }
       });
-
-      // Tự động kiểm tra trạng thái nếu khách đã gửi bill hoặc đang chờ duyệt
-      if (isBillSent) {
-        startWebOrderPolling(order.orderCode, apiBase);
-      }
-    };
-
-    modalClose.addEventListener('click', closeModal);
-    modal.addEventListener('click', e => {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeModal();
-    });
-
-    locketInput.addEventListener('input', () => {
-      modalSubmitBtn.classList.toggle('is-ready', locketInput.value.trim().length > 6);
-    });
-
-    // Địa chỉ server bot Render (gọi thẳng API /api/web/*)
-    window.ORDER_API_URL = window.ORDER_API_URL || 'https://bot-locket-gold-1.onrender.com';
-    let webOrderPollTimer = null;
-
-    function stopWebOrderPolling() {
-      if (webOrderPollTimer) {
-        clearInterval(webOrderPollTimer);
-        webOrderPollTimer = null;
-      }
     }
 
-    function extractLocketUsername(raw) {
-      if (!raw) return '';
-      let s = raw.trim();
-      const m = s.match(/(?:https?:\/\/)?(?:www\.)?locket\.cam\/([A-Za-z0-9._-]+)/i);
-      if (m && m[1]) return m[1].toLowerCase();
-      s = s.replace(/^@+/, '').split(/[?#/\s]/)[0].toLowerCase();
-      return /^[a-z0-9._-]{2,40}$/.test(s) ? s : '';
-    }
-
-    function copyTextSafe(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
-      }
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        return Promise.resolve(true);
-      } catch (e) {
-        return Promise.resolve(false);
-      }
-    }
-
-    function startWebOrderPolling(orderCode, apiBase) {
-      stopWebOrderPolling();
-      webOrderPollTimer = setInterval(async () => {
-        try {
-          const res = await fetch(apiBase + '/api/web/order-status?orderCode=' + encodeURIComponent(orderCode));
-          const data = await res.json();
-          if (data && data.ok && data.status === 'waiting_file') {
-            modalFeedback.className = 'modal-feedback ok';
-            modalFeedback.innerHTML =
-              '<div class="order-result-box">' +
-                '<div><strong>✅ Đã duyệt đơn ' + data.orderCode + '!</strong></div>' +
-                '<div style="margin-top:4px">Tài khoản: <strong>@' + data.username + '</strong></div>' +
-                '<div style="margin-top:8px;font-size:12.5px;color:#1e40af;background:#dbeafe;padding:9px 11px;border-radius:10px;line-height:1.5">' +
-                  '⏳ Admin đang tạo file DNS riêng cho bạn (dự kiến khoảng <b>30 phút</b>). Bạn cứ thoát ra thoải mái — khi có file, nút tải sẽ tự lưu trong mục <b>Đơn hàng của tôi</b>!' +
-                '</div>' +
-              '</div>';
-          } else if (data && data.ok && data.status === 'approved' && (data.portalUrl || data.key)) {
-            stopWebOrderPolling();
-            const hasKey = Boolean(data.key);
-            modalFeedback.className = 'modal-feedback ok';
-            modalFeedback.innerHTML =
-              '<div class="web-key-box">' +
-                '<div><strong>🎉 Hồ sơ DNS đơn ' + data.orderCode + ' đã sẵn sàng!</strong></div>' +
-                '<div style="margin-top:4px">Tài khoản: <strong>@' + data.username + '</strong></div>' +
-                (hasKey ? '<div class="web-key-code">' + data.key + '</div>' : '') +
-                '<div class="order-actions">' +
-                  (hasKey ? '<button type="button" class="order-btn-copy" id="copyIssuedKeyBtn">Copy Key</button>' : '') +
-                  (data.portalUrl ? '<a class="order-btn-zalo" href="' + data.portalUrl + '" target="_blank" rel="noopener">Tải hồ sơ DNS (Safari)</a>' : '') +
-                '</div>' +
-                '<div style="margin-top:8px;font-size:12px;line-height:1.5;white-space:pre-line">' + (data.installGuide || '') + '</div>' +
-                (data.fullNote ? '<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #6ee7b7;font-size:12px;line-height:1.5;white-space:pre-line">' + data.fullNote + '</div>' : '') +
-              '</div>';
-            const copyKeyBtn = document.getElementById('copyIssuedKeyBtn');
-            if (copyKeyBtn) {
-              copyKeyBtn.addEventListener('click', () => {
-                copyTextSafe(data.key).then(ok => {
-                  copyKeyBtn.textContent = ok ? 'Đã copy Key ✓' : 'Copy thủ công';
-                });
-              });
-            }
-          }
-        } catch (e) {}
-      }, 5000);
-    }
-
-    function renderOrderFallback(command, botUrl, copied, noteText) {
+    function renderOrderFallback(command, botUrl, copied, noteText, targetEl) {
+      const fbEl = targetEl || modalFeedback;
       const safeCmd = command.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      modalFeedback.className = 'modal-feedback ok';
-      modalFeedback.innerHTML =
+      fbEl.className = 'modal-feedback ok';
+      fbEl.innerHTML =
         '<div class="order-result-box">' +
           '<div>' + noteText + '</div>' +
           '<div class="order-cmd-row"><span>' + safeCmd + '</span></div>' +
@@ -5463,6 +5950,55 @@
       }
     }
 
+    function renderPaymentCard(opts) {
+      const amountStr = Number(opts.amount).toLocaleString('vi-VN') + 'đ';
+      const suffix = opts.prefix || 'web';
+      opts.feedbackEl.className = 'modal-feedback ok';
+      opts.feedbackEl.innerHTML =
+        '<div class="order-result-box">' +
+          '<div><strong>✅ Đã tạo đơn ' + opts.orderCode + '</strong> (chờ thanh toán)</div>' +
+          '<img class="web-qr-img" src="' + opts.qrUrl + '" alt="Mã QR thanh toán ' + opts.orderCode + '" />' +
+          '<div class="web-order-meta">' +
+            '<div><span>Gói</span><strong>' + opts.planLabel + '</strong></div>' +
+            '<div><span>Tài khoản</span><strong>@' + opts.username + '</strong></div>' +
+            '<div><span>Số tiền</span><strong>' + amountStr + '</strong></div>' +
+            '<div><span>Ngân hàng</span><strong>' + opts.bankId + ' · ' + opts.accountNo + '</strong></div>' +
+            '<div><span>Chủ TK</span><strong>' + opts.accountName + '</strong></div>' +
+            '<div><span>Nội dung CK</span><strong>' + opts.transferNote + '</strong></div>' +
+          '</div>' +
+          '<div class="order-actions">' +
+            '<button type="button" class="order-btn-copy" id="' + suffix + 'CopyNoteBtn">Copy nội dung CK</button>' +
+            '<a class="order-btn-zalo" href="' + opts.botUrl + '" target="_blank" rel="noopener">Mở Bot Zalo</a>' +
+          '</div>' +
+          '<div class="web-bill-upload">' +
+            '<strong>Gửi ảnh bill để Admin duyệt tay:</strong>' +
+            '<input type="file" id="' + suffix + 'BillFile" accept="image/*" />' +
+            '<img class="web-bill-preview" id="' + suffix + 'BillPreview" alt="Xem trước ảnh bill" />' +
+            '<button type="button" class="order-btn-send-bill" id="' + suffix + 'SendBillBtn">Gửi ảnh bill cho Admin</button>' +
+            '<div id="' + suffix + 'BillStatus" style="margin-top:6px;font-size:12px;color:rgba(26,18,0,0.75)"></div>' +
+          '</div>' +
+        '</div>';
+
+      const copyNoteBtn = document.getElementById(suffix + 'CopyNoteBtn');
+      if (copyNoteBtn) {
+        copyNoteBtn.addEventListener('click', () => {
+          copyTextSafe(opts.transferNote).then(ok => {
+            copyNoteBtn.textContent = ok ? 'Đã copy ✓' : 'Copy thủ công';
+          });
+        });
+      }
+
+      bindBillUpload({
+        orderCode: opts.orderCode,
+        apiBase: opts.apiBase,
+        fileInputId: suffix + 'BillFile',
+        previewId: suffix + 'BillPreview',
+        sendBtnId: suffix + 'SendBillBtn',
+        statusId: suffix + 'BillStatus',
+        feedbackEl: opts.feedbackEl
+      });
+    }
+
     document.getElementById('locketForm').addEventListener('submit', async e => {
       e.preventDefault();
       stopWebOrderPolling();
@@ -5476,6 +6012,7 @@
 
       const botUrl = 'https://zalo.me/4363882791365502214';
       const apiBase = window.ORDER_API_URL.replace(/\/$/, '');
+      const selectedPlan = plans.find(p => p.id === window.selectedPlanId) || plans[0];
 
       modalSubmitBtn.disabled = true;
       modalSubmitBtn.textContent = 'Đang tạo mã QR...';
@@ -5487,136 +6024,98 @@
         const res = await fetch(apiBase + '/api/web/create-order', {
           method: 'POST',
           headers: Object.assign({ 'Content-Type': 'application/json' }, idToken ? { 'Authorization': 'Bearer ' + idToken } : {}),
-          body: JSON.stringify({ locketLink: raw, username: username, planId: window.selectedPlanId || 'anhtu_vv', idToken: idToken || undefined })
+          body: JSON.stringify({ locketLink: raw, username: username, planId: window.selectedPlanId || 'gold_1y', idToken: idToken || undefined })
         });
         const data = await res.json();
         if (!res.ok || !data.ok) {
           throw new Error(data.error || 'Không tạo được đơn');
         }
 
-        const amountStr = Number(data.amount || 30000).toLocaleString('vi-VN') + 'đ';
-        modalFeedback.className = 'modal-feedback ok';
-        modalFeedback.innerHTML =
-          '<div class="order-result-box">' +
-            '<div><strong>✅ Đã tạo đơn ' + data.orderCode + '</strong> (chờ thanh toán)</div>' +
-            '<img class="web-qr-img" src="' + data.qrUrl + '" alt="Mã QR thanh toán ' + data.orderCode + '" />' +
-            '<div class="web-order-meta">' +
-              '<div><span>Tài khoản</span><strong>@' + data.username + '</strong></div>' +
-              '<div><span>Số tiền</span><strong>' + amountStr + '</strong></div>' +
-              '<div><span>Ngân hàng</span><strong>' + data.bankId + ' · ' + data.accountNo + '</strong></div>' +
-              '<div><span>Chủ TK</span><strong>' + data.accountName + '</strong></div>' +
-              '<div><span>Nội dung CK</span><strong>' + data.transferNote + '</strong></div>' +
-            '</div>' +
-            '<div class="order-actions">' +
-              '<button type="button" class="order-btn-copy" id="copyNoteBtn">Copy nội dung CK</button>' +
-              '<a class="order-btn-zalo" href="' + botUrl + '" target="_blank" rel="noopener">Mở Bot Zalo</a>' +
-            '</div>' +
-            '<div class="web-bill-upload">' +
-              '<strong>Gửi ảnh bill để Admin duyệt tay:</strong>' +
-              '<input type="file" id="webBillFile" accept="image/*" />' +
-              '<img class="web-bill-preview" id="webBillPreview" alt="Xem trước ảnh bill" />' +
-              '<button type="button" class="order-btn-send-bill" id="sendWebBillBtn">Gửi ảnh bill cho Admin</button>' +
-              '<div id="webBillStatus" style="margin-top:6px;font-size:12px;color:rgba(26,18,0,0.75)"></div>' +
-            '</div>' +
-          '</div>';
-
-        const copyNoteBtn = document.getElementById('copyNoteBtn');
-        if (copyNoteBtn) {
-          copyNoteBtn.addEventListener('click', () => {
-            copyTextSafe(data.transferNote).then(ok => {
-              copyNoteBtn.textContent = ok ? 'Đã copy ✓' : 'Copy thủ công';
-            });
-          });
-        }
-
-        let selectedBase64 = '';
-        let selectedMime = 'image/jpeg';
-        let selectedName = 'bill.jpg';
-        const billInput = document.getElementById('webBillFile');
-        const billPreview = document.getElementById('webBillPreview');
-        const sendBillBtn = document.getElementById('sendWebBillBtn');
-        const billStatus = document.getElementById('webBillStatus');
-
-        billInput.addEventListener('change', () => {
-          const file = billInput.files && billInput.files[0];
-          if (!file) return;
-          selectedMime = 'image/jpeg';
-          selectedName = 'bill.jpg';
-          const reader = new FileReader();
-          reader.onload = ev => {
-            const rawUrl = String(ev.target.result || '');
-            const img = new Image();
-            img.onload = () => {
-              const maxW = 1280;
-              let w = img.width, h = img.height;
-              if (w > maxW) {
-                h = Math.round(h * (maxW / w));
-                w = maxW;
-              }
-              const canvas = document.createElement('canvas');
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext('2d');
-              ctx.fillStyle = '#ffffff';
-              ctx.fillRect(0, 0, w, h);
-              ctx.drawImage(img, 0, 0, w, h);
-              selectedBase64 = canvas.toDataURL('image/jpeg', 0.8);
-              billPreview.src = selectedBase64;
-              billPreview.style.display = 'block';
-            };
-            img.onerror = () => {
-              selectedBase64 = rawUrl;
-              selectedMime = file.type || 'image/jpeg';
-              billPreview.src = selectedBase64;
-              billPreview.style.display = 'block';
-            };
-            img.src = rawUrl;
-          };
-          reader.readAsDataURL(file);
-        });
-
-        sendBillBtn.addEventListener('click', async () => {
-          if (!selectedBase64) {
-            billStatus.style.color = '#b91c1c';
-            billStatus.textContent = 'Vui lòng chọn ảnh chụp bill chuyển khoản trước.';
-            return;
-          }
-          sendBillBtn.disabled = true;
-          sendBillBtn.textContent = 'Đang gửi ảnh bill...';
-          billStatus.style.color = '#1A1200';
-          billStatus.textContent = '';
-
-          try {
-            const upRes = await fetch(apiBase + '/api/web/upload-bill', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                orderCode: data.orderCode,
-                imageBase64: selectedBase64,
-                mimeType: selectedMime,
-                fileName: selectedName
-              })
-            });
-            const upData = await upRes.json();
-            if (!upRes.ok || !upData.ok) throw new Error(upData.error || 'Gửi bill thất bại');
-            billStatus.style.color = '#047857';
-            billStatus.textContent = '✅ Đã gửi ảnh bill cho Admin! Đang chờ duyệt để nhận Key ngay tại đây...';
-            sendBillBtn.textContent = 'Đã gửi bill ✓';
-            startWebOrderPolling(data.orderCode, apiBase);
-          } catch (upErr) {
-            sendBillBtn.disabled = false;
-            sendBillBtn.textContent = 'Gửi lại ảnh bill';
-            billStatus.style.color = '#b91c1c';
-            billStatus.textContent = '❌ ' + (upErr.message || 'Không gửi được ảnh bill.');
-          }
+        renderPaymentCard({
+          prefix: 'web',
+          orderCode: data.orderCode,
+          planLabel: selectedPlan.name + (selectedPlan.subtitle ? ' (' + selectedPlan.subtitle + ')' : ''),
+          username: data.username,
+          amount: data.amount || 15000,
+          bankId: data.bankId,
+          accountNo: data.accountNo,
+          accountName: data.accountName,
+          transferNote: data.transferNote,
+          qrUrl: data.qrUrl,
+          botUrl,
+          apiBase,
+          feedbackEl: modalFeedback
         });
       } catch (err) {
         const cmd = 'mua ' + username;
         const copied = await copyTextSafe(cmd);
-        renderOrderFallback(cmd, botUrl, copied, 'Tạm chưa kết nối được server — tạo lệnh mua nhanh qua Bot Zalo');
+        renderOrderFallback(cmd, botUrl, copied, 'Tạm chưa kết nối được server — tạo lệnh mua nhanh qua Bot Zalo', modalFeedback);
       } finally {
         modalSubmitBtn.disabled = false;
         modalSubmitBtn.textContent = 'Tạo đơn & Lấy mã QR';
+      }
+    });
+
+    document.getElementById('upgradeForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      stopWebOrderPolling();
+      const raw = upgradeInput.value.trim();
+      const username = extractLocketUsername(raw);
+      if (!username) {
+        upgradeFeedback.className = 'modal-feedback err';
+        upgradeFeedback.textContent = 'Vui lòng dán link dạng https://locket.cam/ten_cua_ban hoặc nhập @username.';
+        return;
+      }
+
+      const upg = upgradePlans[window.selectedUpgradeIdx] || upgradePlans[0];
+      const botUrl = 'https://zalo.me/4363882791365502214';
+      const apiBase = window.ORDER_API_URL.replace(/\/$/, '');
+
+      upgradeSubmitBtn.disabled = true;
+      upgradeSubmitBtn.textContent = 'Đang tạo mã QR bù lúa...';
+      upgradeFeedback.className = 'modal-feedback';
+      upgradeFeedback.textContent = '';
+
+      try {
+        const idToken = (typeof window.getWebIdToken === 'function') ? await window.getWebIdToken() : '';
+        const res = await fetch(apiBase + '/api/web/create-order', {
+          method: 'POST',
+          headers: Object.assign({ 'Content-Type': 'application/json' }, idToken ? { 'Authorization': 'Bearer ' + idToken } : {}),
+          body: JSON.stringify({
+            locketLink: raw,
+            username: username,
+            planId: upg.id,
+            upgradeFrom: 'gold_1y',
+            idToken: idToken || undefined
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Không tạo được đơn bù lúa');
+        }
+
+        renderPaymentCard({
+          prefix: 'upg',
+          orderCode: data.orderCode,
+          planLabel: upg.name,
+          username: data.username,
+          amount: data.amount || upg.price,
+          bankId: data.bankId,
+          accountNo: data.accountNo,
+          accountName: data.accountName,
+          transferNote: data.transferNote,
+          qrUrl: data.qrUrl,
+          botUrl,
+          apiBase,
+          feedbackEl: upgradeFeedback
+        });
+      } catch (err) {
+        const fallbackNote = upg.notePrefix + ' ' + username;
+        const copied = await copyTextSafe(fallbackNote);
+        renderOrderFallback(fallbackNote, botUrl, copied, 'Tạm chưa kết nối được server — copy nội dung bù lúa gửi Bot Zalo', upgradeFeedback);
+      } finally {
+        upgradeSubmitBtn.disabled = false;
+        upgradeSubmitBtn.textContent = 'Tạo đơn bù lúa & Lấy mã QR';
       }
     });
 
@@ -5721,7 +6220,8 @@
 
     const botReplies = {
       'Cài rồi chưa lên Gold': 'Bạn thử tắt hẳn app Locket rồi mở lại, hoặc kiểm tra hồ sơ DNS đã bật trong Cài đặt chưa nhé. Nếu vẫn chưa lên, bấm nút Liên hệ hỗ trợ để admin kiểm tra.',
-      'Bảng giá': 'Hiện có 3 gói (tất cả đều có <strong>Filter VIP không giới hạn</strong> &amp; 9 app Premium):<br>• <strong>30.000đ</strong> — Vĩnh viễn (DNS LKG ANH TU, không BH, hỗ trợ cấp lại DNS)<br>• <strong>45.000đ</strong> — 1 năm (DNS Xịn Bản Quyền, hỗ trợ lâu dài, huy hiệu Gold bạn bè chung hệ thống)<br>• <strong>100.000đ</strong> — Vĩnh viễn (DNS Xịn Bản Quyền, hỗ trợ lâu dài, huy hiệu Gold bạn bè chung hệ thống)',
+      'Bảng giá': '🧧 <strong>SALE TẾT 2027</strong> (tặng kèm 9 app Premium):<br>• <strong>15.000đ</strong> <s>25.000đ</s> — Locket Gold 1 năm (Không AI · bù VIP +30k)<br>• <strong>30.000đ</strong> <s>50.000đ</s> — Locket Gold Vĩnh viễn (Không AI · bù VIP +30k)<br>• <strong>40.000đ</strong> <s>45.000đ</s> — DNS LKG ANH TU (BH 10 năm · 50 lượt AI/ngày · quay 60s)<br>• <strong>40.000đ</strong> <s>45.000đ</s> — 1 năm (DNS Xịn Bản Quyền · Filter VIP không giới hạn)<br>• <strong>70.000đ</strong> <s>100.000đ</s> — Vĩnh viễn (DNS Xịn Bản Quyền · trọn đời)',
+      'Bù lúa Gold lên VIP': 'Mục <strong>Bù Lúa Gold → VIP</strong> trên menu hỗ trợ nâng cấp nhanh:<br>• <strong>Gold 1 năm → VIP 1 năm:</strong> +30.000đ<br>• <strong>Gold 1 năm → Vĩnh Viễn:</strong> +40.000đ<br>Bạn bấm nút Menu góc trên hoặc mục <strong>Bù Lúa Gold → VIP</strong> dưới bảng giá để tạo mã QR &amp; gửi ảnh bill nhé!',
       'Cách cài DNS': 'Chỉ đúng 4 bước theo hướng dẫn trên trang, không cần đăng nhập iCloud hay mật khẩu Locket.',
       'Gia hạn gói': 'Gói Vĩnh Viễn dùng trọn đời không cần gia hạn. Nếu đổi máy mới, bạn nhắn hỗ trợ để được hướng dẫn cài lại nhé.',
       'Nhắn Zalo': 'Mua Locket Qua Bot Zalo <a href="https://zalo.me/4363882791365502214" target="_blank" rel="noopener">https://zalo.me/4363882791365502214</a>'
@@ -5748,6 +6248,9 @@
     function getFallbackReply(text) {
       if (botReplies[text]) return botReplies[text];
       const lower = String(text || '').toLowerCase();
+      if (lower.includes('bù') || lower.includes('bu lua') || lower.includes('nâng lên vip')) {
+        return botReplies['Bù lúa Gold lên VIP'];
+      }
       if (lower.includes('zalo') || lower.includes('mua') || lower.includes('bot')) {
         return botReplies['Nhắn Zalo'];
       }
@@ -5952,7 +6455,7 @@
             '<div class="order-result-box" style="background:#fef2f2;border-color:#fca5a5">' +
               '<div>❌ ' + (data.error || ('Username @' + username + ' chưa có trong danh sách đã mua.')) + '</div>' +
               '<div class="order-actions">' +
-                '<button type="button" class="order-btn-zalo" style="background:#FFB000;color:#1A1200" onclick="closeReissueModal();openModal(0);">Mua gói mới (30.000đ)</button>' +
+                '<button type="button" class="order-btn-zalo" style="background:#FFB000;color:#1A1200" onclick="closeReissueModal();openModal(0);">Mua gói mới (Sale Tết 15.000đ)</button>' +
               '</div>' +
             '</div>';
           return;
@@ -6004,7 +6507,6 @@
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-    // 👇 DÁN firebaseConfig TỪ FIREBASE CONSOLE VÀO ĐÂY:
     const firebaseConfig = {
       apiKey: "AIzaSyCzl3qXzlI6Zs8q3WB5YFj51Sos6UJN-uQ",
       authDomain: "locket-gold-web-10d41.firebaseapp.com",
@@ -6117,7 +6619,6 @@
         mobileAuthLink.textContent = "👤 " + prof.displayName + (prof.locketUsername ? " (@" + prof.locketUsername + ")" : "");
       }
 
-      // Cập nhật modal hồ sơ nếu đang mở
       const avaContent = document.getElementById("profileAvaContent");
       renderAvatarInto(avaContent, prof);
       document.getElementById("profileEmail").textContent = prof.email;
@@ -6204,7 +6705,6 @@
       });
     }
 
-    // Đăng nhập bằng Google
     let googleLoginBusy = false;
     document.getElementById("googleLoginBtn").addEventListener("click", async () => {
       if (!auth) {
@@ -6236,7 +6736,6 @@
       }
     });
 
-    // Đăng nhập / Đăng ký bằng Email & Mật khẩu
     document.getElementById("authForm").addEventListener("submit", async e => {
       e.preventDefault();
       if (!auth) {
@@ -6277,7 +6776,6 @@
       }
     });
 
-    // Quên mật khẩu
     document.getElementById("authForgotBtn").addEventListener("click", async () => {
       if (!auth) return;
       const email = document.getElementById("authEmailInput").value.trim();
@@ -6296,7 +6794,6 @@
       }
     });
 
-    // Đổi ảnh đại diện từ máy (nén nhỏ 200x200 JPG lưu trực tiếp)
     document.getElementById("profileAvaFile").addEventListener("change", e => {
       if (!currentUser) return;
       const file = e.target.files && e.target.files[0];
@@ -6341,7 +6838,6 @@
       profileFeedback.textContent = "Đã đặt lại avatar mặc định.";
     };
 
-    // Lưu tên hiển thị
     document.getElementById("profileSaveNameBtn").addEventListener("click", async () => {
       if (!currentUser) return;
       const newName = document.getElementById("profileNameInput").value.trim();
@@ -6362,7 +6858,6 @@
       }
     });
 
-    // Liên kết tài khoản Locket (không cần mật khẩu)
     document.getElementById("profileLookupLocketBtn").addEventListener("click", async () => {
       if (!currentUser) return;
       const raw = document.getElementById("profileLocketInput").value.trim();
@@ -6416,7 +6911,6 @@
       }
     });
 
-    // Đồng bộ tên & avatar Locket sang hồ sơ web
     document.getElementById("profileSyncLocketBtn").addEventListener("click", async () => {
       if (!currentUser || !pendingLocketLookup) return;
       const patch = {};
@@ -6560,7 +7054,6 @@
 
     document.getElementById("refreshMyOrdersBtn").addEventListener("click", loadMyOrders);
 
-    // Đăng xuất
     document.getElementById("profileLogoutBtn").addEventListener("click", async () => {
       if (!auth) return;
       await signOut(auth);
